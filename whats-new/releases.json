@@ -1,8 +1,66 @@
 {
   "releases": [
     {
-      "version": "4.7.0",
-      "date": "2026.11.23",
+      "version": "4.7.4",
+      "date": "2026.11.30",
+      "items": [
+        {
+          "ko": "버그 수정 및 앱 안정성 개선",
+          "en": "Fixes bugs and improves app stability",
+          "ja": "バグ修正とアプリの安定性向上",
+          "zh-CN": "修复错误并提升应用稳定性",
+          "zh-TW": "修正錯誤並提升 App 穩定性",
+          "fr": "Corrections de bugs et amélioration de la stabilité de l’app",
+          "de": "Fehlerbehebungen und verbesserte App-Stabilität",
+          "es": "Corrección de errores y mejoras de estabilidad de la app"
+        }
+      ]
+    },
+    {
+      "version": "4.7.3",
+      "date": "2026.11.28",
+      "items": [
+        {
+          "ko": "바우처·티켓 사진·PDF 오프라인 저장 지원",
+          "en": "Lets you save Vouchers & tickets photos and PDFs for offline use",
+          "ja": "バウチャー・チケットの写真・PDFのオフライン保存に対応",
+          "zh-CN": "凭证与票券的照片和 PDF 支持保存到设备离线查看",
+          "zh-TW": "憑證與票券的照片和 PDF 支援儲存到裝置離線查看",
+          "fr": "Enregistrement des photos et PDF de Réservations et billets pour un accès hors ligne",
+          "de": "Speichert Fotos und PDFs in Buchungen & Tickets für die Offline-Nutzung",
+          "es": "Permite guardar las fotos y PDF de Reservas y billetes para verlos sin conexión"
+        }
+      ]
+    },
+    {
+      "version": "4.7.2",
+      "date": "2026.11.27",
+      "items": [
+        {
+          "ko": "환율·통화 설정 변경 사항 자동 저장 지원",
+          "en": "Automatically saves your Rates & currencies changes",
+          "ja": "為替レート・通貨設定の変更を自動保存",
+          "zh-CN": "汇率与货币设置的更改现在会自动保存",
+          "zh-TW": "匯率與貨幣設定的變更現在會自動儲存",
+          "fr": "Enregistrement automatique de vos modifications dans Taux et devises",
+          "de": "Speichert deine Änderungen in Kurse & Währungen automatisch",
+          "es": "Guarda automáticamente tus cambios en Tipos de cambio y monedas"
+        },
+        {
+          "ko": "공동경비·멤버별·카테고리별 지출 내역에서 밀어서 삭제 지원",
+          "en": "Lets you swipe to delete records in shared fund, member, and category expense history",
+          "ja": "共同経費・メンバー別・カテゴリ別の支出履歴でスワイプ削除に対応",
+          "zh-CN": "共同经费、成员与分类支出记录支持滑动删除",
+          "zh-TW": "公費、成員與分類支出紀錄支援滑動刪除",
+          "fr": "Suppression par balayage dans l’historique de la cagnotte commune, par membre et par catégorie",
+          "de": "Fügt Wischen zum Löschen im Kassenverlauf und im Ausgabenverlauf nach Mitglied und Kategorie hinzu",
+          "es": "Permite deslizar para eliminar registros en el historial del fondo común, por miembro y por categoría"
+        }
+      ]
+    },
+    {
+      "version": "4.7.1",
+      "date": "2026.11.25",
       "items": [
         {
           "ko": "Google 지도 공개 목록 가져오기 및 링크 붙여넣기로 임시보관함에 장소 추가 지원",
@@ -33,7 +91,13 @@
           "fr": "Accès rapide aux Réservations et billets liés depuis votre voyage en cours et dissociation simplifiée",
           "de": "Bietet Schnellzugriff auf verknüpfte Buchungen & Tickets bei der aktuellen Reise und einfacheres Aufheben von Verknüpfungen",
           "es": "Añade acceso rápido a Reservas y billetes vinculados en tu viaje actual y facilita desvincular elementos"
-        },
+        }
+      ]
+    },
+    {
+      "version": "4.7.0",
+      "date": "2026.11.23",
+      "items": [
         {
           "ko": "영수증이나 결제 사진을 읽어 입력하는 지출 AI 자동 채우기 추가",
           "en": "Adds Fill with AI for expenses to read a receipt or payment photo",
