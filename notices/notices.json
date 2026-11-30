@@ -1,6 +1,130 @@
 {
   "notices": [
     {
+      "id": "2026-11-legal-update-feedback-promo",
+      "date": "2026.11.30",
+      "title": {
+        "ko": "서비스 이용약관·개인정보처리방침 개정 안내 (2026년 12월 8일 시행)",
+        "en": "Updates to the Terms of Service and Privacy Policy, effective December 8, 2026",
+        "ja": "利用規約・プライバシーポリシー改定のお知らせ（2026年12月8日施行）",
+        "zh-CN": "服务条款和隐私政策修订通知（2026年12月8日生效）",
+        "zh-TW": "服務條款與隱私權政策修訂通知（2026年12月8日生效）",
+        "fr": "Modification des Conditions d’utilisation et de la Politique de confidentialité, en vigueur le 8 décembre 2026",
+        "de": "Änderung der Nutzungsbedingungen und der Datenschutzhinweise, gültig ab 8. Dezember 2026",
+        "es": "Cambios en los Términos del servicio y la Política de privacidad, vigentes desde el 8 de diciembre de 2026"
+      },
+      "body": {
+        "ko": [
+          "SOMEWHERE 서비스 이용약관과 개인정보처리방침이 2026년 12월 8일부터 개정돼요. 2026년 12월 5일 개정 내용은 예정대로 적용되고, 12월 8일부터 앱 내 의견·버그 제보, 사전 동의 기반의 SOMEWHERE PRO 할인·이벤트 알림, Brevo 이메일 발송 위탁 및 최근 추가된 기능의 처리 내용이 반영돼요.",
+          [
+            "개인정보처리방침: 앱 내 의견·버그 제보(Firebase 저장, 180일 보관, 미연결 업로드 24시간 삭제, 계정 삭제 시 삭제) 추가",
+            "이용약관·개인정보처리방침: 사전 동의한 이용자에게 제공하는 SOMEWHERE PRO 할인·이벤트 앱 알림(알림 설정에서 언제든 철회 가능, 별도 동의 없이 이메일 등 다른 경로 마케팅 미발송) 반영",
+            "개인정보처리방침: 약관·중요 서비스 안내 이메일 발송을 위한 Brevo(프랑스/EU) 위탁·국외 이전 추가(발송 로그 6개월 보관 후 자동 삭제, 본문 미리보기 미저장)",
+            "이용약관·개인정보처리방침: 준비물(공동·개인)·개인 지출 비공유·배지, Google 지도 공개 리스트 저장, 바우처 첨부파일 오프라인 로컬 저장, 요청 횟수 제한 기록(최대 24시간), 운영자 감사 로그 범위 및 광고 개인정보 설정 메뉴 경로(더보기 → 설정 → 광고 개인정보 설정) 정비"
+          ],
+          "혜택·이벤트 알림은 앱에서 별도로 동의한 경우에만 받아보실 수 있어요. 동의하지 않으시면 적용일 전까지 탈퇴할 수 있고, 적용일 이후 계속 이용하시면 동의한 것으로 봐요(법령상 명시적 동의가 필요한 사항 및 혜택·이벤트 알림 수신 동의 제외)."
+        ],
+        "en": [
+          "The SOMEWHERE Terms of Service and Privacy Policy change on December 8, 2026. The December 5, 2026 update takes effect as scheduled, and starting December 8 we're reflecting in-app feedback and bug reports, opt-in SOMEWHERE PRO sale notifications, Brevo for service notice emails, and recently added features.",
+          [
+            "Privacy Policy: in-app feedback and bug reports (stored in Firebase, kept for 180 days, unlinked uploads deleted after 24 hours, deleted when you delete your account) are added",
+            "Terms of Service and Privacy Policy: opt-in in-app SOMEWHERE PRO sale and event notifications (withdrawable anytime in notification settings; no marketing emails without separate consent) are reflected",
+            "Privacy Policy: Brevo (France/EU) is added as a processor for important service and legal-update emails (delivery logs auto-deleted after 6 months, email previews not stored)",
+            "Terms of Service and Privacy Policy: shared and private packing lists, non-sharing of private expenses, badges, saving public Google Maps lists, offline local storage of voucher attachments, rate-limit record retention (up to 24 hours), administrator audit log scope, and the ad privacy settings path (More → Settings → Ad privacy settings) are updated"
+          ],
+          "Offers and event notifications are sent only if you explicitly opt in inside the app. If you don't agree, you can delete your account before the effective date; if you keep using the Service after it, you'll be deemed to accept the update (except where the law requires your explicit consent, including offers-notification opt-in)."
+        ],
+        "ja": [
+          "SOMEWHEREの利用規約とプライバシーポリシーを2026年12月8日に改定します。2026年12月5日の改定は予定どおり適用され、12月8日からアプリ内のご意見・不具合報告、事前同意に基づくSOMEWHERE PROのセール・イベント通知、重要なお知らせメール送信のためのBrevo委託および最近追加された機能の内容を反映します。",
+          [
+            "プライバシーポリシー：アプリ内のご意見・不具合報告（Firebase保存、180日保管、未完了アップロード24時間削除、アカウント削除時削除）を追加",
+            "利用規約・プライバシーポリシー：事前同意した利用者に配信するSOMEWHERE PROのセール・イベント通知（通知設定からいつでも撤回可能、別途同意なくメール等のマーケティング配信なし）を反映",
+            "プライバシーポリシー：規約改定等の重要なお知らせメール送信のためのBrevo（フランス／EU）委託・外国提供を追加（送信ログは6か月後に自動削除、本文プレビューは保存しません）",
+            "利用規約・プライバシーポリシー：持ち物リスト（共有・個人）・個人支出の非共有・バッジ、Googleマップ公開リストの保存、バウチャー添付ファイルのオフライン端末保存、リクエスト回数制限記録（最大24時間）、監査ログの範囲および広告プライバシー設定のメニュー経路（その他 → 設定 → 広告プライバシー設定）を整備"
+          ],
+          "お得情報・イベント通知はアプリ内で別途同意された場合にのみ配信されます。同意されない場合は施行日までに退会でき、施行日以降もサービスを利用された場合は改定に同意したものとみなします（法令上、明示的な同意が必要な事項およびお得情報通知の同意を除く）。"
+        ],
+        "zh-CN": [
+          "SOMEWHERE 服务条款和隐私政策将于2026年12月8日修订。2026年12月5日的修订内容将按计划生效，自12月8日起新增应用内意见反馈与问题报告、经事先同意的 SOMEWHERE PRO 优惠与活动通知、用于发送重要服务通知邮件的 Brevo 受托处理以及近期新增功能的信息处理说明。",
+          [
+            "隐私政策：新增应用内意见反馈与问题报告（存储于 Firebase，保留180天，未关联上传24小时后删除，注销账号时一并删除）",
+            "服务条款和隐私政策：反映仅向事先同意的用户发送 SOMEWHERE PRO 优惠与活动应用通知（可随时在通知设置中撤回，未经另行同意不通过邮件等其他渠道发送营销信息）",
+            "隐私政策：新增用于发送条款变更等重要服务通知邮件的 Brevo（法国/欧盟）受托方及跨境传输说明（发送日志6个月后自动删除，不保存正文预览）",
+            "服务条款和隐私政策：补充共享与个人行李清单、个人支出不共享、徽章、Google 地图公开列表保存、凭证附件离线本地保存、请求频率限制记录（最长24小时）、管理员审计日志范围，并更新广告隐私设置菜单路径（更多 → 设置 → 广告隐私设置）"
+          ],
+          "优惠与活动通知仅在您于应用内明确同意后才会发送。如不同意，可在生效日前注销账号；生效日后继续使用服务即视为同意本次修订（法律要求明确同意的事项及优惠通知同意除外）。"
+        ],
+        "zh-TW": [
+          "SOMEWHERE 服務條款與隱私權政策將於2026年12月8日修訂。2026年12月5日的修訂內容將按計畫生效，自12月8日起新增 App 內意見回饋與錯誤回報、經事前同意的 SOMEWHERE PRO 優惠與活動通知、用於寄送重要服務通知郵件的 Brevo 受託處理以及近期新增功能的資訊處理說明。",
+          [
+            "隱私權政策：新增 App 內意見回饋與錯誤回報（儲存於 Firebase，保留180天，未關聯上傳24小時後刪除，刪除帳號時一併刪除）",
+            "服務條款與隱私權政策：反映僅向事前同意的使用者提供 SOMEWHERE PRO 優惠與活動 App 通知（可隨時於通知設定中撤回，未經另行同意不透過郵件等其他管道寄送行銷訊息）",
+            "隱私權政策：新增用於寄送條款修訂等重要服務通知郵件的 Brevo（法國／歐盟）受託者與跨境傳輸說明（寄送記錄6個月後自動刪除，不儲存內文預覽）",
+            "服務條款與隱私權政策：補充共用與個人行李清單、個人支出不共用、徽章、Google 地圖公開清單儲存、憑證附件離線本機儲存、請求次數限制記錄（最長24小時）、管理員稽核日誌範圍，並更新廣告隱私權設定選單路徑（更多 → 設定 → 廣告隱私權設定）"
+          ],
+          "優惠與活動通知僅在您於 App 內明確同意後才會發送。如不同意，可於生效日前刪除帳號；生效日後繼續使用服務即視為同意本次修訂（法律要求明確同意的事項及優惠通知同意除外）。"
+        ],
+        "fr": [
+          "Les Conditions d’utilisation et la Politique de confidentialité de SOMEWHERE changent le 8 décembre 2026. La mise à jour du 5 décembre 2026 entre en vigueur comme prévu, et à compter du 8 décembre nous intégrons les commentaires et signalements de bugs dans l’application, les notifications facultatives d’offres SOMEWHERE PRO, Brevo pour les e-mails d’avis importants et les fonctionnalités récentes.",
+          [
+            "Politique de confidentialité : ajout des commentaires et signalements de bugs dans l’application (stockés dans Firebase, conservés 180 jours, téléversements non liés supprimés après 24 heures, supprimés avec le compte)",
+            "Conditions d’utilisation et Politique de confidentialité : ajout des notifications facultatives d’offres et d’événements SOMEWHERE PRO soumises à consentement préalable (révocable à tout moment dans les paramètres de notification ; aucun e-mail marketing sans consentement distinct)",
+            "Politique de confidentialité : ajout de Brevo (France/UE) comme sous-traitant pour l’envoi d’e-mails d’avis juridiques ou de service importants (journaux supprimés automatiquement après 6 mois, aperçus du contenu non conservés)",
+            "Conditions d’utilisation et Politique de confidentialité : mise à jour concernant les listes de bagages partagées et privées, la non-diffusion des dépenses privées, les badges, l’enregistrement de listes publiques Google Maps, le stockage local hors ligne des pièces jointes de billets, la limitation des requêtes (jusqu’à 24 heures), la portée des journaux d’audit et le chemin du menu de confidentialité publicitaire (Plus → Paramètres → Paramètres de confidentialité publicitaire)"
+          ],
+          "Les notifications d’offres et d’événements ne sont envoyées que si vous y consentez expressément dans l’application. Si vous n’êtes pas d’accord, vous pouvez supprimer votre compte avant la date d’entrée en vigueur ; si vous continuez à utiliser le Service après cette date, cela vaudra acceptation de la mise à jour, sauf lorsque la loi exige votre consentement explicite."
+        ],
+        "de": [
+          "Die Nutzungsbedingungen und Datenschutzhinweise von SOMEWHERE ändern sich am 8. Dezember 2026. Die Aktualisierung vom 5. Dezember 2026 tritt wie geplant in Kraft, und ab dem 8. Dezember ergänzen wir In-App-Feedback und Fehlerberichte, optionale SOMEWHERE PRO-Angebotsbenachrichtigungen, Brevo für wichtige Dienstmitteilungen per E-Mail sowie kürzlich hinzugefügte Funktionen.",
+          [
+            "Datenschutzhinweise: In-App-Feedback und Fehlerberichte (Speicherung in Firebase, 180 Tage Aufbewahrung, nicht verknüpfte Uploads nach 24 Stunden gelöscht, Löschung bei Kontolöschung) werden ergänzt",
+            "Nutzungsbedingungen und Datenschutzhinweise: optionale In-App-Angebots- und Event-Benachrichtigungen für SOMEWHERE PRO nach vorheriger Einwilligung (jederzeit in den Benachrichtigungseinstellungen widerrufbar; keine Marketing-E-Mails ohne gesonderte Einwilligung) werden aufgenommen",
+            "Datenschutzhinweise: Brevo (Frankreich/EU) wird als Auftragsverarbeiter für wichtige Dienst- und Rechtsmitteilungen per E-Mail ergänzt (Versandprotokolle nach 6 Monaten automatisch gelöscht, keine E-Mail-Vorschauen gespeichert)",
+            "Nutzungsbedingungen und Datenschutzhinweise: geteilte und private Packlisten, Nicht-Weitergabe privater Ausgaben, Abzeichen, Speichern öffentlicher Google-Maps-Listen, lokale Offline-Speicherung von Ticketanhängen, Aufbewahrung von Anfragebegrenzungsdaten (bis zu 24 Stunden), Umfang der Auditlogs und der Menüpfad für den Werbedatenschutz (Mehr → Einstellungen → Werbedatenschutz) werden aktualisiert"
+          ],
+          "Angebots- und Event-Benachrichtigungen erhalten Sie nur, wenn Sie in der App ausdrücklich einwilligen. Wenn Sie nicht einverstanden sind, können Sie Ihr Konto vor dem Inkrafttreten löschen; nutzen Sie den Dienst danach weiter, gilt dies als Zustimmung zur Aktualisierung, außer wenn das Gesetz Ihre ausdrückliche Zustimmung verlangt."
+        ],
+        "es": [
+          "Los Términos del servicio y la Política de privacidad de SOMEWHERE cambian el 8 de diciembre de 2026. La actualización del 5 de diciembre de 2026 entra en vigor según lo previsto, y desde el 8 de diciembre incorporamos los comentarios e informes de errores dentro de la app, las notificaciones opcionales de ofertas de SOMEWHERE PRO, Brevo para correos importantes del servicio y funciones recientes.",
+          [
+            "Política de privacidad: se añaden los comentarios e informes de errores dentro de la app (almacenados en Firebase, conservados 180 días, subidas no vinculadas eliminadas tras 24 horas y eliminados al borrar la cuenta)",
+            "Términos del servicio y Política de privacidad: se reflejan las notificaciones opcionales de ofertas y eventos de SOMEWHERE PRO con consentimiento previo (revocable en cualquier momento en los ajustes de notificaciones; sin correos de marketing sin consentimiento separado)",
+            "Política de privacidad: se añade Brevo (Francia/UE) como encargado para enviar correos de avisos legales o importantes del servicio (registros eliminados automáticamente tras 6 meses, sin guardar vistas previas)",
+            "Términos del servicio y Política de privacidad: se actualizan las listas de equipaje compartidas y privadas, la no compartición de gastos privados, las insignias, el guardado de listas públicas de Google Maps, el almacenamiento local sin conexión de adjuntos de billetes, la conservación de límites de solicitudes (hasta 24 horas), el alcance de los registros de auditoría y la ruta del menú de privacidad publicitaria (Más → Ajustes → Privacidad de anuncios)"
+          ],
+          "Las notificaciones de ofertas y eventos solo se envían si da su consentimiento expreso dentro de la app. Si no está de acuerdo, puede eliminar su cuenta antes de la fecha de entrada en vigor; si sigue usando el Servicio después, se considerará que acepta la actualización, salvo cuando la ley exija su consentimiento explícito."
+        ]
+      },
+      "links": [
+        {
+          "href": "/terms?version=2026-12-08",
+          "label": {
+            "ko": "개정 약관 보기",
+            "en": "View the updated Terms",
+            "ja": "改定後の利用規約を見る",
+            "zh-CN": "查看修订后的服务条款",
+            "zh-TW": "查看修訂後的服務條款",
+            "fr": "Voir les Conditions mises à jour",
+            "de": "Aktualisierte Nutzungsbedingungen ansehen",
+            "es": "Ver los Términos actualizados"
+          }
+        },
+        {
+          "href": "/privacy?version=2026-12-08",
+          "label": {
+            "ko": "개정 개인정보처리방침 보기",
+            "en": "View the updated Privacy Policy",
+            "ja": "改定後のプライバシーポリシーを見る",
+            "zh-CN": "查看修订后的隐私政策",
+            "zh-TW": "查看修訂後的隱私權政策",
+            "fr": "Voir la Politique de confidentialité mise à jour",
+            "de": "Aktualisierte Datenschutzerklärung ansehen",
+            "es": "Ver la Política de privacidad actualizada"
+          }
+        }
+      ]
+    },
+    {
       "id": "2026-11-legal-update-triple",
       "date": "2026.11.27",
       "title": {
