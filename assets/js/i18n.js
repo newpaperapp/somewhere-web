@@ -128,10 +128,10 @@ const I18N = {
       "AI 여행 일정 생성부터 구글 지도 기반 동선 확인, 50개 통화 경비 기록·정산, 공용·개인 준비물 체크리스트, 항공권·숙소 바우처 보관까지 한 곳에서 관리할 수 있어요. iPhone과 Android 모두 지원해 기기가 달라도 같은 여행을 함께 계획할 수 있어요.",
     "faq.q2": "여행 공금 정산, 영수증 AI 입력, 개인 지출 분리 기록도 되나요?",
     "faq.a2":
-      "네, 영수증이나 결제 내역 사진을 올리면 ‘AI로 자동 채우기’가 금액과 항목, 날짜를 자동으로 채워줘요. 공금과 1/N 더치페이 정산은 물론, ‘나만 보기’로 기록하면 여행 친구에게 보이지 않고 정산에서도 빠져요.",
+      "네, 영수증 사진 최대 10장을 한 번에 올려 지출을 만들거나 ‘AI로 자동 채우기’로 금액과 항목, 날짜를 채울 수 있어요. 지출·공동경비 환산 금액 직접 지정과 공금·1/N 더치페이 정산은 물론, ‘나만 보기’로 기록하면 여행 친구에게 보이지 않고 정산에서도 빠져요.",
     "faq.q3": "항공권과 호텔 바우처를 저장하고 오프라인에서도 볼 수 있나요?",
     "faq.a3":
-      "항공권, 기차표, 숙소, 입장권 등을 사진이나 PDF로 저장하면 AI가 예약 정보를 채워주고 일정 장소나 지출과도 연결할 수 있어요. 한 번 불러온 바우처는 인터넷이 없는 오프라인에서도 열람할 수 있으며, SOMEWHERE PRO에서는 나만 보는 개인 바우처도 등록할 수 있어요.",
+      "항공권, 기차표, 숙소, 입장권 등을 사진이나 PDF로 저장하면 AI가 예약 정보를 채워주고 일정 장소나 지출과도 연결할 수 있어요. 한 번 불러온 티켓과 ‘오프라인 저장’으로 내려받은 사진·PDF는 인터넷 없이도 열람할 수 있으며, SOMEWHERE PRO에서는 나만 보는 개인 바우처도 등록할 수 있어요.",
     "faq.q4": "구글 지도 장소 가져오기와 지도 동선 확인, 동선 최적화는 어떻게 작동하나요?",
     "faq.a4":
       "구글 지도의 장소나 공개 목록을 공유하거나 링크를 붙여넣어 ‘임시보관함’에 저장한 뒤 날짜별 일정에 담으면 방문 순서대로 직선 동선이 지도에 그려져요. 장소 순서는 직접 드래그해 바꾸거나 ‘AI 일정 수정’으로 동선 최적화를 요청할 수 있고, 구글 지도 길찾기로 바로 연결돼요.",
@@ -301,10 +301,10 @@ const I18N = {
       "The SOMEWHERE travel planner app brings AI itinerary creation, Google Maps route visualization, shared and private expense settlement in 50 currencies, packing checklists, and travel vouchers into one flow. Both iPhone and Android are supported so friends can plan the same trip together.",
     "faq.q2": "Can SOMEWHERE scan receipts with AI, settle shared funds, and keep personal spending private?",
     "faq.a2":
-      "Yes. Upload a receipt or payment photo in the SOMEWHERE travel planner app and Fill with AI extracts the title, amount, items, and date, while shared funds and 50-currency splits settle who owes whom. Turning on Private expense hides personal spending from trip mates and leaves it out of the group settlement.",
+      "Yes. Upload up to 10 receipt photos at once with Add expenses with AI or use Fill with AI to extract the title, amount, items, and date, and set the converted amount yourself alongside shared funds and 50-currency splits. Turning on Private expense hides personal spending from trip mates and leaves it out of the group settlement.",
     "faq.q3": "Can SOMEWHERE store flight tickets and hotel vouchers for offline viewing?",
     "faq.a3":
-      "Yes. Save transport, stay, or entry confirmations as photos or PDFs in the SOMEWHERE travel planner app and let Fill with AI pull out booking details or link them to itinerary stops and expenses. Tickets loaded once can be opened offline, and SOMEWHERE PRO lets you add private vouchers visible only to you.",
+      "Yes. Save transport, stay, or entry confirmations as photos or PDFs in the SOMEWHERE travel planner app and let Fill with AI pull out booking details or link them to itinerary stops and expenses. Loaded tickets and photos or PDFs downloaded with Save for offline open without internet, and SOMEWHERE PRO lets you add private vouchers visible only to you.",
     "faq.q4": "How does SOMEWHERE import Google Maps lists, map routes, and optimize travel order?",
     "faq.a4":
       "Share places or public lists from Google Maps or paste a link into Saved items, and the SOMEWHERE travel planner app numbers each day's stops on Google Maps with straight-line routes. You can drag stops to reorder them, jump to turn-by-turn Google Maps directions, or ask Edit with AI to optimize your route.",
@@ -472,10 +472,10 @@ const I18N = {
       "AIでの旅程作成からGoogleマップ上のルート確認、50通貨対応の旅費記録と割り勘精算、共有・個人持ち物リスト、航空券・ホテルのバウチャー管理までひとつにまとまっています。iPhoneとAndroidの両方に対応しているため、端末が違っても同じ旅行を一緒に計画できます。",
     "faq.q2": "レシートのAI読み取り、共有資金の精算、個人支出の非公開記録もできますか？",
     "faq.a2":
-      "はい、レシートや決済画面の写真をアップロードすると「AIで自動入力」が金額や品目、日時を自動で入力し、共有資金や50通貨の割り勘精算も計算します。「自分のみ表示」で記録すると、旅のメンバーには表示されず精算からも除外できます。",
+      "はい、最大10枚のレシート写真からまとめて支出を作成する「AIで支出を追加」や「AIで自動入力」で金額・品目・日時を入力でき、換算金額の指定や共有資金・50通貨の割り勘精算にも対応しています。「自分のみ表示」で記録すると、旅のメンバーには表示されず精算からも除外できます。",
     "faq.q3": "航空券やホテルのバウチャーを保存してオフラインでも確認できますか？",
     "faq.a3":
-      "航空券や鉄道・バス、宿泊、入場券などの写真やPDFを保存すると、AIが予約情報を入力し旅程のスポットや支出と紐づけられます。一度読み込んだチケットはオフラインでも開くことができ、SOMEWHERE PROでは自分だけが見られる非公開バウチャーも登録できます。",
+      "航空券や鉄道・バス、宿泊、入場券などの写真やPDFを保存すると、AIが予約情報を入力し旅程のスポットや支出と紐づけられます。一度読み込んだチケットや「オフライン保存」で端末に保存した写真・PDFはオフラインでも開くことができ、SOMEWHERE PROでは自分だけが見られる非公開バウチャーも登録できます。",
     "faq.q4": "Googleマップからの場所インポートやルート表示、ルート最適化はどう機能しますか？",
     "faq.a4":
       "Googleマップの場所や公開リストを共有またはリンク貼り付けで「保存済みスポット」に追加して日程に入れると、訪問順の番号付き直線ルートが地図に表示されます。順番のドラッグ変更やGoogleマップの経路案内への遷移に加え、「AIで編集」でルート最適化を依頼できます。",
@@ -635,10 +635,10 @@ const I18N = {
       "SOMEWHERE 将 AI 行程生成、基于 Google 地图的路线查看、50 种货币的账单记录与 AA 结算、共享与个人行李清单以及机票酒店凭证收纳整合在一起。同时支持 iPhone 和 Android，同伴设备不同也能一起规划同一趟旅行。",
     "faq.q2": "支持小票 AI 识别记账、共同基金结算以及分开记录个人隐私支出吗？",
     "faq.a2":
-      "支持，上传收据或付款照片后，“用 AI 自动填写”可自动填入金额、项目和日期时间，并自动计算共同基金与多币种分账结果。设为“仅自己可见”即可对旅伴隐藏个人花销，且不计入共同结算。",
+      "支持，既可一次上传最多 10 张收据照片“用 AI 添加支出”，也能用“用 AI 自动填写”自动填入金额、项目和日期时间，并支持自行指定换算金额、共同基金及多币种分账。设为“仅自己可见”即可对旅伴隐藏个人花销，且不计入共同结算。",
     "faq.q3": "可以保存机票和酒店凭证并在离线状态下查看吗？",
     "faq.a3":
-      "可以将机票、火车票、酒店或门票的照片与 PDF 存入行程，由 AI 提取预订信息并与地点或支出关联。加载过的凭证在无网络时也能离线打开，订阅 SOMEWHERE PRO 还可以添加仅自己可见的私密凭证。",
+      "可以将机票、火车票、酒店或门票的照片与 PDF 存入行程，由 AI 提取预订信息并与地点或支出关联。加载过的票券及通过“离线保存”下载的照片和 PDF 在无网络时也能离线打开，订阅 SOMEWHERE PRO 还可以添加仅自己可见的私密凭证。",
     "faq.q4": "Google 地图地点导入、路线显示和路线优化是如何运作的？",
     "faq.a4":
       "通过分享或粘贴链接将 Google 地图地点及公开清单保存到“暂存地点”，添加到日程后地图会按游览顺序编号并用直线连接每日路线。你可以手动拖拽调整顺序、跳转 Google 地图导航，或通过“AI行程编辑”对话请求优化路线。",
@@ -798,10 +798,10 @@ const I18N = {
       "SOMEWHERE 將 AI 行程規劃、Google 地圖路線檢視、50 種幣別支出記錄與分帳結算、共享與個人行李清單以及機票住宿憑證集中於一處。同時支援 iPhone 與 Android，即使使用不同手機也能與朋友共同規劃同一趟旅程。",
     "faq.q2": "支援收據 AI 辨識、共同基金結算，以及將個人消費分開保密記錄嗎？",
     "faq.a2":
-      "支援，只要上傳收據或付款照片，「用 AI 自動填寫」就能自動帶入金額、項目與日期時間，並計算共同基金與多幣別分帳結果。設為「僅自己可見」後，該筆個人消費將對旅伴隱藏且不會計入團體結算。",
+      "支援，既可一次上傳最多 10 張收據相片「用 AI 新增支出」，也能使用「用 AI 自動填寫」自動帶入金額、項目與日期時間，並支援自行指定換算金額、共同基金與多幣別分帳。設為「僅自己可見」後，該筆個人消費將對旅伴隱藏且不會計入團體結算。",
     "faq.q3": "可以儲存機票與飯店憑證並在離線時查看嗎？",
     "faq.a3":
-      "將機票、車票、住宿或門票以相片或 PDF 儲存後，AI 可協助填寫預訂資訊，也能連結至行程地點與支出。曾載入過的憑證在無網路環境下也能離線開啟，透過 SOMEWHERE PRO 更可新增僅限自己查看的私人憑證。",
+      "將機票、車票、住宿或門票以相片或 PDF 儲存後，AI 可協助填寫預訂資訊，也能連結至行程地點與支出。曾載入過的票券與透過「離線儲存」下載的相片與 PDF 在無網路環境下也能離線開啟，透過 SOMEWHERE PRO 更可新增僅限自己查看的私人憑證。",
     "faq.q4": "Google 地圖匯入、路線地圖與路線最佳化如何運作？",
     "faq.a4":
       "只要分享或貼上連結將 Google 地圖地點與公開清單儲存到「暫存地點」並加入每日行程，地圖就會依造訪順序編號並以直線連起路線。你可自行拖曳調整順序、開啟 Google 地圖導航，或透過「AI 行程編輯」對話請求最佳化路線。",
@@ -970,10 +970,10 @@ const I18N = {
       "L’application de voyage SOMEWHERE rassemble la création d’itinéraires par IA, les tracés sur Google Maps, le suivi et le partage des dépenses en 50 devises, les listes de bagages et le rangement des billets et réservations. Elle fonctionne sur iPhone et Android pour planifier le même voyage entre amis.",
     "faq.q2": "SOMEWHERE permet-il de scanner des reçus avec l’IA, gérer une cagnotte et masquer ses dépenses personnelles ?",
     "faq.a2":
-      "Oui. Importez la photo d’un reçu ou d’un paiement pour laisser « Remplir avec l’IA » renseigner le montant, les articles et la date, tout en gérant votre cagnotte et la répartition des frais. Les dépenses marquées comme « Dépense personnelle » restent masquées pour vos compagnons et exclues du règlement.",
+      "Oui. Ajoutez jusqu’à 10 photos de reçus à la fois avec « Ajouter des dépenses avec l’IA » ou utilisez « Remplir avec l’IA » pour renseigner le montant, les articles et la date, tout en définissant vous-même le montant converti et la répartition des frais. Les dépenses marquées comme « Dépense personnelle » restent masquées pour vos compagnons et exclues du règlement.",
     "faq.q3": "Peut-on enregistrer ses billets d’avion et réservations d’hôtel pour les consulter hors ligne ?",
     "faq.a3":
-      "Oui. Ajoutez vos confirmations en photo ou PDF afin que l’IA renseigne les détails de réservation et relie chaque billet à votre itinéraire ou à vos dépenses. Les billets déjà chargés s’ouvrent hors ligne, et SOMEWHERE PRO permet de conserver des billets privés visibles uniquement par vous.",
+      "Oui. Ajoutez vos confirmations en photo ou PDF afin que l’IA renseigne les détails de réservation et relie chaque billet à votre itinéraire ou à vos dépenses. Les billets déjà chargés et les photos ou PDF enregistrés avec « Enregistrer hors ligne » s’ouvrent sans connexion, et SOMEWHERE PRO permet de conserver des billets privés visibles uniquement par vous.",
     "faq.q4": "Comment fonctionnent l’import Google Maps, la carte d’itinéraire et l’optimisation du trajet ?",
     "faq.a4":
       "Partagez des lieux ou des listes publiques depuis Google Maps ou collez un lien dans « Lieux enregistrés », et SOMEWHERE relie les étapes de chaque journée dans l’ordre sur Google Maps. Réorganisez les étapes par glisser-déposer, lancez l’itinéraire Google Maps ou utilisez « Modifier avec l’IA » pour optimiser l’ordre.",
@@ -1142,10 +1142,10 @@ const I18N = {
       "Die Reiseplaner-App SOMEWHERE vereint KI-Reisepläne, Google-Maps-Routen, gemeinsame und private Ausgabenabrechnung in 50 Währungen, Packlisten sowie Flug- und Hotelbuchungen in einem Ablauf. Da iPhone und Android unterstützt werden, planen Gruppen gemeinsam über Plattformgrenzen hinweg.",
     "faq.q2": "Kann SOMEWHERE Belege per KI scannen, Gemeinschaftskassen verwalten und private Ausgaben trennen?",
     "faq.a2":
-      "Ja. Laden Sie ein Foto eines Belegs oder einer Zahlung hoch, damit „Mit KI ausfüllen“ Titel, Betrag, Posten und Datum automatisch einträgt und Gemeinschaftskassen sowie 50 Währungen abrechnet. Als „Private Ausgabe“ erfasste Beträge bleiben für Mitreisende unsichtbar und außerhalb der Abrechnung.",
+      "Ja. Laden Sie mit „Ausgaben mit KI hinzufügen“ bis zu 10 Belegfotos auf einmal hoch oder nutzen Sie „Mit KI ausfüllen“ für Betrag, Posten und Datum, und legen Sie den umgerechneten Betrag bei Bedarf selbst fest. Als „Private Ausgabe“ erfasste Beträge bleiben für Mitreisende unsichtbar und außerhalb der Abrechnung.",
     "faq.q3": "Lassen sich Flugtickets und Hotelbuchungen in SOMEWHERE offline speichern?",
     "faq.a3":
-      "Ja. Speichern Sie Tickets und Buchungen als Foto oder PDF, lassen Sie Buchungsdaten per KI ausfüllen und verknüpfen Sie sie mit Orten oder Ausgaben. Einmal geladene Tickets lassen sich offline öffnen, und mit SOMEWHERE PRO können Sie private Buchungen nur für sich selbst anlegen.",
+      "Ja. Speichern Sie Tickets und Buchungen als Foto oder PDF, lassen Sie Buchungsdaten per KI ausfüllen und verknüpfen Sie sie mit Orten oder Ausgaben. Einmal geladene Tickets sowie über „Offline speichern“ gesicherte Fotos und PDFs lassen sich offline öffnen, und mit SOMEWHERE PRO können Sie private Buchungen nur für sich selbst anlegen.",
     "faq.q4": "Wie funktionieren Google-Maps-Import, Routenkarte und Routenoptimierung in SOMEWHERE?",
     "faq.a4":
       "Teilen Sie Orte oder öffentliche Listen aus Google Maps oder fügen Sie den Link unter „Gespeicherte Orte“ ein, und SOMEWHERE verbindet die Stopps jedes Tages nummeriert auf Google Maps. Sie können Stopps per Drag-and-drop neu anordnen, Google-Maps-Wegbeschreibungen öffnen oder „Mit KI bearbeiten“ um eine Routenoptimierung bitten.",
@@ -1313,10 +1313,10 @@ const I18N = {
       "La app de viajes SOMEWHERE combina itinerarios con IA, rutas en Google Maps, seguimiento y reparto de gastos en 50 monedas, listas de equipaje y reservas de vuelos u hoteles. Funciona en iPhone y Android para que todo el grupo planifique el mismo viaje sin importar el móvil.",
     "faq.q2": "¿Puede SOMEWHERE escanear recibos con IA, gestionar fondos comunes y ocultar gastos privados?",
     "faq.a2":
-      "Sí. Sube una foto del recibo o pago para que «Rellenar con IA» complete el importe, los artículos y la fecha mientras calcula fondos compartidos y liquidaciones en 50 monedas. Los gastos marcados como «Gasto privado» quedan ocultos para tus compañeros y fuera del reparto.",
+      "Sí. Sube hasta 10 fotos de recibos a la vez con «Añadir gastos con IA» o usa «Rellenar con IA» para completar el importe, los artículos y la fecha, y define tú mismo el importe convertido junto con fondos compartidos y liquidaciones en 50 monedas. Los gastos marcados como «Gasto privado» quedan ocultos para tus compañeros y fuera del reparto.",
     "faq.q3": "¿Se pueden guardar billetes de avión y reservas de hotel para verlos sin conexión?",
     "faq.a3":
-      "Sí. Guarda billetes, alojamientos y entradas como foto o PDF para que la IA extraiga los datos y los vincule con tu itinerario y gastos. Los documentos ya cargados se abren sin conexión, y SOMEWHERE PRO permite añadir reservas privadas visibles solo para ti.",
+      "Sí. Guarda billetes, alojamientos y entradas como foto o PDF para que la IA extraiga los datos y los vincule con tu itinerario y gastos. Los billetes ya cargados y las fotos o PDF guardados con «Guardar sin conexión» se abren sin internet, y SOMEWHERE PRO permite añadir reservas privadas visibles solo para ti.",
     "faq.q4": "¿Cómo funcionan la importación de listas de Google Maps, las rutas en el mapa y la optimización del orden?",
     "faq.a4":
       "Comparte lugares o listas públicas desde Google Maps o pega el enlace en «Lugares guardados», y SOMEWHERE numera y conecta cada día en Google Maps. Puedes arrastrar paradas para reordenarlas, abrir indicaciones en Google Maps o pedir a «Editar con IA» que optimice tu ruta.",
