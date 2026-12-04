@@ -1,6 +1,109 @@
 {
   "notices": [
     {
+      "id": "2026-12-legal-update-batch-expense",
+      "date": "2026.12.04",
+      "title": {
+        "ko": "서비스 이용약관 개정 안내 (2026년 12월 12일 시행)",
+        "en": "Updates to the Terms of Service, effective December 12, 2026",
+        "ja": "利用規約改定のお知らせ（2026年12月12日施行）",
+        "zh-CN": "服务条款修订通知（2026年12月12日生效）",
+        "zh-TW": "服務條款修訂通知（2026年12月12日生效）",
+        "fr": "Modification des Conditions d’utilisation, en vigueur le 12 décembre 2026",
+        "de": "Änderung der Nutzungsbedingungen, gültig ab 12. Dezember 2026",
+        "es": "Cambios en los Términos del servicio, vigentes desde el 12 de diciembre de 2026"
+      },
+      "body": {
+        "ko": [
+          "SOMEWHERE 서비스 이용약관이 2026년 12월 12일부터 개정돼요. 2026년 12월 5일과 12월 8일 개정 사항은 각각 예정된 시행일에 따라 적용되며, 12월 12일부터 여러 장의 사진으로 AI 지출을 추가하는 기능의 크레딧 기준과 AI 요청 취소 시 미차감 기준 등이 반영돼요.",
+          [
+            "이용약관: 여러 장(최대 10장)의 사진으로 AI 지출을 한 번에 추가할 때 실행 전 선택한 사진 수 기준으로 보유 크레딧을 확인하고, 완료 시 지출이 인식된 첫 장 3크레딧, 추가 사진마다 2크레딧 차감(지출 미인식·처리 실패 사진은 미차감, 단건 AI 티켓·지출 자동 채우기는 기존과 동일하게 3크레딧)",
+            "이용약관: 서버에서 처리가 완료되기 전에 이용자가 AI 요청을 취소한 경우 크레딧 미차감 기준 명시",
+            "이용약관: 지출 환산 금액 직접 지정 기능을 서비스 내용과 정산 금액 참고 기준에 반영"
+          ],
+          "개정 약관에 동의하지 않으시면 시행일 전까지 서비스를 탈퇴하실 수 있어요. 시행일 이후에도 계속 서비스를 이용하시면 변경된 약관에 동의하신 것으로 봐요(법령상 명시적 동의가 필요한 사항 제외)."
+        ],
+        "en": [
+          "The SOMEWHERE Terms of Service change on December 12, 2026. The December 5 and December 8, 2026 updates take effect as scheduled, and starting December 12 the Terms reflect credit rules for multi-photo batch AI expense creation and non-deduction when canceling AI requests.",
+          [
+            "Terms of Service: when adding expenses in batch from multiple photos with AI (up to 10 photos at once), credit availability is checked beforehand for the selected photos and on completion 3 credits are deducted for the first photo with recognized expense details plus 2 credits for each additional such photo (no credits deducted for photos with no recognized expense or failed processing; single-photo AI ticket or expense fill stays 3 credits)",
+            "Terms of Service: clarify that AI requests canceled by the user before server processing completes are not charged",
+            "Terms of Service: reflect custom converted amounts for expenses in the service description and settlement reference criteria"
+          ],
+          "If you do not agree to the updated Terms, you can stop using the Service and delete your account before the effective date. Continuing to use the Service after the effective date is deemed acceptance of the changes, except where applicable law requires explicit consent."
+        ],
+        "ja": [
+          "SOMEWHEREの利用規約を2026年12月12日に改定します。2026年12月5日および12月8日の改定はそれぞれ予定どおり適用され、12月12日から複数枚の写真でAI支出を追加する機能のクレジット消費基準と、AIリクエストのキャンセル時に消費しない基準などを反映します。",
+          [
+            "利用規約：複数枚（最大10枚）の写真から一括でAIにより支出を追加する場合、実行前に選択した写真数に応じた残高を確認し、完了時は支出が認識された最初の1枚に3クレジット、追加の写真1枚ごとに2クレジットを消費（支出未認識や処理失敗の写真は消費せず、単体のAIチケット・支出の自動入力は従来どおり3クレジット）",
+            "利用規約：サーバーでの処理完了前に利用者がAIリクエストをキャンセルした場合、クレジットを消費しない基準を明記",
+            "利用規約：支出の換算金額を直接指定する機能をサービス内容および精算額の参考基準に反映"
+          ],
+          "改定後の利用規約に同意されない場合は、施行日までにアカウントを削除（退会）できます。施行日以降も本サービスを継続して利用された場合は、変更に同意したものとみなします（法令上、明示的な同意が必要な事項を除きます）。"
+        ],
+        "zh-CN": [
+          "SOMEWHERE 服务条款将于2026年12月12日修订。2026年12月5日和12月8日的修订内容将按计划生效，自12月12日起将反映多张照片批量使用 AI 添加支出的积分扣除标准，以及取消 AI 请求时不扣费等规则。",
+          [
+            "服务条款：使用多张照片（最多10张）通过 AI 批量添加支出时，运行前先按所选照片数检查可用积分，完成后仅按识别到支出的照片计费——首张3积分，之后每张2积分（未识别到支出或处理失败的照片不扣积分；单张 AI 票券或支出自动填写仍为3积分）",
+            "服务条款：明确在服务器完成处理前由用户取消的 AI 请求不扣除积分",
+            "服务条款：在服务内容与结算金额参考标准中补充支出自定义换算金额功能说明"
+          ],
+          "如您不同意修订后的条款，可在生效日前注销账号。生效日后继续使用服务即视为同意本次修订（法律要求明确同意的事项除外）。"
+        ],
+        "zh-TW": [
+          "SOMEWHERE 服務條款將於2026年12月12日修訂。2026年12月5日與12月8日的修訂內容將按計畫生效，自12月12日起將反映多張照片批次透過 AI 新增支出的點數扣除標準，以及取消 AI 請求時不扣點等規則。",
+          [
+            "服務條款：使用多張照片（最多10張）透過 AI 批次新增支出時，執行前會先依所選照片數確認可用點數，完成時僅依辨識到支出的照片計費——首張3點，之後每張2點（未辨識到支出或處理失敗的照片不扣點；單張 AI 票券或支出自動填入仍為3點）",
+            "服務條款：明定在伺服器完成處理前由使用者取消的 AI 請求不扣除點數",
+            "服務條款：於服務內容與結算金額參考基準中補充支出自訂換算金額功能說明"
+          ],
+          "如您不同意修訂後的條款，可於生效日前刪除帳號。生效日後繼續使用服務即視為同意本次修訂（法律要求明確同意的事項除外）。"
+        ],
+        "fr": [
+          "Les Conditions d’utilisation de SOMEWHERE changent le 12 décembre 2026. Les mises à jour des 5 et 8 décembre 2026 prennent effet comme prévu, et à compter du 12 décembre les Conditions intègrent le barème de crédits pour l’ajout groupé de dépenses par IA à partir de plusieurs photos ainsi que l’absence de déduction en cas d’annulation d’une requête d’IA.",
+          [
+            "Conditions d’utilisation : lors de la création groupée de dépenses par IA à partir de plusieurs photos (jusqu’à 10 photos), la disponibilité des crédits est vérifiée au préalable selon les photos sélectionnées, puis 3 crédits sont déduits pour la première photo contenant une dépense reconnue et 2 crédits pour chaque photo supplémentaire concernée (aucune déduction pour les photos sans dépense reconnue ou en échec ; le remplissage par IA sur une photo reste à 3 crédits)",
+            "Conditions d’utilisation : précision qu’aucun crédit n’est déduit si vous annulez une demande d’IA avant la fin du traitement par le serveur",
+            "Conditions d’utilisation : prise en compte de la saisie d’un montant converti personnalisé pour les dépenses dans la description du Service"
+          ],
+          "Si vous n’êtes pas d’accord avec les Conditions mises à jour, vous pouvez cesser d’utiliser le Service et supprimer votre compte avant la date d’entrée en vigueur. Si vous continuez à utiliser le Service après cette date, cela vaudra acceptation des modifications, sauf lorsque la loi exige votre consentement explicite."
+        ],
+        "de": [
+          "Die Nutzungsbedingungen von SOMEWHERE ändern sich am 12. Dezember 2026. Die Aktualisierungen vom 5. und 8. Dezember 2026 treten wie geplant in Kraft, und ab dem 12. Dezember berücksichtigen die Bedingungen die Credit-Regeln für das Hinzufügen von Ausgaben per KI aus mehreren Fotos sowie den Nichtabzug beim Abbruch von KI-Anfragen.",
+          [
+            "Nutzungsbedingungen: Beim gleichzeitigen Hinzufügen von Ausgaben per KI aus mehreren Fotos (bis zu 10 Fotos) wird vorab geprüft, ob Credits für die ausgewählten Fotos ausreichen; abgerechnet werden am Ende 3 Credits für das erste Foto mit erkannter Ausgabe und 2 Credits für jedes weitere solche Foto (kein Abzug bei fehlgeschlagener Verarbeitung oder fehlender Ausgabe; die Einzel-Ausfüllung für Ticket oder Ausgabe bleibt bei 3 Credits)",
+            "Nutzungsbedingungen: Klarstellung, dass vor Abschluss der Serververarbeitung abgebrochene KI-Anfragen nicht berechnet werden",
+            "Nutzungsbedingungen: Berücksichtigung benutzerdefinierter umgerechneter Beträge bei Ausgaben in der Leistungsbeschreibung"
+          ],
+          "Wenn Sie mit den geänderten Bedingungen nicht einverstanden sind, können Sie den Dienst beenden und Ihr Konto vor dem Inkrafttreten löschen. Wenn Sie den Dienst danach weiter nutzen, gilt dies als Zustimmung zu den Änderungen, außer wenn das Gesetz Ihre ausdrückliche Zustimmung verlangt."
+        ],
+        "es": [
+          "Los Términos del servicio de SOMEWHERE cambian el 12 de diciembre de 2026. Las actualizaciones del 5 y del 8 de diciembre de 2026 entran en vigor según lo previsto, y desde el 12 de diciembre los Términos reflejan las reglas de créditos para añadir gastos con IA desde varias fotos y la exención de cobro al cancelar solicitudes de IA.",
+          [
+            "Términos del servicio: al añadir gastos en lote con IA a partir de varias fotos (hasta 10 fotos a la vez), se comprueba primero el saldo según las fotos seleccionadas y al finalizar se cobran 3 créditos por la primera foto con gasto reconocido y 2 créditos por cada foto adicional con gasto reconocido (sin cargo en fotos sin gasto reconocido o fallidas; el relleno individual de billete o gasto con IA sigue en 3 créditos)",
+            "Términos del servicio: se aclara que las solicitudes de IA canceladas por el usuario antes de que el servidor complete la operación no se cobran",
+            "Términos del servicio: se refleja la configuración de importes convertidos personalizados en los gastos dentro de la descripción del servicio"
+          ],
+          "Si no está de acuerdo con los Términos actualizados, puede dejar de usar el Servicio y eliminar su cuenta antes de la fecha de entrada en vigor. Si continúa usando el Servicio después de esa fecha, se considerará que acepta los cambios, salvo cuando la ley exija su consentimiento explícito."
+        ]
+      },
+      "links": [
+        {
+          "href": "/terms?version=2026-12-12",
+          "label": {
+            "ko": "개정 약관 보기",
+            "en": "View the updated Terms",
+            "ja": "改定後の利用規約を見る",
+            "zh-CN": "查看修订后的服务条款",
+            "zh-TW": "查看修訂後的服務條款",
+            "fr": "Voir les Conditions mises à jour",
+            "de": "Aktualisierte Nutzungsbedingungen ansehen",
+            "es": "Ver los Términos actualizados"
+          }
+        }
+      ]
+    },
+    {
       "id": "2026-11-legal-update-feedback-promo",
       "date": "2026.11.30",
       "title": {
