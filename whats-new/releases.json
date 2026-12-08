@@ -1,6 +1,32 @@
 {
   "releases": [
     {
+      "version": "4.8.1",
+      "date": "2026.12.07",
+      "items": [
+        {
+          "ko": "새 지출·공동경비에 여행별로 마지막에 사용한 통화 자동 적용",
+          "en": "Remembers the last currency you used in each trip for new expenses and shared fund contributions",
+          "ja": "新しい支出・共同経費に旅行ごとに最後に使った通貨を自動適用",
+          "zh-CN": "新增支出与共同经费时自动使用该旅行上次使用的货币",
+          "zh-TW": "新增支出與公費時自動使用該旅行上次使用的貨幣",
+          "fr": "Reprise de la dernière devise utilisée dans chaque voyage pour les nouvelles dépenses et apports à la cagnotte commune",
+          "de": "Merkt sich pro Reise die zuletzt verwendete Währung für neue Ausgaben und Einzahlungen in die Gemeinschaftskasse",
+          "es": "Recuerda la última moneda que usaste en cada viaje para nuevos gastos y aportaciones al fondo común"
+        },
+        {
+          "ko": "버그 수정 및 앱 안정성 개선",
+          "en": "Fixes bugs and improves app stability",
+          "ja": "バグ修正とアプリの安定性向上",
+          "zh-CN": "修复错误并提升应用稳定性",
+          "zh-TW": "修正錯誤並提升 App 穩定性",
+          "fr": "Corrections de bugs et amélioration de la stabilité de l’app",
+          "de": "Fehlerbehebungen und verbesserte App-Stabilität",
+          "es": "Corrección de errores y mejoras de estabilidad de la app"
+        }
+      ]
+    },
+    {
       "version": "4.8.0",
       "date": "2026.12.03",
       "items": [
