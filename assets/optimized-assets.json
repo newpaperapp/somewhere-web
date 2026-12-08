@@ -3,242 +3,242 @@
     {
       "source": "1-apple-de-trips.png",
       "output": "assets/img/screens/1-apple-de-trips.webp",
-      "before": 1631754,
-      "after": 212238
+      "before": 1632933,
+      "after": 212210
     },
     {
       "source": "1-apple-en-trips.png",
       "output": "assets/img/screens/1-apple-en-trips.webp",
-      "before": 1626028,
-      "after": 208334
+      "before": 1627287,
+      "after": 208566
     },
     {
       "source": "1-apple-es-trips.png",
       "output": "assets/img/screens/1-apple-es-trips.webp",
-      "before": 1635048,
-      "after": 212224
+      "before": 1635285,
+      "after": 212426
     },
     {
       "source": "1-apple-fr-trips.png",
       "output": "assets/img/screens/1-apple-fr-trips.webp",
-      "before": 1639029,
-      "after": 214030
+      "before": 1640174,
+      "after": 214520
     },
     {
       "source": "1-apple-ja-trips.png",
       "output": "assets/img/screens/1-apple-ja-trips.webp",
-      "before": 1630377,
-      "after": 211550
+      "before": 1631733,
+      "after": 211920
     },
     {
       "source": "1-apple-ko-trips.png",
       "output": "assets/img/screens/1-apple-ko-trips.webp",
-      "before": 1627980,
-      "after": 210008
+      "before": 1627651,
+      "after": 209900
     },
     {
       "source": "1-apple-zh-cn-trips.png",
       "output": "assets/img/screens/1-apple-zh-cn-trips.webp",
-      "before": 1633378,
-      "after": 211736
+      "before": 1634836,
+      "after": 212066
     },
     {
       "source": "1-apple-zh-tw-trips.png",
       "output": "assets/img/screens/1-apple-zh-tw-trips.webp",
-      "before": 1634711,
-      "after": 213114
+      "before": 1636195,
+      "after": 213158
     },
     {
       "source": "10-apple-de-supplies.png",
       "output": "assets/img/screens/10-apple-de-supplies.webp",
-      "before": 310091,
-      "after": 58110
+      "before": 312293,
+      "after": 58890
     },
     {
       "source": "10-apple-de-ticket.png",
       "output": "assets/img/screens/10-apple-de-ticket.webp",
-      "before": 357988,
-      "after": 74804
+      "before": 355010,
+      "after": 73766
     },
     {
       "source": "10-apple-en-supplies.png",
       "output": "assets/img/screens/10-apple-en-supplies.webp",
-      "before": 305759,
-      "after": 55760
+      "before": 308806,
+      "after": 56662
     },
     {
       "source": "10-apple-en-ticket.png",
       "output": "assets/img/screens/10-apple-en-ticket.webp",
-      "before": 353016,
-      "after": 73658
+      "before": 349692,
+      "after": 73086
     },
     {
       "source": "10-apple-es-supplies.png",
       "output": "assets/img/screens/10-apple-es-supplies.webp",
-      "before": 314020,
-      "after": 59716
+      "before": 316617,
+      "after": 60488
     },
     {
       "source": "10-apple-es-ticket.png",
       "output": "assets/img/screens/10-apple-es-ticket.webp",
-      "before": 365602,
-      "after": 78426
+      "before": 359846,
+      "after": 75660
     },
     {
       "source": "10-apple-fr-supplies.png",
       "output": "assets/img/screens/10-apple-fr-supplies.webp",
-      "before": 321988,
-      "after": 62888
+      "before": 324490,
+      "after": 63588
     },
     {
       "source": "10-apple-fr-ticket.png",
       "output": "assets/img/screens/10-apple-fr-ticket.webp",
-      "before": 361312,
-      "after": 76516
+      "before": 358960,
+      "after": 75208
     },
     {
       "source": "10-apple-ja-supplies.png",
       "output": "assets/img/screens/10-apple-ja-supplies.webp",
-      "before": 302860,
-      "after": 53658
+      "before": 305296,
+      "after": 54420
     },
     {
       "source": "10-apple-ja-ticket.png",
       "output": "assets/img/screens/10-apple-ja-ticket.webp",
-      "before": 345789,
-      "after": 71064
+      "before": 346864,
+      "after": 70890
     },
     {
       "source": "10-apple-ko-supplies.png",
       "output": "assets/img/screens/10-apple-ko-supplies.webp",
-      "before": 282465,
-      "after": 47510
+      "before": 285217,
+      "after": 48284
     },
     {
       "source": "10-apple-ko-ticket.png",
       "output": "assets/img/screens/10-apple-ko-ticket.webp",
-      "before": 325906,
-      "after": 63970
+      "before": 325932,
+      "after": 63696
     },
     {
       "source": "10-apple-zh-cn-supplies.png",
       "output": "assets/img/screens/10-apple-zh-cn-supplies.webp",
-      "before": 292306,
-      "after": 50922
+      "before": 295000,
+      "after": 51920
     },
     {
       "source": "10-apple-zh-cn-ticket.png",
       "output": "assets/img/screens/10-apple-zh-cn-ticket.webp",
-      "before": 344503,
-      "after": 71788
+      "before": 343537,
+      "after": 70688
     },
     {
       "source": "10-apple-zh-tw-supplies.png",
       "output": "assets/img/screens/10-apple-zh-tw-supplies.webp",
-      "before": 295028,
-      "after": 52236
+      "before": 297709,
+      "after": 53018
     },
     {
       "source": "10-apple-zh-tw-ticket.png",
       "output": "assets/img/screens/10-apple-zh-tw-ticket.webp",
-      "before": 350667,
-      "after": 74156
+      "before": 353204,
+      "after": 74376
     },
     {
       "source": "2-android-de-tripmap.png",
       "output": "assets/img/screens/2-android-de-tripmap.webp",
-      "before": 551021,
-      "after": 122358
+      "before": 549724,
+      "after": 122056
     },
     {
       "source": "2-android-en-tripmap.png",
       "output": "assets/img/screens/2-android-en-tripmap.webp",
-      "before": 552997,
-      "after": 122522
+      "before": 551972,
+      "after": 122344
     },
     {
       "source": "2-android-es-tripmap.png",
       "output": "assets/img/screens/2-android-es-tripmap.webp",
-      "before": 551961,
-      "after": 122416
+      "before": 550768,
+      "after": 122220
     },
     {
       "source": "2-android-fr-tripmap.png",
       "output": "assets/img/screens/2-android-fr-tripmap.webp",
-      "before": 549049,
-      "after": 121814
+      "before": 549199,
+      "after": 121938
     },
     {
       "source": "2-android-ja-tripmap.png",
       "output": "assets/img/screens/2-android-ja-tripmap.webp",
-      "before": 542813,
-      "after": 120856
+      "before": 542723,
+      "after": 120770
     },
     {
       "source": "2-android-ko-tripmap.png",
       "output": "assets/img/screens/2-android-ko-tripmap.webp",
-      "before": 513765,
-      "after": 114318
+      "before": 515945,
+      "after": 114990
     },
     {
       "source": "2-android-zh-cn-tripmap.png",
       "output": "assets/img/screens/2-android-zh-cn-tripmap.webp",
-      "before": 555813,
-      "after": 124178
+      "before": 555639,
+      "after": 124392
     },
     {
       "source": "2-android-zh-tw-tripmap.png",
       "output": "assets/img/screens/2-android-zh-tw-tripmap.webp",
-      "before": 558809,
-      "after": 125290
+      "before": 559134,
+      "after": 125316
     },
     {
       "source": "3-apple-de-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-de-tablet-tripmap.webp",
-      "before": 855234,
-      "after": 175012
+      "before": 938715,
+      "after": 196784
     },
     {
       "source": "3-apple-en-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-en-tablet-tripmap.webp",
-      "before": 856936,
-      "after": 175182
+      "before": 940942,
+      "after": 197118
     },
     {
       "source": "3-apple-es-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-es-tablet-tripmap.webp",
-      "before": 854524,
-      "after": 174808
+      "before": 937861,
+      "after": 196850
     },
     {
       "source": "3-apple-fr-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-fr-tablet-tripmap.webp",
-      "before": 852329,
-      "after": 174686
+      "before": 936785,
+      "after": 196842
     },
     {
       "source": "3-apple-ja-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-ja-tablet-tripmap.webp",
-      "before": 846071,
-      "after": 172912
+      "before": 946113,
+      "after": 199096
     },
     {
       "source": "3-apple-ko-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-ko-tablet-tripmap.webp",
-      "before": 782660,
-      "after": 160760
+      "before": 862464,
+      "after": 181740
     },
     {
       "source": "3-apple-zh-cn-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-zh-cn-tablet-tripmap.webp",
-      "before": 857286,
-      "after": 175596
+      "before": 954945,
+      "after": 201792
     },
     {
       "source": "3-apple-zh-tw-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-zh-tw-tablet-tripmap.webp",
-      "before": 859718,
-      "after": 176502
+      "before": 957358,
+      "after": 202148
     },
     {
       "source": "4-apple-de-live-activities-dynamic-island.png",
@@ -339,146 +339,146 @@
     {
       "source": "6-apple-de-expense.png",
       "output": "assets/img/screens/6-apple-de-expense.webp",
-      "before": 449633,
-      "after": 108926
+      "before": 448580,
+      "after": 108178
     },
     {
       "source": "6-apple-en-expense.png",
       "output": "assets/img/screens/6-apple-en-expense.webp",
-      "before": 445874,
-      "after": 108324
+      "before": 450593,
+      "after": 109298
     },
     {
       "source": "6-apple-es-expense.png",
       "output": "assets/img/screens/6-apple-es-expense.webp",
-      "before": 444255,
-      "after": 106500
+      "before": 447131,
+      "after": 107020
     },
     {
       "source": "6-apple-fr-expense.png",
       "output": "assets/img/screens/6-apple-fr-expense.webp",
-      "before": 447611,
-      "after": 107924
+      "before": 448930,
+      "after": 107942
     },
     {
       "source": "6-apple-ja-expense.png",
       "output": "assets/img/screens/6-apple-ja-expense.webp",
-      "before": 435452,
-      "after": 103462
+      "before": 440012,
+      "after": 104438
     },
     {
       "source": "6-apple-ko-expense.png",
       "output": "assets/img/screens/6-apple-ko-expense.webp",
-      "before": 407419,
-      "after": 96756
+      "before": 412364,
+      "after": 97706
     },
     {
       "source": "6-apple-zh-cn-expense.png",
       "output": "assets/img/screens/6-apple-zh-cn-expense.webp",
-      "before": 428005,
-      "after": 101540
+      "before": 429910,
+      "after": 101416
     },
     {
       "source": "6-apple-zh-tw-expense.png",
       "output": "assets/img/screens/6-apple-zh-tw-expense.webp",
-      "before": 429240,
-      "after": 102182
+      "before": 431428,
+      "after": 102244
     },
     {
       "source": "7-apple-de-tripmates.png",
       "output": "assets/img/screens/7-apple-de-tripmates.webp",
-      "before": 426774,
-      "after": 80194
+      "before": 426825,
+      "after": 80488
     },
     {
       "source": "7-apple-en-tripmates.png",
       "output": "assets/img/screens/7-apple-en-tripmates.webp",
-      "before": 412124,
-      "after": 74686
+      "before": 412881,
+      "after": 74846
     },
     {
       "source": "7-apple-es-tripmates.png",
       "output": "assets/img/screens/7-apple-es-tripmates.webp",
-      "before": 426524,
-      "after": 80492
+      "before": 427112,
+      "after": 80320
     },
     {
       "source": "7-apple-fr-tripmates.png",
       "output": "assets/img/screens/7-apple-fr-tripmates.webp",
-      "before": 426816,
-      "after": 80500
+      "before": 427688,
+      "after": 80598
     },
     {
       "source": "7-apple-ja-tripmates.png",
       "output": "assets/img/screens/7-apple-ja-tripmates.webp",
-      "before": 422685,
-      "after": 78516
+      "before": 423649,
+      "after": 78712
     },
     {
       "source": "7-apple-ko-tripmates.png",
       "output": "assets/img/screens/7-apple-ko-tripmates.webp",
-      "before": 402728,
-      "after": 71446
+      "before": 402509,
+      "after": 71220
     },
     {
       "source": "7-apple-zh-cn-tripmates.png",
       "output": "assets/img/screens/7-apple-zh-cn-tripmates.webp",
-      "before": 417413,
-      "after": 77648
+      "before": 418162,
+      "after": 77936
     },
     {
       "source": "7-apple-zh-tw-tripmates.png",
       "output": "assets/img/screens/7-apple-zh-tw-tripmates.webp",
-      "before": 418763,
-      "after": 77214
+      "before": 419416,
+      "after": 77576
     },
     {
       "source": "8-android-de-foldable-trip.png",
       "output": "assets/img/screens/8-android-de-foldable-trip.webp",
-      "before": 766331,
-      "after": 167916
+      "before": 797327,
+      "after": 177232
     },
     {
       "source": "8-android-en-foldable-trip.png",
       "output": "assets/img/screens/8-android-en-foldable-trip.webp",
-      "before": 735226,
-      "after": 155610
+      "before": 760913,
+      "after": 163206
     },
     {
       "source": "8-android-es-foldable-trip.png",
       "output": "assets/img/screens/8-android-es-foldable-trip.webp",
-      "before": 747978,
-      "after": 160674
+      "before": 776967,
+      "after": 169594
     },
     {
       "source": "8-android-fr-foldable-trip.png",
       "output": "assets/img/screens/8-android-fr-foldable-trip.webp",
-      "before": 759386,
-      "after": 165298
+      "before": 801394,
+      "after": 178188
     },
     {
       "source": "8-android-ja-foldable-trip.png",
       "output": "assets/img/screens/8-android-ja-foldable-trip.webp",
-      "before": 740426,
-      "after": 157014
+      "before": 772692,
+      "after": 166302
     },
     {
       "source": "8-android-ko-foldable-trip.png",
       "output": "assets/img/screens/8-android-ko-foldable-trip.webp",
-      "before": 701265,
-      "after": 146498
+      "before": 707147,
+      "after": 150038
     },
     {
       "source": "8-android-zh-cn-foldable-trip.png",
       "output": "assets/img/screens/8-android-zh-cn-foldable-trip.webp",
-      "before": 729992,
-      "after": 153966
+      "before": 760804,
+      "after": 163902
     },
     {
       "source": "8-android-zh-tw-foldable-trip.png",
       "output": "assets/img/screens/8-android-zh-tw-foldable-trip.webp",
-      "before": 734914,
-      "after": 156460
+      "before": 776594,
+      "after": 169246
     }
   ],
   "font": {
@@ -491,8 +491,8 @@
       },
       {
         "output": "assets/fonts/subsets/Pretendard-ko-common.woff2",
-        "bytes": 45656,
-        "codepointCount": 241
+        "bytes": 53584,
+        "codepointCount": 287
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-00.woff2",
@@ -516,253 +516,248 @@
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-04.woff2",
-        "bytes": 16376,
+        "bytes": 16644,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-05.woff2",
-        "bytes": 56168,
+        "bytes": 57740,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-06.woff2",
-        "bytes": 77524,
+        "bytes": 77876,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-07.woff2",
-        "bytes": 38104,
+        "bytes": 38196,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-08.woff2",
-        "bytes": 47476,
+        "bytes": 47776,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-09.woff2",
-        "bytes": 48612,
-        "codepointCount": 256
-      },
-      {
-        "output": "assets/fonts/subsets/Pretendard-extra-10.woff2",
-        "bytes": 54088,
-        "codepointCount": 256
-      },
-      {
-        "output": "assets/fonts/subsets/Pretendard-extra-11.woff2",
-        "bytes": 61704,
-        "codepointCount": 256
-      },
-      {
-        "output": "assets/fonts/subsets/Pretendard-extra-12.woff2",
-        "bytes": 50736,
-        "codepointCount": 256
-      },
-      {
-        "output": "assets/fonts/subsets/Pretendard-extra-13.woff2",
-        "bytes": 50324,
-        "codepointCount": 256
-      },
-      {
-        "output": "assets/fonts/subsets/Pretendard-extra-14.woff2",
-        "bytes": 46532,
-        "codepointCount": 256
-      },
-      {
-        "output": "assets/fonts/subsets/Pretendard-extra-15.woff2",
         "bytes": 49172,
         "codepointCount": 256
       },
       {
+        "output": "assets/fonts/subsets/Pretendard-extra-10.woff2",
+        "bytes": 54064,
+        "codepointCount": 256
+      },
+      {
+        "output": "assets/fonts/subsets/Pretendard-extra-11.woff2",
+        "bytes": 61928,
+        "codepointCount": 256
+      },
+      {
+        "output": "assets/fonts/subsets/Pretendard-extra-12.woff2",
+        "bytes": 50720,
+        "codepointCount": 256
+      },
+      {
+        "output": "assets/fonts/subsets/Pretendard-extra-13.woff2",
+        "bytes": 49960,
+        "codepointCount": 256
+      },
+      {
+        "output": "assets/fonts/subsets/Pretendard-extra-14.woff2",
+        "bytes": 46376,
+        "codepointCount": 256
+      },
+      {
+        "output": "assets/fonts/subsets/Pretendard-extra-15.woff2",
+        "bytes": 49004,
+        "codepointCount": 256
+      },
+      {
         "output": "assets/fonts/subsets/Pretendard-extra-16.woff2",
-        "bytes": 52620,
+        "bytes": 52624,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-17.woff2",
-        "bytes": 52336,
+        "bytes": 53100,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-18.woff2",
-        "bytes": 53708,
+        "bytes": 54412,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-19.woff2",
-        "bytes": 49460,
+        "bytes": 49588,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-20.woff2",
-        "bytes": 49996,
+        "bytes": 49832,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-21.woff2",
-        "bytes": 43532,
+        "bytes": 42572,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-22.woff2",
-        "bytes": 48468,
+        "bytes": 48940,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-23.woff2",
-        "bytes": 45148,
+        "bytes": 44992,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-24.woff2",
-        "bytes": 46012,
+        "bytes": 47544,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-25.woff2",
-        "bytes": 50044,
+        "bytes": 49564,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-26.woff2",
-        "bytes": 43584,
+        "bytes": 45180,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-27.woff2",
-        "bytes": 48328,
+        "bytes": 48260,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-28.woff2",
-        "bytes": 47760,
+        "bytes": 48992,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-29.woff2",
-        "bytes": 58860,
+        "bytes": 57672,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-30.woff2",
-        "bytes": 55500,
+        "bytes": 54748,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-31.woff2",
-        "bytes": 61272,
+        "bytes": 59560,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-32.woff2",
-        "bytes": 57276,
+        "bytes": 56888,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-33.woff2",
-        "bytes": 56612,
+        "bytes": 59108,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-34.woff2",
-        "bytes": 62276,
+        "bytes": 58584,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-35.woff2",
-        "bytes": 56396,
+        "bytes": 56188,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-36.woff2",
-        "bytes": 56736,
+        "bytes": 60132,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-37.woff2",
-        "bytes": 50832,
+        "bytes": 56584,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-38.woff2",
-        "bytes": 62044,
+        "bytes": 58628,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-39.woff2",
-        "bytes": 54592,
+        "bytes": 50608,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-40.woff2",
-        "bytes": 55640,
+        "bytes": 55944,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-41.woff2",
-        "bytes": 55412,
+        "bytes": 53148,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-42.woff2",
-        "bytes": 52432,
+        "bytes": 55560,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-43.woff2",
-        "bytes": 56988,
+        "bytes": 54420,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-44.woff2",
-        "bytes": 49840,
+        "bytes": 49776,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-45.woff2",
-        "bytes": 48760,
+        "bytes": 52376,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-46.woff2",
-        "bytes": 44096,
+        "bytes": 45216,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-47.woff2",
-        "bytes": 48956,
+        "bytes": 46680,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-48.woff2",
-        "bytes": 54528,
+        "bytes": 53792,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-49.woff2",
-        "bytes": 65860,
+        "bytes": 65660,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-50.woff2",
-        "bytes": 56428,
+        "bytes": 46208,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-51.woff2",
-        "bytes": 51520,
+        "bytes": 63588,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-52.woff2",
-        "bytes": 69948,
-        "codepointCount": 256
-      },
-      {
-        "output": "assets/fonts/subsets/Pretendard-extra-53.woff2",
-        "bytes": 2104,
-        "codepointCount": 2
+        "bytes": 51944,
+        "codepointCount": 212
       }
     ]
   }

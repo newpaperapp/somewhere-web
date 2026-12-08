@@ -473,17 +473,15 @@ def whats_new(output, data):
         json.dumps({"releases": releases}, ensure_ascii=False, indent=2) + "\n")
     ko = data["translations"]["ko"]
     cards = []
-    for index, release in enumerate(releases):
-        badge = (f'<span class="news-card__badge" data-i18n="whatsNew.latest">{html.escape(ko["whatsNew.latest"])}</span>'
-                 if index == 0 else "")
+    for release in releases:
         items = "".join(
             f'<li data-news-item="{html.escape(json.dumps(item, ensure_ascii=False), quote=True)}">'
             f'{html.escape(item.get("ko") or item["en"])}</li>'
             for item in release["items"])
         cards.append(
-            f'<section class="news-card{" news-card--latest" if index == 0 else ""}">'
+            f'<section class="news-card">'
             f'<div class="news-card__header"><h2 class="news-card__version">v{html.escape(release["version"])}</h2>'
-            f'{badge}<span class="news-card__date">{html.escape(release["date"])}</span></div>'
+            f'<span class="news-card__date">{html.escape(release["date"])}</span></div>'
             f'<ul class="news-card__items">{items}</ul></section>')
     if not cards:
         cards.append(f'<p class="news-status" data-i18n="whatsNew.empty">{html.escape(ko["whatsNew.empty"])}</p>')
