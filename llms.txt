@@ -18,9 +18,9 @@ The SOMEWHERE travel planner app (여행 계획 앱 "SOMEWHERE", developed by NP
 
 - [App Store](https://apps.apple.com/app/id6780403625)
 - [Google Play](https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere)
-- [What's new](https://npsomewhere.com/whats-new/): Release notes for each app version
-- [Notices](https://npsomewhere.com/notices/): Service announcements and policy updates
-- [Import places from Google Maps](https://npsomewhere.com/import-place): Guide to saving shared Google Maps places and public lists into a trip
+- [What's new](https://npsomewhere.com/en/whats-new/): Release notes for each app version
+- [Notices](https://npsomewhere.com/en/notices/): Service announcements and policy updates
+- [Import places from Google Maps](https://npsomewhere.com/en/import-place/): Guide to saving shared Google Maps places and public lists into a trip
 
 ## Optional
 

@@ -13,8 +13,11 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self';"
     />
 
-    <link rel="icon" type="image/svg+xml" href="assets/img/app-icon.svg" />
-    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/app-icon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/css/fonts.css?v=20261210-fonts" />
     <link rel="stylesheet" href="assets/css/style.css?v=20260926-seo" />
     <style>
       .redirect--auto #auto-state.hidden { display: block; }
@@ -28,14 +31,14 @@
   <body>
     <main class="redirect">
       <div class="redirect__card">
-        <img class="redirect__logo" src="assets/img/app-icon.svg" alt="SOMEWHERE" />
+        <img class="redirect__logo" src="assets/img/app-icon.svg" alt="SOMEWHERE" width="76" height="76" />
 
         <!-- shown while auto-redirecting on mobile -->
         <div id="auto-state" class="hidden">
           <div class="spinner" aria-hidden="true"></div>
           <h1 data-i18n="redirect.auto.title">스토어로 이동 중…</h1>
           <p data-i18n="redirect.auto.sub">잠시만 기다려 주세요</p>
-          <a class="redirect__home" href="index.html" data-i18n="redirect.home">홈으로</a>
+          <a class="redirect__home" href="/" data-home-link data-i18n="redirect.home">홈으로</a>
         </div>
 
         <!-- shown on desktop / unknown platforms -->
@@ -62,7 +65,7 @@
               <span class="cta__qr-label" data-i18n="cta.qr">카메라로 스캔해서 다운로드</span>
             </div>
           </div>
-          <a class="redirect__home" href="index.html" data-i18n="redirect.home">홈으로</a>
+          <a class="redirect__home" href="/" data-home-link data-i18n="redirect.home">홈으로</a>
           <p class="store-legal" data-i18n="footer.legal">
             Apple and the Apple logo are trademarks of Apple Inc., registered in
             the U.S. and other countries. App Store is a service mark of Apple

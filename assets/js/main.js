@@ -73,11 +73,13 @@
       if (cfg.PLAY_STORE_URL) a.href = cfg.PLAY_STORE_URL;
     });
     document.querySelectorAll("[data-contact-email]").forEach((el) => {
-      if (!el.textContent.trim()) el.textContent = cfg.CONTACT_EMAIL;
+      if (!el.textContent.trim() && cfg.CONTACT_EMAIL) el.textContent = cfg.CONTACT_EMAIL;
       el.removeAttribute("role");
       el.removeAttribute("tabindex");
       const copyButton = el.nextElementSibling;
-      const copyLabel = localized("footer.copyEmail", "Copy email address");
+      const copyLabel =
+        el.getAttribute("data-copy-email-label") ||
+        localized("footer.copyEmail", "Copy email address");
 
       // Keep an existing copy button localized after a language change.
       if (copyButton && copyButton.classList.contains("copy-btn")) {
@@ -93,7 +95,7 @@
       el.insertAdjacentElement("afterend", btn);
 
       btn.addEventListener("click", async function () {
-        const email = el.textContent.trim() || cfg.CONTACT_EMAIL;
+        const email = el.textContent.trim() || cfg.CONTACT_EMAIL || "contact@npsomewhere.com";
         try {
           await copyText(email);
           btn.innerHTML = copyButtonIcon(true);
@@ -103,12 +105,12 @@
             btn.classList.remove("is-copied");
           }, 1200);
         } catch (_) {
-          window.prompt(btn.getAttribute("aria-label"), cfg.CONTACT_EMAIL);
+          window.prompt(btn.getAttribute("aria-label"), email);
         }
       });
     });
     document.querySelectorAll("[data-developer]").forEach((el) => {
-      el.textContent = cfg.DEVELOPER;
+      if (cfg.DEVELOPER) el.textContent = cfg.DEVELOPER;
     });
   }
 
@@ -174,6 +176,48 @@
     });
   }
 
+  /* ---- Legal regional routing (preserves saved choice / EU-EN / ZH-EN) --- */
+  function wireLegalLinks() {
+    const euEeaCountries = new Set([
+      "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR",
+      "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MT", "NL", "NO", "PL", "PT",
+      "RO", "SE", "SI", "SK",
+    ]);
+
+    document.querySelectorAll("a[data-legal-route]").forEach((link) => {
+      if (link.dataset.legalBound) return;
+      link.dataset.legalBound = "1";
+      link.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+          return;
+        }
+        const doc = link.getAttribute("data-legal-route");
+        if (doc !== "privacy" && doc !== "terms") return;
+        let savedRegion = null;
+        try { savedRegion = localStorage.getItem("somewhere-legal-region"); } catch (_) {}
+        const pageLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+        if (savedRegion && ["kr", "jp", "us", "eu"].includes(savedRegion)) {
+          e.preventDefault();
+          window.location.assign(`/${doc}/`);
+          return;
+        }
+        if (pageLang.startsWith("zh")) {
+          e.preventDefault();
+          window.location.assign(`/${doc}.html?lang=en`);
+          return;
+        }
+        if (pageLang === "en") {
+          let region = null;
+          try { region = new Intl.Locale(navigator.language || "en").region; } catch (_) {}
+          if (region && euEeaCountries.has(region)) {
+            e.preventDefault();
+            window.location.assign(`/eu/${doc}.html`);
+          }
+        }
+      });
+    });
+  }
+
   /* ---- QR scroll --------------------------------------------------------- */
   function wireQRScroll() {
     document.querySelectorAll("[data-action='scroll-to-qr']").forEach((btn) => {
@@ -234,6 +278,7 @@
     }
 
     wireStoreLinks();
+    wireLegalLinks();
     wireQRCodes();
     wireQRScroll();
     wireNavReveal();
@@ -242,6 +287,21 @@
     document.querySelectorAll("[data-action='change-lang']").forEach((select) => {
       select.addEventListener("change", function () {
         if (window.SomewhereI18N) window.SomewhereI18N.selectLang(select.value);
+      });
+    });
+
+    document.querySelectorAll("[data-feature-language], [data-route-language]").forEach((select) => {
+      if (select.dataset.routeLangBound) return;
+      select.dataset.routeLangBound = "1";
+      select.addEventListener("change", function () {
+        try {
+          localStorage.setItem("somewhere-lang-explicit", select.value);
+          localStorage.setItem("somewhere-lang", select.value);
+        } catch (_) {}
+        const option = select.selectedOptions && select.selectedOptions[0];
+        if (option && option.dataset.href) {
+          window.location.assign(option.dataset.href);
+        }
       });
     });
 

@@ -1,30 +1,47 @@
-/* Apply the language the app passes as ?lang= without changing the site's saved language.
-   Shared by the pages the app opens in its in-app browser. */
+/* Redirect explicit ?lang= links (for example from the mobile app's in-app browser)
+   to the matching static localized alternate URL without modifying stored site language.
+   Crawlers and direct visitors without ?lang= see no redirect. */
 (function () {
-  // Android reports Chinese as a bare "zh", so the browser's own Chinese variant decides
-  // between Simplified and Traditional.
-  function requestedLang() {
-    const param = new URLSearchParams(window.location.search).get("lang");
-    if (!param) return null;
-    if (param.toLowerCase() === "zh") {
+  const params = new URLSearchParams(window.location.search);
+  const param = params.get("lang");
+  if (!param) return;
+
+  function resolveLang(raw) {
+    let value = String(raw || "").trim().replace(/_/g, "-").toLowerCase();
+    // Android reports Chinese as a bare "zh", so check the browser's Chinese variant.
+    if (value === "zh") {
       const browserZh = (navigator.languages || []).find((lang) => /^zh/i.test(lang));
-      if (browserZh) return browserZh;
+      if (browserZh) value = browserZh.replace(/_/g, "-").toLowerCase();
     }
-    return param;
+    if (value.startsWith("ko")) return "ko";
+    if (value.startsWith("ja")) return "ja";
+    if (value.startsWith("fr")) return "fr";
+    if (value.startsWith("de")) return "de";
+    if (value.startsWith("es")) return "es";
+    if (value.startsWith("zh")) return /(?:-tw|-hk|-mo|hant)/.test(value) ? "zh-TW" : "zh-CN";
+    return "en";
   }
 
-  // Call after main.js has applied the stored preference. applyLang() saves the language for
-  // the whole site; restore the saved value so a link from the app does not change the
-  // language of the site's other pages.
-  window.applyAppLang = function () {
-    const lang = requestedLang();
-    if (!lang || !window.SomewhereI18N) return;
-    let saved = null;
-    try { saved = localStorage.getItem("somewhere-lang"); } catch (_) {}
-    window.SomewhereI18N.applyLang(lang);
+  const target = resolveLang(param);
+  const current = (document.documentElement.getAttribute("lang") || "").trim();
+  if (current.toLowerCase() === target.toLowerCase()) return;
+
+  function alternateHref(lang) {
+    const link = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
+    if (!link || !link.href) return null;
     try {
-      if (saved === null) localStorage.removeItem("somewhere-lang");
-      else localStorage.setItem("somewhere-lang", saved);
+      const url = new URL(link.href);
+      if (url.origin === window.location.origin || url.hostname === "npsomewhere.com") {
+        return url.pathname;
+      }
     } catch (_) {}
-  };
+    return null;
+  }
+
+  const dest = alternateHref(target) || alternateHref("en");
+  if (dest && dest !== window.location.pathname) {
+    params.delete("lang");
+    const rest = params.toString();
+    window.location.replace(dest + (rest ? "?" + rest : "") + window.location.hash);
+  }
 })();

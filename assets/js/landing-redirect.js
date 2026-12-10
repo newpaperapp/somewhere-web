@@ -1,34 +1,66 @@
-/* Send returning visitors from the root page to their chosen language page,
-   and on every landing page suggest the browser's language without
-   redirecting. Crawlers render with a browser locale but no stored
-   preference, so each localized page stays distinct for hreflang. */
+/* Send returning visitors from the default Korean page to their chosen language page,
+   and on every localized static page suggest the browser's language without
+   redirecting crawlers. Self-contained so static pages need not load i18n.js. */
 (function () {
-  const supported = ["ko", "en", "ja", "zh-CN", "zh-TW", "fr", "de", "es"];
+  const allSupported = ["ko", "en", "ja", "zh-CN", "zh-TW", "fr", "de", "es"];
   const explicitKey = "somewhere-lang-explicit";
   const storedKey = "somewhere-lang";
   const dismissedKey = "somewhere-lang-banner-dismissed";
+  const bannerCopy = {
+    ko: { message: "이 페이지는 한국어로도 볼 수 있어요", action: "한국어로 보기", close: "닫기" },
+    en: { message: "This page is also available in English", action: "View in English", close: "Close" },
+    ja: { message: "このページは日本語でもご覧いただけます", action: "日本語で見る", close: "閉じる" },
+    "zh-CN": { message: "此页面也提供简体中文版本", action: "查看简体中文版", close: "关闭" },
+    "zh-TW": { message: "此頁面也提供繁體中文版本", action: "查看繁體中文版", close: "關閉" },
+    fr: { message: "Cette page est aussi disponible en français", action: "Voir en français", close: "Fermer" },
+    de: { message: "Diese Seite gibt es auch auf Deutsch", action: "Auf Deutsch ansehen", close: "Schließen" },
+    es: { message: "Esta página también está disponible en español", action: "Ver en español", close: "Cerrar" },
+  };
 
-  function normalize(value) {
-    const raw = String(value || "").trim().replace(/_/g, "-").toLowerCase();
+  const root = document.documentElement;
+  const pageBase = root.getAttribute("data-page-base") || "";
+  const pageLangsAttr = root.getAttribute("data-page-langs");
+  const supported = pageLangsAttr
+    ? pageLangsAttr.split(",").map((v) => v.trim()).filter(Boolean)
+    : allSupported;
+
+  function normalize(value, pool, resolveBareZh) {
+    const allowed = pool || allSupported;
+    let raw = String(value || "").trim().replace(/_/g, "-").toLowerCase();
     if (!raw) return null;
-    const exact = supported.find((language) => language.toLowerCase() === raw);
+    if (resolveBareZh && raw === "zh") {
+      const browserZh = (navigator.languages || []).find((lang) => /^zh/i.test(lang));
+      if (browserZh) raw = browserZh.replace(/_/g, "-").toLowerCase();
+    }
+    const exact = allowed.find((language) => language.toLowerCase() === raw);
     if (exact) return exact;
-    if (raw.startsWith("ko")) return "ko";
-    if (raw.startsWith("ja")) return "ja";
-    if (raw.startsWith("fr")) return "fr";
-    if (raw.startsWith("de")) return "de";
-    if (raw.startsWith("es")) return "es";
-    if (raw.startsWith("zh")) return /(?:-tw|-hk|-mo|hant)/.test(raw) ? "zh-TW" : "zh-CN";
-    if (raw.startsWith("en")) return "en";
-    return null;
+    let mapped = null;
+    if (raw.startsWith("ko")) mapped = "ko";
+    else if (raw.startsWith("ja")) mapped = "ja";
+    else if (raw.startsWith("fr")) mapped = "fr";
+    else if (raw.startsWith("de")) mapped = "de";
+    else if (raw.startsWith("es")) mapped = "es";
+    else if (raw.startsWith("zh")) mapped = /(?:-tw|-hk|-mo|hant)/.test(raw) ? "zh-TW" : "zh-CN";
+    else if (raw.startsWith("en")) mapped = "en";
+    if (!mapped) return null;
+    if (allowed.includes(mapped)) return mapped;
+    return allowed.includes("en") ? "en" : null;
   }
 
-  const pageLanguage = normalize(document.documentElement.getAttribute("data-page-lang"));
+  const pageLanguage = normalize(root.getAttribute("data-page-lang"), supported);
   if (!pageLanguage) return;
 
   function localizedPath(language) {
-    const home = language === "ko" ? "/" : `/${language.toLowerCase()}/`;
-    return `${home}${window.location.search}${window.location.hash}`;
+    let dest;
+    if (pageBase === "import-place") {
+      dest = language === "ko" ? "/import-place" : "/en/import-place/";
+    } else {
+      dest = language === "ko" ? "/" : `/${language.toLowerCase()}/`;
+    }
+    const params = new URLSearchParams(window.location.search);
+    params.delete("lang");
+    const qs = params.toString();
+    return `${dest}${qs ? "?" + qs : ""}${window.location.hash}`;
   }
 
   function readStorage(key) {
@@ -39,13 +71,25 @@
     try { localStorage.setItem(key, value); } catch (_) { /* Browser storage is optional. */ }
   }
 
-  const explicit = normalize(readStorage(explicitKey));
+  const queryLangParam = new URLSearchParams(window.location.search).get("lang");
+  const queryLanguage = queryLangParam
+    ? (normalize(queryLangParam, supported, true) || (supported.includes("en") ? "en" : pageLanguage))
+    : null;
+  if (queryLanguage && queryLanguage !== pageLanguage) {
+    window.location.replace(localizedPath(queryLanguage));
+    return;
+  }
 
+  const explicit = normalize(readStorage(explicitKey), supported);
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  if (path === "/" || path === "/index.html") {
+  const isDefaultRoot = pageBase === "import-place"
+    ? (path === "/import-place" || path === "/import-place.html")
+    : (path === "/" || path === "/index.html");
+
+  if (isDefaultRoot && !queryLanguage) {
     // The old site saved its Korean root page as if it were a user choice, so
     // a saved "ko" is not treated as a preference here.
-    const saved = normalize(readStorage(storedKey));
+    const saved = normalize(readStorage(storedKey), supported);
     const preferred = explicit || (saved && saved !== "ko" ? saved : null);
     if (preferred && preferred !== pageLanguage) {
       window.location.replace(localizedPath(preferred));
@@ -53,43 +97,60 @@
     }
   }
 
+  function wireLanguagePicker() {
+    document.querySelectorAll("[data-action='change-lang']").forEach((select) => {
+      if (select.dataset.landingLangBound) return;
+      select.dataset.landingLangBound = "1";
+      select.addEventListener("change", () => {
+        const next = normalize(select.value, supported) || "en";
+        writeStorage(explicitKey, next);
+        writeStorage(storedKey, next);
+        if (next !== pageLanguage) {
+          window.location.assign(localizedPath(next));
+        }
+      });
+    });
+  }
+
   const preferences = Array.isArray(navigator.languages) && navigator.languages.length
     ? navigator.languages
     : [navigator.language || "en"];
   let browserLanguage = null;
   for (const preference of preferences) {
-    browserLanguage = normalize(preference);
+    browserLanguage = normalize(preference, supported);
     if (browserLanguage) break;
   }
-  const suggested = explicit || browserLanguage || "en";
-  if (suggested === pageLanguage || readStorage(dismissedKey) === suggested) return;
+  const suggested = explicit || browserLanguage || (supported.includes("en") ? "en" : pageLanguage);
+  const shouldShowBanner = !queryLanguage && suggested !== pageLanguage && readStorage(dismissedKey) !== suggested;
 
   function showBanner() {
-    const i18n = window.SomewhereI18N;
-    const t = (key) => (i18n ? i18n.get(key, suggested) : "");
-    const message = t("langBanner.message");
-    if (!message) return;
+    if (!shouldShowBanner) return;
+    const copy = bannerCopy[suggested] || bannerCopy.en;
+    if (!copy || !copy.message) return;
 
     const banner = document.createElement("div");
     banner.className = "lang-banner";
     banner.setAttribute("role", "region");
-    banner.setAttribute("aria-label", message);
+    banner.setAttribute("aria-label", copy.message);
     banner.lang = suggested;
 
     const text = document.createElement("span");
     text.className = "lang-banner__text";
-    text.textContent = message;
+    text.textContent = copy.message;
 
     const action = document.createElement("a");
     action.className = "lang-banner__action";
     action.href = localizedPath(suggested);
-    action.textContent = t("langBanner.action");
-    action.addEventListener("click", () => writeStorage(explicitKey, suggested));
+    action.textContent = copy.action;
+    action.addEventListener("click", () => {
+      writeStorage(explicitKey, suggested);
+      writeStorage(storedKey, suggested);
+    });
 
     const close = document.createElement("button");
     close.type = "button";
     close.className = "lang-banner__close";
-    close.setAttribute("aria-label", t("langBanner.close"));
+    close.setAttribute("aria-label", copy.close);
     const svgNS = "http://www.w3.org/2000/svg";
     const icon = document.createElementNS(svgNS, "svg");
     icon.setAttribute("viewBox", "0 0 24 24");
@@ -107,9 +168,14 @@
     document.body.appendChild(banner);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", showBanner);
-  } else {
+  function onReady() {
+    wireLanguagePicker();
     showBanner();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
   }
 })();
