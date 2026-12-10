@@ -1,12 +1,14 @@
-"""Prepare quality-90 WebP screenshots and complete, disjoint variable-font subsets.
+"""Prepare quality-90 WebP screenshots (full + responsive) and complete, disjoint variable-font subsets.
 
-Run only when screenshot/font sources or Korean landing copy change.
+Run when screenshot/font sources or Korean/CJK/Latin public copy change.
 Source PNGs live outside this repository in store-screenshots/web (override
 with SOMEWHERE_SCREENSHOTS); only the WebP output is committed.
 Requires Python 3.10+ and Node.js 22+; the static build supports Python 3.9+.
 Dependencies: Pillow 12.3.0, fonttools[woff] 4.60.1 (see requirements-assets.txt).
 The deployment build uses the prepared files and needs neither dependency.
 """
+from concurrent.futures import ThreadPoolExecutor
+import html
 import json
 import math
 import os
@@ -21,7 +23,40 @@ from PIL import Image, ImageChops, ImageStat
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
-from site_common import ROOT, catalog
+from site_common import IMPORT_PLACE_COPY, ROOT, catalog
+
+# Responsive width targets matching CSS display sizes at 2x DPR (full-size WebP covers 3x/large displays).
+RESPONSIVE_SCREEN_WIDTHS = {
+    "tablet": 960,
+    "foldable": 800,
+    "default": 600,
+}
+GUIDE_RESPONSIVE_WIDTH = 800
+FAVICON_PNG_SIZES = [48, 96, 192]
+APPLE_TOUCH_SIZE = 180
+ICO_SIZES = [(16, 16), (32, 32), (48, 48)]
+
+
+def generate_icons():
+    """Generate raster favicons (ICO + 48/96/192 PNG) and 180x180 Apple touch icon."""
+    icon_source = Path(os.environ.get("SOMEWHERE_APP_ICON", ROOT.parent.parent / "resource/app-icon/png/app-icon-1024.png"))
+    if not icon_source.is_file():
+        return []
+    generated = []
+    with Image.open(icon_source) as raw:
+        square = visible_rgb(raw)
+        assert square.width == square.height and square.width >= 512, f"Expected square >=512px icon: {icon_source}"
+        ico_target = ROOT / "favicon.ico"
+        square.save(ico_target, format="ICO", sizes=ICO_SIZES)
+        generated.append({"output": "favicon.ico", "sizes": [s[0] for s in ICO_SIZES], "bytes": ico_target.stat().st_size})
+        apple_target = ROOT / "apple-touch-icon.png"
+        square.resize((APPLE_TOUCH_SIZE, APPLE_TOUCH_SIZE), Image.Resampling.LANCZOS).save(apple_target, format="PNG", optimize=True)
+        generated.append({"output": "apple-touch-icon.png", "size": APPLE_TOUCH_SIZE, "bytes": apple_target.stat().st_size})
+        for size in FAVICON_PNG_SIZES:
+            target = ROOT / f"assets/img/favicon-{size}x{size}.png"
+            square.resize((size, size), Image.Resampling.LANCZOS).save(target, format="PNG", optimize=True)
+            generated.append({"output": str(target.relative_to(ROOT)), "size": size, "bytes": target.stat().st_size})
+    return generated
 
 
 def unicode_ranges(points):
@@ -34,47 +69,146 @@ def unicode_ranges(points):
     return ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in runs)
 
 
+def visible_rgb(image):
+    """Composite RGBA over white so invisible RGB behind alpha=0 pixels does not skew PSNR."""
+    if image.mode in ("RGBA", "LA") or "transparency" in image.info:
+        rgba = image.convert("RGBA")
+        return Image.alpha_composite(Image.new("RGBA", rgba.size, (255, 255, 255, 255)), rgba).convert("RGB")
+    return image.convert("RGB")
+
+
+def save_verified_webp(image, target, icc_profile):
+    """Save lossy quality-90 WebP and guard against visibly degraded output (min 30 dB PSNR)."""
+    expected = visible_rgb(image)
+    image.save(target, "WEBP", quality=90, method=6, icc_profile=icc_profile)
+    with Image.open(target) as optimized:
+        assert image.size == optimized.size
+        assert icc_profile == optimized.info.get("icc_profile", b"")
+        difference = ImageChops.difference(expected, visible_rgb(optimized))
+        mse = sum(ImageStat.Stat(difference).sum2) / (3 * image.width * image.height)
+        assert mse == 0 or 10 * math.log10(255 ** 2 / mse) >= 30, f"Low WebP quality: {target.name}"
+
+
+def responsive_width_for(stem):
+    if "tablet" in stem:
+        return RESPONSIVE_SCREEN_WIDTHS["tablet"]
+    if "foldable" in stem:
+        return RESPONSIVE_SCREEN_WIDTHS["foldable"]
+    return RESPONSIVE_SCREEN_WIDTHS["default"]
+
+
+def plain_html(source):
+    return html.unescape(re.sub("<[^>]*>", "", source))
+
+
+def collect_lang_text(data, languages, include_guides=False):
+    """Collect visible copy across i18n, feature pages, What's new, notices, and optional guides."""
+    chunks = []
+    for lang in languages:
+        chunks.append(plain_html(" ".join(data["translations"].get(lang, {}).values())))
+        for page in sorted((ROOT / "features").glob(f"*/{lang}.html")):
+            chunks.append(plain_html(page.read_text()))
+    for release in json.loads((ROOT / "whats-new/releases.json").read_text())["releases"]:
+        for item in release["items"]:
+            for lang in languages:
+                if lang in item:
+                    chunks.append(item[lang])
+    for notice in json.loads((ROOT / "notices/notices.json").read_text())["notices"]:
+        for lang in languages:
+            if lang in notice["title"]:
+                chunks.append(notice["title"][lang])
+            for block in notice["body"].get(lang, []):
+                chunks.append(" ".join(block) if isinstance(block, list) else block)
+            links = [notice["link"]] if "link" in notice else notice.get("links", [])
+            for link in links:
+                if lang in link["label"]:
+                    chunks.append(link["label"][lang])
+    if include_guides:
+        chunks.append(plain_html((ROOT / "import-trip.html").read_text()))
+        for lang in languages:
+            if lang in IMPORT_PLACE_COPY:
+                chunks.append(plain_html(" ".join(IMPORT_PLACE_COPY[lang].values())))
+    return "".join(chunks)
+
+
 def main():
+    icons_only = "--icons-only" in sys.argv
+    icons = generate_icons()
+    if icons_only:
+        assert icons, "App icon source not found; set SOMEWHERE_APP_ICON."
+        report_path = ROOT / "assets/optimized-assets.json"
+        if report_path.is_file():
+            report = json.loads(report_path.read_text())
+            report_path.write_text(json.dumps({"icons": icons, **{k: v for k, v in report.items() if k != "icons"}}, indent=2) + "\n")
+        print(f"Icons generated: {len(icons)} files ({sum(i['bytes'] for i in icons):,} bytes total)")
+        return
     images = []
     sources = Path(os.environ.get("SOMEWHERE_SCREENSHOTS", ROOT.parent.parent / "store-screenshots/web"))
     if not list(sources.glob("*.png")):
         raise SystemExit(f"No screenshot PNGs in {sources}; set SOMEWHERE_SCREENSHOTS to the source folder.")
-    for source in sorted(sources.glob("*.png")):
-        target = ROOT / "assets/img/screens" / source.with_suffix(".webp").name
+    screens_dir = ROOT / "assets/img/screens"
+    guide_dir = ROOT / "assets/img/guide/google-maps"
+    image_jobs = [(src, screens_dir, responsive_width_for(src.stem), src.name)
+                  for src in sorted(sources.glob("*.png"))]
+    image_jobs += [(src, guide_dir, GUIDE_RESPONSIVE_WIDTH, str(src.relative_to(ROOT)))
+                   for src in sorted(guide_dir.glob("*.png"))]
+
+    def process_image(job):
+        source, out_dir, target_w, label = job
+        results = []
         with Image.open(source) as image:
-            # Lossy quality 90 is visually indistinguishable for screenshots at
-            # roughly a quarter of the lossless size.
-            image.save(target, "WEBP", quality=90, method=6,
-                       icc_profile=image.info.get("icc_profile", b""))
-            with Image.open(target) as optimized:
-                assert image.size == optimized.size
-                assert image.info.get("icc_profile") == optimized.info.get("icc_profile")
-                # Guard against visibly degraded output (q90 screenshots measure 32-37 dB).
-                difference = ImageChops.difference(image.convert("RGB"), optimized.convert("RGB"))
-                mse = sum(ImageStat.Stat(difference).sum2) / (3 * image.width * image.height)
-                assert mse == 0 or 10 * math.log10(255 ** 2 / mse) >= 30, f"Low WebP quality: {source.name}"
-        images.append({"source": source.name, "output": str(target.relative_to(ROOT)),
-                       "before": source.stat().st_size, "after": target.stat().st_size})
+            icc = image.info.get("icc_profile", b"")
+            full_target = out_dir / source.with_suffix(".webp").name
+            save_verified_webp(image, full_target, icc)
+            results.append({"source": label, "output": str(full_target.relative_to(ROOT)),
+                            "before": source.stat().st_size, "after": full_target.stat().st_size})
+            if image.width > target_w:
+                target_h = round(image.height * target_w / image.width)
+                resized = image.resize((target_w, target_h), Image.Resampling.LANCZOS)
+                variant = out_dir / f"{source.stem}-{target_w}w.webp"
+                save_verified_webp(resized, variant, icc)
+                results.append({"source": label, "output": str(variant.relative_to(ROOT)),
+                                "before": source.stat().st_size, "after": variant.stat().st_size})
+        return results
+
+    with ThreadPoolExecutor() as pool:
+        for batch in pool.map(process_image, image_jobs):
+            images.extend(batch)
 
     source = ROOT / "assets/fonts/PretendardVariable.woff2"
     font = TTFont(source, recalcTimestamp=False)
     cmap = font.getBestCmap()
     points = set(cmap)
     original_glyphs = font.getGlyphSet()
-    # Put only the Korean landing's glyphs in a small common subset. Remaining
-    # glyphs are retained in bounded shards, so legal text and other locales
-    # keep exactly the original font's coverage and variable weight axis.
-    korean = catalog()["translations"]["ko"]
-    common_text = re.sub("<[^>]*>", "", " ".join(korean.values()))
-    latin = {p for p in points if p <= 0x24F}
-    common = ({ord(c) for c in common_text} & points) - latin
-    remaining = sorted(points - latin - common)
-    groups = [("latin", latin), ("ko-common", common)]
+    data = catalog()
+
+    # Keep Latin + shared typographic punctuation/arrows in the primary latin subset so Latin pages
+    # never pull Hangul/extra shards. Split Korean into home (landing) + pages (feature/news/notices/guides)
+    # so home stays minimal while Korean feature pages drop from 24-34 shard requests to 3.
+    latin_base = {p for p in points if p <= 0x24F}
+    latin_text = collect_lang_text(data, ["en", "fr", "de", "es"]) + "‘←→"
+    latin_extra = {
+        p for p in ({ord(c) for c in latin_text} & points) - latin_base
+        if not (0xAC00 <= p <= 0xD7A3 or 0x3000 <= p <= 0x318F or 0xFF00 <= p <= 0xFFEF)
+    }
+    latin = latin_base | latin_extra
+
+    ko_home_text = plain_html(" ".join(data["translations"]["ko"].values()))
+    ko_common = ({ord(c) for c in ko_home_text} & points) - latin
+    ko_pages_text = collect_lang_text(data, ["ko"], include_guides=True)
+    ko_pages = ({ord(c) for c in ko_pages_text} & points) - latin - ko_common
+    cjk_text = collect_lang_text(data, ["ja", "zh-CN", "zh-TW"])
+    cjk_common = ({ord(c) for c in cjk_text} & points) - latin - ko_common - ko_pages
+
+    remaining = sorted(points - latin - ko_common - ko_pages - cjk_common)
+    groups = [("latin", latin), ("ko-common", ko_common), ("ko-pages", ko_pages), ("cjk-common", cjk_common)]
     groups += [(f"extra-{i // 256:02d}", set(remaining[i:i + 256])) for i in range(0, len(remaining), 256)]
     css, fonts = [], []
     covered = set()
     output = ROOT / "assets/fonts/subsets"
     output.mkdir(exist_ok=True)
+    for stale in output.glob("Pretendard-*.woff2"):
+        stale.unlink()
     for name, characters in groups:
         if not characters:
             continue
@@ -124,10 +258,10 @@ def main():
                       "codepointCount": len(characters)})
     assert covered == points
     (ROOT / "assets/css/fonts.css").write_text("/* Generated by scripts/optimize-assets.py; preserves the original font's complete coverage. */\n" + "\n".join(css))
-    report = {"images": images, "font": {"sourceBytes": source.stat().st_size, "subsets": fonts}}
+    report = {"icons": icons, "images": images, "font": {"sourceBytes": source.stat().st_size, "subsets": fonts}}
     (ROOT / "assets/optimized-assets.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(f"Screenshots: {sum(i['before'] for i in images):,} → {sum(i['after'] for i in images):,} bytes (WebP quality 90)")
-    print(f"Landing font subsets: {sum(f['bytes'] for f in fonts[:2]):,} bytes; all {len(points):,} codepoints retained")
+    print(f"Images generated: {len(images)} WebP files (quality 90)")
+    print(f"Primary font subsets: latin={fonts[0]['bytes']:,}, ko-common={fonts[1]['bytes']:,}, ko-pages={fonts[2]['bytes']:,}, cjk-common={fonts[3]['bytes']:,} bytes; all {len(points):,} codepoints retained")
 
 
 if __name__ == "__main__":

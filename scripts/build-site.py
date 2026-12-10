@@ -4,6 +4,7 @@ Requires Python 3.9+ and Node.js 22+. No package install or browser is needed.
 Only public files are copied; scripts, source screenshots and repository
 metadata never enter the deployment artifact. Output is the ignored dist/ tree.
 """
+import hashlib
 import html
 import json
 import os
@@ -12,21 +13,55 @@ import shutil
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
-from site_common import ROOT, ORIGIN, catalog, home_path
+from site_common import IMPORT_PLACE_COPY, ROOT, ORIGIN, catalog, home_path
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 LOCALES = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh-CN": "zh_CN", "zh-TW": "zh_TW",
            "fr": "fr_FR", "de": "de_DE", "es": "es_ES"}
-LEGAL_ROUTES = {lang: {"privacy.html": "/privacy", "terms.html": "/terms"} for lang in LOCALES}
+BREADCRUMB_LABELS = {
+    "ko": "현재 위치", "en": "Breadcrumb", "ja": "パンくずリスト",
+    "zh-CN": "面包屑导航", "zh-TW": "導覽路徑",
+    "fr": "Fil d’Ariane", "de": "Brotkrümelnavigation", "es": "Ruta de navegación",
+}
+# Direct canonical regional legal links per site language; main.js preserves saved region,
+# EU-English browser locale, and Chinese-to-Korean-English routing on click via /privacy/ and /terms/.
+LEGAL_ROUTES = {
+    "ko": {"privacy.html": "/privacy.html", "terms.html": "/terms.html"},
+    "en": {"privacy.html": "/us/privacy.html", "terms.html": "/us/terms.html"},
+    "ja": {"privacy.html": "/ja/privacy.html", "terms.html": "/ja/terms.html"},
+    "zh-CN": {"privacy.html": "/privacy.html", "terms.html": "/terms.html"},
+    "zh-TW": {"privacy.html": "/privacy.html", "terms.html": "/terms.html"},
+    "fr": {"privacy.html": "/eu/fr/privacy.html", "terms.html": "/eu/fr/terms.html"},
+    "de": {"privacy.html": "/eu/de/privacy.html", "terms.html": "/eu/de/terms.html"},
+    "es": {"privacy.html": "/eu/es/privacy.html", "terms.html": "/eu/es/terms.html"},
+}
 # Hand-written feature pages: features/<slug>/<lang>.html holds the localized <title>, description
 # and <main>, wrapped in features/_shell.html and served at feature_path(slug, lang).
 # Each date is the page's last content change and becomes its sitemap lastmod.
-FEATURE_PAGES = {"expense": "2026-12-04", "map": "2026-11-27", "together": "2026-11-27", "ai": "2026-11-27",
+FEATURE_PAGES = {"expense": "2026-12-08", "map": "2026-11-27", "together": "2026-12-10", "ai": "2026-11-27",
                  "packing": "2026-11-27", "vouchers": "2026-12-04"}
 FEATURE_LANGUAGES = ["ko", "en", "ja", "zh-CN", "zh-TW", "fr", "de", "es"]
+IMPORT_PLACE_LANGUAGES = ["ko", "en"]
+LANDING_LASTMOD = "2026-12-10"
+IMPORT_PLACE_LASTMOD = "2026-12-10"
+PROTECTED_HTML = {"join/index.html", "privacy/index.html", "terms/index.html"}
+APP_SCREENSHOT_TEMPLATES = [
+    "1-apple-{lang}-trips.webp",
+    "2-android-{lang}-tripmap.webp",
+    "6-apple-{lang}-expense.webp",
+    "7-apple-{lang}-tripmates.webp",
+    "10-apple-{lang}-supplies.webp",
+    "10-apple-{lang}-ticket.webp",
+]
+OG_IMAGE_SCHEMA = {
+    "@type": "ImageObject",
+    "url": ORIGIN + "/assets/img/og-image.jpg",
+    "width": 2400,
+    "height": 1260,
+}
 # Legal shells: page -> (fragment folder, page language, script listing its versions).
 # Each fragment's file name is its effective date. The build embeds the version in
 # force on the build day in Korea, and a daily scheduled deploy keeps it current.
@@ -53,6 +88,71 @@ LEGAL_BODY = re.compile(r"(<!-- legal-body:start -->\n).*?(\n<!-- legal-body:end
 
 def feature_path(slug, lang):
     return home_path(lang) + "features/" + slug + "/"
+
+
+def whats_new_path(lang):
+    return home_path(lang) + "whats-new/"
+
+
+def notices_path(lang):
+    return home_path(lang) + "notices/"
+
+
+def notice_path(nid, lang):
+    return home_path(lang) + f"notices/{nid}/"
+
+
+def import_place_path(lang):
+    return "/import-place" if lang == "ko" else f"/{lang.lower()}/import-place/"
+
+
+def with_query_param(href, key, value):
+    parts = urlsplit(href)
+    params = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k != key]
+    params.append((key, value))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(params), parts.fragment))
+
+
+def alternates_html(path_for, languages, default_lang="en"):
+    return "\n    ".join(
+        f'<link rel="alternate" hreflang="{alternative}" href="{ORIGIN + path_for(default_lang if alternative == "x-default" else alternative)}" />'
+        for alternative in languages + ["x-default"])
+
+
+def locale_alternates_html(lang, languages):
+    return "\n    ".join(
+        f'<meta property="og:locale:alternate" content="{LOCALES[alternative]}" />'
+        for alternative in languages if alternative != lang)
+
+
+def common_shell_values(lang, data):
+    dictionary, english = data["translations"][lang], data["translations"]["en"]
+
+    def translate(key):
+        assert key in dictionary or key in english, f"Missing translation: {lang}/{key}"
+        return dictionary.get(key, english.get(key))
+
+    return {
+        "lang": lang,
+        "locale": LOCALES[lang],
+        "home": home_path(lang),
+        "language_name": html.escape(translate("lang.option." + lang)),
+        "language_label": html.escape(translate("lang.select")),
+        "theme_label": html.escape(translate("theme.toggle")),
+        "footer_contact": html.escape(translate("footer.contact")),
+        "copy_email_label": html.escape(translate("footer.copyEmail")),
+        "notices_href": notices_path(lang),
+        "whats_new_href": whats_new_path(lang),
+        "privacy": LEGAL_ROUTES[lang]["privacy.html"],
+        "terms": LEGAL_ROUTES[lang]["terms.html"],
+        "footer_privacy": html.escape(translate("footer.privacy")),
+        "footer_terms": html.escape(translate("footer.terms")),
+        "footer_notices": html.escape(translate("footer.notices")),
+        "footer_whats_new": html.escape(translate("whatsNew.title")),
+        "footer_business": html.escape(translate("footer.business")),
+        "footer_business_info": translate("footer.businessInfo"),
+        "footer_legal": html.escape(translate("footer.legal")),
+    }
 
 
 def build_day():
@@ -209,6 +309,11 @@ def validate_resources(output):
                 for attribute in ["src", "href"]:
                     if attrs.get(attribute):
                         check_url(self.source, attrs[attribute])
+            if tag in {"img", "source"} and attrs.get("srcset"):
+                for candidate in attrs["srcset"].split(","):
+                    parts = candidate.strip().split()
+                    if parts:
+                        check_url(self.source, parts[0])
             if attrs.get("style"):
                 check_css(self.source, attrs["style"])
 
@@ -235,9 +340,43 @@ def store_listings(config):
             "https://play.google.com/store/apps/details?id=" + play[1]]
 
 
+def clip_visual(value, max_units=155):
+    """Truncate text by visual SERP width (CJK=2, Latin=1) so CJK snippets don't overflow."""
+    units = 0
+    out = []
+    for ch in value:
+        w = 2 if ord(ch) > 0x2E7F else 1
+        if units + w > max_units:
+            return "".join(out).rstrip(" ,.;:·") + "…"
+        out.append(ch)
+        units += w
+    return value
+
+
+def dump_schema(graph):
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+
+
 def organization_schema():
-    return {"@type": "Organization", "@id": ORIGIN + "/#organization", "name": "NP", "alternateName": "엔피",
-            "url": ORIGIN + "/", "logo": ORIGIN + "/assets/img/app-icon.svg", "email": "np@npsomewhere.com"}
+    return {
+        "@type": "Organization",
+        "@id": ORIGIN + "/#organization",
+        "name": "NP",
+        "alternateName": "엔피",
+        "url": ORIGIN + "/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": ORIGIN + "/assets/img/favicon-192x192.png",
+            "width": 192,
+            "height": 192,
+        },
+        "email": "np@npsomewhere.com",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "contact@npsomewhere.com",
+        },
+    }
 
 
 def website_schema(data):
@@ -246,18 +385,22 @@ def website_schema(data):
             "inLanguage": data["languages"], "publisher": {"@id": ORIGIN + "/#organization"}}
 
 
-def app_schema(lang, data):
+def app_schema(lang, data, version=None):
     dictionary, english = data["translations"][lang], data["translations"]["en"]
 
     def tr(key):
         return text(dictionary.get(key, english.get(key)))
 
-    return {
+    listings = store_listings(data["config"])
+    schema = {
         "@type": "SoftwareApplication", "@id": ORIGIN + "/#app", "name": "SOMEWHERE",
         "alternateName": ["SOMEWHERE Travel Planner App", "SOMEWHERE Trip Planner", "썸웨어"],
         "operatingSystem": "iOS, iPadOS, Android, macOS, visionOS",
         "applicationCategory": "TravelApplication", "url": ORIGIN + "/",
         "inLanguage": data["languages"], "description": tr("hero.lead"),
+        "image": ORIGIN + "/assets/img/og-image.jpg",
+        "screenshot": [ORIGIN + "/assets/img/screens/" + tpl.format(lang=lang.lower()) for tpl in APP_SCREENSHOT_TEMPLATES],
+        "releaseNotes": ORIGIN + whats_new_path(lang),
         "featureList": [
             tr("hero.title.2"), tr("feature.map.title"), tr("feature.expense.title"),
             tr("feature.together.title"), tr("feature.supplies.title"), tr("feature.voucher.title"),
@@ -266,12 +409,15 @@ def app_schema(lang, data):
         "publisher": {"@id": ORIGIN + "/#organization"},
         "offers": {"@type": "Offer", "price": "0",
                    "priceCurrency": {"ko": "KRW", "ja": "JPY", "fr": "EUR", "de": "EUR", "es": "EUR"}.get(lang, "USD")},
-        "downloadUrl": [data["config"]["APP_STORE_URL"], data["config"]["PLAY_STORE_URL"]],
-        "sameAs": store_listings(data["config"]),
+        "downloadUrl": listings,
+        "sameAs": listings,
     }
+    if version:
+        schema["softwareVersion"] = version
+    return schema
 
 
-def landing(source, lang, data):
+def landing(source, lang, data, version=None):
     document = Document(source)
     dictionary = data["translations"][lang]
     english = data["translations"]["en"]
@@ -283,22 +429,23 @@ def landing(source, lang, data):
     url = ORIGIN + home_path(lang)
     # The search title names the main features; the visible h1 keeps the short hero.title.2.
     title = "SOMEWHERE — " + translate("seo.title")
-    description = text(translate("hero.lead"))
+    description = text(dictionary.get("seo.description") or translate("hero.lead"))
     faq_items = [
         {"@type": "Question", "name": " ".join(text(translate(f"faq.q{index}")).split()),
          "acceptedAnswer": {"@type": "Answer", "text": " ".join(text(translate(f"faq.a{index}")).split())}}
         for index in range(1, 7)
     ]
-    schema = {
-        "@context": "https://schema.org", "@graph": [
-            organization_schema(),
-            website_schema(data),
-            {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
-             "description": description, "inLanguage": lang, "isPartOf": {"@id": ORIGIN + "/#website"},
-             "mainEntity": {"@id": ORIGIN + "/#app"}},
-            app_schema(lang, data),
-            {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": faq_items},
-        ]}
+    schema = dump_schema([
+        organization_schema(),
+        website_schema(data),
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title,
+         "description": description, "inLanguage": lang, "dateModified": LANDING_LASTMOD,
+         "primaryImageOfPage": OG_IMAGE_SCHEMA,
+         "isPartOf": {"@id": ORIGIN + "/#website"},
+         "mainEntity": {"@id": ORIGIN + "/#app"}},
+        app_schema(lang, data, version=version),
+        {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": faq_items},
+    ])
     head = None
     for node in document.elements():
         attrs = node.attrs
@@ -312,9 +459,12 @@ def landing(source, lang, data):
         if node.tag == "head":
             head = node
         for attribute, output in [("data-i18n-aria", "aria-label"), ("data-i18n-title", "title"),
-                                  ("data-i18n-alt", "alt"), ("data-i18n-content", "content")]:
+                                  ("data-i18n-alt", "alt"), ("data-i18n-content", "content"),
+                                  ("data-i18n-copy-label", "data-copy-email-label")]:
             if attribute in attrs:
                 attrs[output] = translate(attrs[attribute])
+        if node.tag == "script" and lang != "ko" and "landing-redirect.js" in attrs.get("src", ""):
+            attrs["defer"] = None
         if "data-i18n" in attrs:
             node.children = [html.escape(translate(attrs["data-i18n"]))]
         if "data-i18n-html" in attrs:
@@ -327,6 +477,8 @@ def landing(source, lang, data):
                 attrs["selected"] = None
         if "data-i18n-src" in attrs:
             attrs["src"] = attrs["data-i18n-src"].replace("{lang}", lang.lower())
+        if "data-i18n-srcset" in attrs:
+            attrs["srcset"] = attrs["data-i18n-srcset"].replace("{lang}", lang.lower())
         if node.tag == "title":
             node.children = [html.escape(title)]
         if node.tag == "meta":
@@ -342,28 +494,35 @@ def landing(source, lang, data):
         if node.tag == "link" and attrs.get("rel") == "canonical":
             attrs["href"] = url
         if node.tag == "script" and attrs.get("type") == "application/ld+json":
-            node.children = [json.dumps(schema, ensure_ascii=False, indent=2).replace("<", "\\u003c")]
+            node.children = [schema]
         # Assets and utility links resolve correctly at every language URL.
         for attribute in ["href", "src", "data-i18n-src"]:
             value = attrs.get(attribute, "")
             if value in {"privacy.html", "terms.html"}:
                 attrs[attribute] = LEGAL_ROUTES[lang][value]
+            elif value == "/notices/":
+                attrs[attribute] = notices_path(lang)
+            elif value == "/whats-new/":
+                attrs[attribute] = whats_new_path(lang)
             elif value.startswith("assets/") or value == "download.html":
                 attrs[attribute] = "/" + value
             elif value == "index.html":
                 attrs[attribute] = home_path(lang)
+        for attribute in ["srcset", "data-i18n-srcset"]:
+            if attribute in attrs:
+                attrs[attribute] = re.sub(r"(^|,\s*)assets/", r"\1/assets/", attrs[attribute])
     assert head is not None
     for alternative in data["languages"] + ["x-default"]:
         head.children.append(Element("link", [("rel", "alternate"), ("hreflang", alternative),
-                                             ("href", ORIGIN + home_path("ko" if alternative == "x-default" else alternative))]))
+                                             ("href", ORIGIN + home_path("en" if alternative == "x-default" else alternative))]))
     for alternative in data["languages"]:
         if alternative != lang:
             head.children.append(Element("meta", [("property", "og:locale:alternate"), ("content", LOCALES[alternative])]))
     return document.render()
 
 
-def feature_page(slug, lang, data):
-    """Wrap a feature page's localized body in the shared frame, with its metadata and FAQ schema."""
+def feature_page(slug, lang, data, version=None):
+    """Wrap a feature page's localized body in the shared frame, with visible breadcrumb and JSON-LD."""
     dictionary, english = data["translations"][lang], data["translations"]["en"]
 
     def translate(key):
@@ -388,9 +547,28 @@ def feature_page(slug, lang, data):
     def plain(node):
         return " ".join(text(node.render()).split())
 
-    nodes = list(Document(main).elements())
-    eyebrow = next((plain(n) for n in nodes if n.attrs.get("class") == "feature-hero__eyebrow"), None)
+    main_doc = Document(main)
+    nodes = list(main_doc.elements())
+    eyebrow = None
+    for node in nodes:
+        if node.attrs.get("class") == "feature-hero__eyebrow" and eyebrow is None:
+            eyebrow = plain(node)
+            # Replace static eyebrow with visible accessible breadcrumb matching BreadcrumbList JSON-LD.
+            node.tag = "nav"
+            node.attrs = {"class": "feature-breadcrumb", "aria-label": BREADCRUMB_LABELS[lang]}
+            node.children = [
+                f'<ol><li><a href="{home_path(lang)}">SOMEWHERE</a></li>'
+                f'<li aria-current="page">{html.escape(eyebrow)}</li></ol>'
+            ]
+        if node.tag == "img" and "feature-hero__image" in node.attrs.get("class", "").split():
+            node.attrs["fetchpriority"] = "high"
+            src = node.attrs.get("src", "")
+            width = node.attrs.get("width", "")
+            if src.endswith(".webp") and width:
+                node.attrs["srcset"] = f"{src[:-5]}-600w.webp 600w, {src} {width}w"
+                node.attrs["sizes"] = "(max-width: 520px) 80vw, 300px"
     assert eyebrow, f"Needs a feature-hero__eyebrow for the breadcrumb: {slug}/{lang}"
+    main = main_doc.render()
     faq = []
     for node in nodes:
         if node.attrs.get("class") == "feature-faq":
@@ -403,9 +581,10 @@ def feature_page(slug, lang, data):
     graph = [
         organization_schema(),
         website_schema(data),
-        app_schema(lang, data),
+        app_schema(lang, data, version=version),
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": description,
-         "inLanguage": lang, "isPartOf": {"@id": ORIGIN + "/#website"}, "about": {"@id": ORIGIN + "/#app"},
+         "inLanguage": lang, "dateModified": FEATURE_PAGES[slug], "primaryImageOfPage": OG_IMAGE_SCHEMA,
+         "isPartOf": {"@id": ORIGIN + "/#website"}, "about": {"@id": ORIGIN + "/#app"},
          "breadcrumb": {"@id": url + "#breadcrumb"}},
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "SOMEWHERE", "item": ORIGIN + home_path(lang)},
@@ -413,54 +592,27 @@ def feature_page(slug, lang, data):
     ]
     if faq:
         graph.append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": faq})
-    schema = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+    schema = dump_schema(graph)
 
-    values = {
-        "lang": lang, "title": html.escape(title), "description": html.escape(description), "url": url,
-        "alternates": "\n    ".join(
-            f'<link rel="alternate" hreflang="{alternative}" href="{ORIGIN + feature_path(slug, "ko" if alternative == "x-default" else alternative)}" />'
-            for alternative in FEATURE_LANGUAGES + ["x-default"]),
-        "locale": LOCALES[lang],
-        "locale_alternates": "\n    ".join(
-            f'<meta property="og:locale:alternate" content="{LOCALES[alternative]}" />'
-            for alternative in FEATURE_LANGUAGES if alternative != lang),
-        "schema": schema.replace("<", "\\u003c"),
-        "home": home_path(lang),
-        "language_name": html.escape(translate("lang.option." + lang)),
-        "language_label": html.escape(translate("lang.select")),
+    values = common_shell_values(lang, data) | {
+        "title": html.escape(title), "description": html.escape(description), "url": url,
+        "alternates": alternates_html(lambda l: feature_path(slug, l), FEATURE_LANGUAGES),
+        "locale_alternates": locale_alternates_html(lang, FEATURE_LANGUAGES),
+        "schema": schema,
         "language_options": "\n              ".join(
             f'<option value="{option}" data-href="{feature_path(slug, option)}"{" selected" if option == lang else ""}>'
             f'{html.escape(translate("lang.option." + option))}</option>' for option in FEATURE_LANGUAGES),
-        "theme_label": html.escape(translate("theme.toggle")),
         "main": main,
-        "footer_contact": html.escape(translate("footer.contact")),
-        "privacy": LEGAL_ROUTES[lang]["privacy.html"], "terms": LEGAL_ROUTES[lang]["terms.html"],
-        "footer_privacy": html.escape(translate("footer.privacy")),
-        "footer_terms": html.escape(translate("footer.terms")),
-        "footer_notices": html.escape(translate("footer.notices")),
-        "footer_whats_new": html.escape(translate("whatsNew.title")),
-        "footer_business": html.escape(translate("footer.business")),
-        "footer_business_info": translate("footer.businessInfo"),
-        "footer_legal": html.escape(translate("footer.legal")),
     }
     shell = re.sub(r"<!--.*?-->\n", "", (ROOT / "features/_shell.html").read_text(), count=1, flags=re.S)
     return re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], shell)
 
 
-def fill_placeholder(page, marker, content):
-    """Replace the one build placeholder comment in a page copied to dist/."""
-    source = page.read_text()
-    assert source.count(marker) == 1, f"{page.relative_to(page.parents[1])} needs exactly one {marker}"
-    page.write_text(source.replace(marker, content))
-
-
 def whats_new(output, data):
-    """Render whats-new/releases.json into the page so crawlers and no-JS readers get the cards.
+    """Render whats-new/releases.json into 8 localized static pages with reciprocal hreflang.
 
-    Korean is the default text; each note carries every translation for the page script.
-    A release dated after the build day in Korea stays out of the page and the published JSON
-    until the daily scheduled deploy on its date. Returns the newest release date (YYYY-MM-DD)
-    for the sitemap.
+    A release dated after the build day in Korea stays out of the pages and the published JSON
+    until the daily scheduled deploy on its date. Returns (url, YYYY-MM-DD) sitemap entries.
     """
     today = build_day()
     releases = json.loads((ROOT / "whats-new/releases.json").read_text())["releases"]
@@ -471,22 +623,68 @@ def whats_new(output, data):
     releases = [release for release in releases if release["date"].replace(".", "-") <= today]
     (output / "whats-new/releases.json").write_text(
         json.dumps({"releases": releases}, ensure_ascii=False, indent=2) + "\n")
-    ko = data["translations"]["ko"]
-    cards = []
-    for release in releases:
-        items = "".join(
-            f'<li data-news-item="{html.escape(json.dumps(item, ensure_ascii=False), quote=True)}">'
-            f'{html.escape(item.get("ko") or item["en"])}</li>'
-            for item in release["items"])
-        cards.append(
-            f'<section class="news-card">'
-            f'<div class="news-card__header"><h2 class="news-card__version">v{html.escape(release["version"])}</h2>'
-            f'<span class="news-card__date">{html.escape(release["date"])}</span></div>'
-            f'<ul class="news-card__items">{items}</ul></section>')
-    if not cards:
-        cards.append(f'<p class="news-status" data-i18n="whatsNew.empty">{html.escape(ko["whatsNew.empty"])}</p>')
-    fill_placeholder(output / "whats-new/index.html", "<!-- whats-new:releases -->", "".join(cards))
-    return releases[0]["date"].replace(".", "-") if releases else None
+
+    shell = re.sub(r"<!--.*?-->\n", "", (ROOT / "whats-new/index.html").read_text(), count=1, flags=re.S)
+    languages = data["languages"]
+    alternates = alternates_html(whats_new_path, languages)
+    sitemap = []
+    lastmod = releases[0]["date"].replace(".", "-") if releases else None
+    latest_version = releases[0]["version"] if releases else None
+
+    for lang in languages:
+        dictionary, english = data["translations"][lang], data["translations"]["en"]
+        tr = lambda key: dictionary.get(key, english.get(key))
+        cards = []
+        for release in releases:
+            items = "".join(
+                f'<li>{html.escape(item.get(lang) or item["en"])}</li>'
+                for item in release["items"])
+            cards.append(
+                f'<section class="news-card">'
+                f'<div class="news-card__header"><h2 class="news-card__version">v{html.escape(release["version"])}</h2>'
+                f'<span class="news-card__date">{html.escape(release["date"])}</span></div>'
+                f'<ul class="news-card__items">{items}</ul></section>')
+        if not cards:
+            cards.append(f'<p class="news-status">{html.escape(tr("whatsNew.empty"))}</p>')
+        path = whats_new_path(lang)
+        url = ORIGIN + path
+        page_title = tr("whatsNew.title")
+        page_desc = tr("whatsNew.subtitle")
+        collection = {
+            "@type": "CollectionPage", "@id": url + "#webpage", "url": url,
+            "name": f"{page_title} — SOMEWHERE", "description": page_desc,
+            "inLanguage": lang, "primaryImageOfPage": OG_IMAGE_SCHEMA,
+            "isPartOf": {"@id": ORIGIN + "/#website"}, "about": {"@id": ORIGIN + "/#app"},
+            "breadcrumb": {"@id": url + "#breadcrumb"},
+        }
+        if lastmod:
+            collection["dateModified"] = lastmod
+        schema = dump_schema([
+            organization_schema(),
+            website_schema(data),
+            collection,
+            {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "SOMEWHERE", "item": ORIGIN + home_path(lang)},
+                {"@type": "ListItem", "position": 2, "name": page_title, "item": url}]},
+        ])
+        values = common_shell_values(lang, data) | {
+            "url": url,
+            "title": html.escape(page_title),
+            "description": html.escape(page_desc, quote=True),
+            "alternates": alternates,
+            "locale_alternates": locale_alternates_html(lang, languages),
+            "schema": schema,
+            "language_options": "\n            ".join(
+                f'<option value="{option}" data-href="{whats_new_path(option)}"{" selected" if option == lang else ""}>'
+                f'{html.escape(tr("lang.option." + option))}</option>' for option in languages),
+            "releases": "".join(cards),
+        }
+        target = output / path.lstrip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], shell))
+        if lastmod:
+            sitemap.append((url, lastmod))
+    return sitemap, latest_version
 
 
 def notice_body(blocks):
@@ -506,37 +704,34 @@ def notice_links(notice):
 
 
 def notices(output, data):
-    """Render notices/notices.json into the list page and one page per notice at /notices/<id>/.
+    """Render notices/notices.json into localized list and detail pages with reciprocal hreflang.
 
-    Both come from the frame in notices/_shell.html. Each notice is rendered in each of its
-    languages so crawlers and no-JS readers get it; Korean (or English) is visible and the page
-    script shows the reader's language, falling back to English. A notice dated after the build
-    day in Korea is validated but stays out of the pages, the sitemap and the published JSON until
-    the daily scheduled deploy on its date. Returns the (url, YYYY-MM-DD) sitemap entries of the
-    list and notices.
+    Each language gets its own static HTML (no hidden multi-language DOM duplicates). A notice
+    dated after the build day in Korea is validated but stays out of the pages, sitemap and
+    published JSON until the daily scheduled deploy on its date.
     """
     today = build_day()
     entries = json.loads((ROOT / "notices/notices.json").read_text())["notices"]
     assert len({notice["id"] for notice in entries}) == len(entries), "notices.json ids must be unique"
     dates = [notice["date"] for notice in entries]
     assert dates == sorted(dates, reverse=True), "notices.json must list notices newest first"
-    ko = data["translations"]["ko"]
+    languages = data["languages"]
     shell = re.sub(r"<!--.*?-->\n", "", (output / "notices/_shell.html").read_text(), count=1, flags=re.S)
     (output / "notices/_shell.html").unlink()
 
     def write(path, lang, values):
-        values |= {"lang": lang, "locale": LOCALES[lang], "url": ORIGIN + path}
+        full = common_shell_values(lang, data) | values | {"url": ORIGIN + path}
         page = output / path.lstrip("/") / "index.html"
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], shell))
+        page.write_text(re.sub(r"\{\{(\w+)\}\}", lambda match: full[match[1]], shell))
 
-    items, sitemap, published = [], [], []
+    published, detail_sitemap = [], []
     for notice in entries:
         nid, links = notice["id"], notice_links(notice)
         assert re.fullmatch(r"[a-z0-9-]+", nid), f"Notice id must be a URL path segment: {nid}"
         assert re.fullmatch(r"\d{4}\.\d{2}\.\d{2}", notice["date"]), f"Notice date must be YYYY.MM.DD: {nid}"
         langs = set(notice["title"])
-        assert "en" in langs and langs <= set(data["languages"]), f"Notice needs English and site languages only: {nid}"
+        assert "en" in langs and langs <= set(languages), f"Notice needs English and site languages only: {nid}"
         assert set(notice["body"]) == langs and all(set(link["label"]) == langs for link in links), \
             f"Notice title, body and link label need the same languages: {nid}"
         # validate_notices() checks that the target exists once every page is built.
@@ -545,61 +740,237 @@ def notices(output, data):
         if notice["date"].replace(".", "-") > today:
             continue
         published.append(notice)
-        shown = "ko" if "ko" in langs else "en"
-        ordered = [lang for lang in data["languages"] if lang in langs]
-
-        def variants(tag, cls, render):
-            return "".join(f'<{tag}{cls} lang="{lang}" data-lang="{lang}"{"" if lang == shown else " hidden"}>'
-                           f'{render(lang)}</{tag}>' for lang in ordered)
-
-        path = f"/notices/{nid}/"
+        ordered = [lang for lang in languages if lang in langs]
         date = html.escape(notice["date"])
-        items.append(
-            f'<li data-notice><a class="notice-item" href="{path}" data-notices-link>'
-            + variants("span", ' class="notice-item__title"', lambda lang: html.escape(notice["title"][lang]))
-            + f'<span class="notice-item__date">{date}</span></a></li>')
-        def render_links(lang):
-            if not links:
-                return ""
-            rendered = "".join(
-                f'<a class="notice-detail__link" href="{html.escape(link["href"], quote=True)}">'
-                f'{html.escape(link["label"][lang])}'
-                '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">'
-                '<path d="M9.29 6.71c-.39.39-.39 1.02 0 1.41L13.17 12l-3.88 3.88c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l4.59-4.59c.39-.39.39-1.02 0-1.41L10.7 6.7c-.38-.38-1.02-.38-1.41.01z" /></svg></a>'
-                for link in links)
-            return f'<div class="notice-detail__links">{rendered}</div>' if len(links) > 1 else rendered
+        iso_date = notice["date"].replace(".", "-")
+        alts = alternates_html(lambda l, n=nid: notice_path(n, l), ordered, default_lang="en")
 
-        body = variants("div", "", lambda lang: notice_body(notice["body"][lang]) + render_links(lang))
-        article = (
-            '<article class="notice-detail" data-notice>'
-            + '<h1 class="notice-detail__title">'
-            + variants("span", "", lambda lang: html.escape(notice["title"][lang])) + "</h1>"
-            + f'<time class="notice-detail__date" datetime="{notice["date"].replace(".", "-")}">{date}</time>'
-            + f'<div class="notice-detail__body">{body}</div></article>')
-        # The first paragraph describes the notice; a body of lists only falls back to the title.
-        summary = next((block for block in notice["body"][shown] if isinstance(block, str)), notice["title"][shown])
-        write(path, shown, {
-            "title": html.escape(notice["title"][shown]), "og_type": "article", "locale_alternate": "",
-            "description": html.escape(summary if len(summary) <= 160 else summary[:159] + "…", quote=True),
-            "nav_class": "", "main": article,
-            "nav": ('<a class="notice-back" href="/notices/" data-notices-link>'
-                    '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">'
-                    '<path d="M19 11H7.83l4.88-4.88c.39-.39.39-1.03 0-1.42-.39-.39-1.02-.39-1.41 0l-6.59 6.59c-.39.39-.39 1.02 0 1.41l6.59 6.59c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L7.83 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /></svg>'
-                    f'<span data-i18n="notices.back">{html.escape(ko["notices.back"])}</span></a>')})
-        sitemap.append((ORIGIN + path, notice["date"].replace(".", "-")))
+        for lang in ordered:
+            dictionary, english = data["translations"][lang], data["translations"]["en"]
+            tr = lambda key: dictionary.get(key, english.get(key))
+
+            def resolve_link(href, current_lang=lang):
+                if urlsplit(href).path in {"/privacy/", "/terms/"}:
+                    return with_query_param(href, "lang", current_lang)
+                return href
+
+            rendered_links = ""
+            if links:
+                items_html = "".join(
+                    f'<a class="notice-detail__link" href="{html.escape(resolve_link(link["href"]), quote=True)}">'
+                    f'{html.escape(link["label"][lang])}'
+                    '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">'
+                    '<path d="M9.29 6.71c-.39.39-.39 1.02 0 1.41L13.17 12l-3.88 3.88c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l4.59-4.59c.39-.39.39-1.02 0-1.41L10.7 6.7c-.38-.38-1.02-.38-1.41.01z" /></svg></a>'
+                    for link in links)
+                rendered_links = f'<div class="notice-detail__links">{items_html}</div>' if len(links) > 1 else items_html
+
+            article = (
+                '<article class="notice-detail">'
+                f'<h1 class="notice-detail__title">{html.escape(notice["title"][lang])}</h1>'
+                f'<time class="notice-detail__date" datetime="{iso_date}">{date}</time>'
+                f'<div class="notice-detail__body">{notice_body(notice["body"][lang])}{rendered_links}</div></article>')
+            summary = next((block for block in notice["body"][lang] if isinstance(block, str)), notice["title"][lang])
+            clipped = clip_visual(summary, 155)
+            path = notice_path(nid, lang)
+            url = ORIGIN + path
+            article_schema = dump_schema([
+                organization_schema(),
+                website_schema(data),
+                {"@type": "Article", "@id": url + "#article", "headline": notice["title"][lang],
+                 "description": clipped, "datePublished": iso_date, "dateModified": iso_date,
+                 "inLanguage": lang, "image": OG_IMAGE_SCHEMA,
+                 "author": {"@id": ORIGIN + "/#organization"},
+                 "publisher": {"@id": ORIGIN + "/#organization"},
+                 "mainEntityOfPage": url},
+                {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "SOMEWHERE", "item": ORIGIN + home_path(lang)},
+                    {"@type": "ListItem", "position": 2, "name": tr("notices.title"), "item": ORIGIN + notices_path(lang)},
+                    {"@type": "ListItem", "position": 3, "name": notice["title"][lang], "item": url}]},
+            ])
+            write(path, lang, {
+                "title": html.escape(notice["title"][lang]),
+                "og_type": "article",
+                "alternates": alts,
+                "locale_alternates": locale_alternates_html(lang, ordered),
+                "description": html.escape(clipped, quote=True),
+                "schema": article_schema,
+                "language_options": "\n            ".join(
+                    f'<option value="{option}" data-href="{notice_path(nid, option)}"{" selected" if option == lang else ""}>'
+                    f'{html.escape(tr("lang.option." + option))}</option>' for option in ordered),
+                "nav_class": "",
+                "main": article,
+                "nav": (f'<a class="notice-back" href="{notices_path(lang)}">'
+                        '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">'
+                        '<path d="M19 11H7.83l4.88-4.88c.39-.39.39-1.03 0-1.42-.39-.39-1.02-.39-1.41 0l-6.59 6.59c-.39.39-.39 1.02 0 1.41l6.59 6.59c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L7.83 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /></svg>'
+                        f'<span>{html.escape(tr("notices.back"))}</span></a>'),
+            })
+            detail_sitemap.append((url, iso_date))
+
     (output / "notices/notices.json").write_text(
         json.dumps({"notices": published}, ensure_ascii=False, indent=2) + "\n")
-    listing = (f'<ul class="notice-list">{"".join(items)}</ul>' if items else
-               f'<p class="notice-status" data-i18n="notices.empty">{html.escape(ko["notices.empty"])}</p>')
-    write("/notices/", "ko", {
-        "title": html.escape(ko["notices.title"]), "og_type": "website",
-        "locale_alternate": '\n    <meta property="og:locale:alternate" content="en_US" />',
-        "description": html.escape(f'{ko["notices.subtitle"]} / {data["translations"]["en"]["notices.subtitle"]}', quote=True),
-        "nav_class": " notice-top-nav--title",
-        "nav": f'<h1 class="notice-page-title" data-i18n="notices.title">{html.escape(ko["notices.title"])}</h1>',
-        "main": f'<p class="notice-subtitle" data-i18n="notices.subtitle">{html.escape(ko["notices.subtitle"])}</p>\n      {listing}'})
-    # The list changes whenever a notice is added, so it follows the newest notice date.
-    return ([(ORIGIN + "/notices/", sitemap[0][1])] if sitemap else []) + sitemap
+
+    list_sitemap = []
+    newest_date = published[0]["date"].replace(".", "-") if published else None
+    list_alts = alternates_html(notices_path, languages)
+    for lang in languages:
+        dictionary, english = data["translations"][lang], data["translations"]["en"]
+        tr = lambda key: dictionary.get(key, english.get(key))
+        items = []
+        for notice in published:
+            nid = notice["id"]
+            item_lang = lang if lang in notice["title"] else "en"
+            items.append(
+                f'<li><a class="notice-item" href="{notice_path(nid, item_lang)}">'
+                f'<span class="notice-item__title">{html.escape(notice["title"][item_lang])}</span>'
+                f'<span class="notice-item__date">{html.escape(notice["date"])}</span></a></li>')
+        listing = (f'<ul class="notice-list">{"".join(items)}</ul>' if items else
+                   f'<p class="notice-status">{html.escape(tr("notices.empty"))}</p>')
+        path = notices_path(lang)
+        url = ORIGIN + path
+        list_collection = {
+            "@type": "CollectionPage", "@id": url + "#webpage", "url": url,
+            "name": f'{tr("notices.title")} — SOMEWHERE', "description": tr("notices.subtitle"),
+            "inLanguage": lang, "primaryImageOfPage": OG_IMAGE_SCHEMA,
+            "isPartOf": {"@id": ORIGIN + "/#website"}, "breadcrumb": {"@id": url + "#breadcrumb"},
+        }
+        if newest_date:
+            list_collection["dateModified"] = newest_date
+        list_schema = dump_schema([
+            organization_schema(),
+            website_schema(data),
+            list_collection,
+            {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "SOMEWHERE", "item": ORIGIN + home_path(lang)},
+                {"@type": "ListItem", "position": 2, "name": tr("notices.title"), "item": url}]},
+        ])
+        write(path, lang, {
+            "title": html.escape(tr("notices.title")),
+            "og_type": "website",
+            "alternates": list_alts,
+            "locale_alternates": locale_alternates_html(lang, languages),
+            "description": html.escape(tr("notices.subtitle"), quote=True),
+            "schema": list_schema,
+            "language_options": "\n            ".join(
+                f'<option value="{option}" data-href="{notices_path(option)}"{" selected" if option == lang else ""}>'
+                f'{html.escape(tr("lang.option." + option))}</option>' for option in languages),
+            "nav_class": " notice-top-nav--title",
+            "nav": f'<h1 class="notice-page-title">{html.escape(tr("notices.title"))}</h1>',
+            "main": f'<p class="notice-subtitle">{html.escape(tr("notices.subtitle"))}</p>\n      {listing}',
+        })
+        if newest_date:
+            list_sitemap.append((url, newest_date))
+    return list_sitemap + detail_sitemap
+
+
+def import_place(output, data):
+    """Render localized Google Maps import guides at /import-place (ko) and /en/import-place/ (en)."""
+    shell = re.sub(r"<!--.*?-->\n", "", (ROOT / "import-place.html").read_text(), count=1, flags=re.S)
+    alts = alternates_html(import_place_path, IMPORT_PLACE_LANGUAGES)
+    for lang in IMPORT_PLACE_LANGUAGES:
+        copy = IMPORT_PLACE_COPY[lang]
+        dictionary, english = data["translations"][lang], data["translations"]["en"]
+        tr = lambda key: dictionary.get(key, english.get(key))
+        path = import_place_path(lang)
+        url = ORIGIN + path
+        schema = dump_schema([
+            organization_schema(),
+            website_schema(data),
+            {"@type": "HowTo", "@id": url + "#howto", "name": copy["title"],
+             "description": copy["description"], "inLanguage": lang,
+             "image": ORIGIN + "/assets/img/guide/google-maps/import-place-1.webp",
+             "step": [
+                 {"@type": "HowToStep", "position": 1, "text": copy["alt_1"],
+                  "image": ORIGIN + "/assets/img/guide/google-maps/import-place-1.webp"},
+                 {"@type": "HowToStep", "position": 2, "text": f'{copy["alt_2"]} ({copy["tip"]})',
+                  "image": ORIGIN + "/assets/img/guide/google-maps/import-place-2.webp"},
+             ]},
+            {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "SOMEWHERE", "item": ORIGIN + home_path(lang)},
+                {"@type": "ListItem", "position": 2, "name": copy["title"], "item": url}]},
+        ])
+        values = common_shell_values(lang, data) | {
+            "url": url,
+            "title": html.escape(copy["title"]),
+            "description": html.escape(copy["description"], quote=True),
+            "heading_html": copy["heading_html"],
+            "intro": html.escape(copy["intro"]),
+            "alt_1": html.escape(copy["alt_1"], quote=True),
+            "alt_2": html.escape(copy["alt_2"], quote=True),
+            "tip": html.escape(copy["tip"]),
+            "alternates": alts,
+            "locale_alternates": locale_alternates_html(lang, IMPORT_PLACE_LANGUAGES),
+            "schema": schema,
+            "redirect_defer": "" if lang == "ko" else " defer",
+            "language_options": "\n            ".join(
+                f'<option value="{option}" data-href="{import_place_path(option)}"{" selected" if option == lang else ""}>'
+                f'{html.escape(tr("lang.option." + option))}</option>' for option in IMPORT_PLACE_LANGUAGES),
+        }
+        rendered = re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], shell)
+        target = output / "import-place.html" if lang == "ko" else output / "en/import-place/index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(rendered)
+
+
+def enrich_regional_legal_pages(output):
+    """Add Open Graph, Twitter Card, and explicit logo dimensions to regional legal HTML pages."""
+    legal_pages = [p for p in LEGAL_DOCUMENTS if "/" in p] + ["ja/commercial-transactions.html"]
+    for rel in legal_pages:
+        page = output / rel
+        content = page.read_text()
+        content = re.sub(
+            r'<img class="logo" src="([^"]+)" alt="" />',
+            r'<img class="logo" src="\1" alt="" width="35" height="35" />',
+            content,
+        )
+        if 'property="og:image"' not in content:
+            lang = re.search(r'<html[^>]+lang="([^"]+)"', content)[1]
+            title = text(re.search(r"<title>(.*?)</title>", content, re.S)[1])
+            desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', content)[1])
+            canon = re.search(r'<link rel="canonical" href="([^"]*)"', content)[1]
+            locale = LOCALES.get(lang, "en_US")
+            social = (
+                f'\n    <meta property="og:site_name" content="SOMEWHERE" />'
+                f'\n    <meta property="og:type" content="article" />'
+                f'\n    <meta property="og:url" content="{html.escape(canon, quote=True)}" />'
+                f'\n    <meta property="og:title" content="{html.escape(title, quote=True)}" />'
+                f'\n    <meta property="og:description" content="{html.escape(desc, quote=True)}" />'
+                f'\n    <meta property="og:image" content="{ORIGIN}/assets/img/og-image.jpg" />'
+                f'\n    <meta property="og:image:width" content="2400" />'
+                f'\n    <meta property="og:image:height" content="1260" />'
+                f'\n    <meta property="og:image:alt" content="{html.escape(title, quote=True)}" />'
+                f'\n    <meta property="og:locale" content="{locale}" />'
+                f'\n    <meta name="twitter:card" content="summary_large_image" />'
+                f'\n    <meta name="twitter:title" content="{html.escape(title, quote=True)}" />'
+                f'\n    <meta name="twitter:description" content="{html.escape(desc, quote=True)}" />'
+                f'\n    <meta name="twitter:image" content="{ORIGIN}/assets/img/og-image.jpg" />\n  </head>'
+            )
+            content = content.replace("</head>", social, 1)
+        page.write_text(content)
+
+
+def stamp_asset_versions(output):
+    """Stamp uniform content-hash ?v= query strings on CSS/JS assets across all non-protected HTML pages."""
+    hashes = {}
+    for folder in ["assets/css", "assets/js"]:
+        for asset in (output / folder).rglob("*"):
+            if asset.is_file() and asset.suffix in {".css", ".js"}:
+                rel = asset.relative_to(output).as_posix()
+                hashes[rel] = hashlib.sha256(asset.read_bytes()).hexdigest()[:8]
+
+    pattern = re.compile(r'((?:href|src)=")([^"#?]*assets/(?:css|js)/[^"#?]+)(?:\?[^"#]*)?((?:#[^"]*)?")')
+    for page in output.rglob("*.html"):
+        rel = page.relative_to(output).as_posix()
+        if rel.startswith("assets/legal/") or rel in PROTECTED_HTML:
+            continue
+        base = "https://local/" + rel
+
+        def repl(match):
+            prefix, raw_url, suffix = match.groups()
+            resolved = urlsplit(urljoin(base, raw_url)).path.lstrip("/")
+            digest = hashes.get(resolved)
+            return f"{prefix}{raw_url}?v={digest}{suffix}" if digest else match.group(0)
+
+        page.write_text(pattern.sub(repl, page.read_text()))
 
 
 def validate(output, data):
@@ -610,14 +981,17 @@ def validate(output, data):
         canonical = [n.attrs["href"] for n in nodes if n.tag == "link" and n.attrs.get("rel") == "canonical"]
         assert canonical == [ORIGIN + home_path(lang)]
         alternatives = {n.attrs["hreflang"]: n.attrs["href"] for n in nodes if "hreflang" in n.attrs}
-        assert alternatives == {l: ORIGIN + home_path(l) for l in data["languages"]} | {"x-default": ORIGIN + "/"}
+        assert alternatives == {l: ORIGIN + home_path(l) for l in data["languages"]} | {"x-default": ORIGIN + home_path("en")}
+        assert not any("i18n.js" in n.attrs.get("src", "") for n in nodes if n.tag == "script"), \
+            f"Static landing page should not load i18n.js: {lang}"
         selected = [n.attrs["value"] for n in nodes if n.tag == "option" and "selected" in n.attrs]
         assert selected == [lang]
         policy_links = [
             n.attrs["href"] for n in nodes
-            if n.tag == "a" and n.attrs.get("href") in {"/privacy", "/terms"}
+            if n.tag == "a" and n.attrs.get("data-legal-route") in {"privacy", "terms"}
         ]
-        assert policy_links == ["/privacy", "/terms"]
+        assert policy_links == [LEGAL_ROUTES[lang]["privacy.html"], LEGAL_ROUTES[lang]["terms.html"]], \
+            f"Unexpected legal links in {lang}: {policy_links}"
         for node in nodes:
             if node.tag == "script" and node.attrs.get("type") == "application/ld+json":
                 parsed = json.loads("".join(node.children))
@@ -634,9 +1008,15 @@ def validate(output, data):
                 ]
                 assert len(dom_faq) == 6 and dom_faq == schema_faq, f"Landing FAQ mismatch in {lang}"
             values = [node.attrs.get("href", ""), node.attrs.get("src", "")]
-            # Every language's screenshot must exist for the runtime language switch.
+            # Every language's screenshot (full + responsive srcset) must exist for the runtime language switch.
             values += [node.attrs["data-i18n-src"].replace("{lang}", l.lower())
                        for l in data["languages"] if "data-i18n-src" in node.attrs]
+            if "data-i18n-srcset" in node.attrs:
+                for l in data["languages"]:
+                    for candidate in node.attrs["data-i18n-srcset"].replace("{lang}", l.lower()).split(","):
+                        parts = candidate.strip().split()
+                        if parts:
+                            values.append(parts[0])
             for value in values:
                 parts = urlsplit(value)
                 if not parts.path or parts.scheme or parts.netloc:
@@ -648,15 +1028,63 @@ def validate(output, data):
     assert next(n for n in ko_nodes if n.tag == "html").attrs["lang"] == "ko"
     assert [n.attrs["href"] for n in ko_nodes if n.tag == "link" and n.attrs.get("rel") == "canonical"] == [ORIGIN + "/"]
     assert [n.attrs["value"] for n in ko_nodes if n.tag == "option" and "selected" in n.attrs] == ["ko"]
-    for name in ["CNAME", ".nojekyll", "robots.txt", ".well-known/apple-app-site-association", ".well-known/assetlinks.json", "join/index.html", "privacy/index.html", "terms/index.html", "assets/fonts/PretendardVariable.woff2"]:
+    for name in ["CNAME", ".nojekyll", "robots.txt", "favicon.ico", "apple-touch-icon.png", ".well-known/apple-app-site-association", ".well-known/assetlinks.json", "join/index.html", "privacy/index.html", "terms/index.html", "assets/fonts/PretendardVariable.woff2"]:
         assert (ROOT / name).read_bytes() == (output / name).read_bytes(), f"Changed protected entry point: {name}"
+    assert (output / "assets/img/favicon-96x96.png").is_file(), "Missing 96x96 raster favicon"
+    for page in output.rglob("*.html"):
+        rel = page.relative_to(output).as_posix()
+        if rel.startswith("assets/legal/"):
+            continue
+        page_text = page.read_text()
+        for href in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', page_text):
+            parts = urlsplit(href)
+            if parts.scheme or parts.netloc:
+                if parts.netloc != urlsplit(ORIGIN).netloc:
+                    continue
+            assert parts.path not in {"/privacy", "/terms"}, \
+                f"Extensionless {parts.path} bypasses GitHub Pages redirector in {rel}: {href}"
+        if rel != "join/index.html":
+            for img in re.findall(r"<img\b[^>]*>", page_text):
+                assert 'width="' in img and 'height="' in img, f"Missing img width/height in {rel}: {img}"
+        assert not re.search(r"<h3[^>]*story-card__title-placeholder", page_text), \
+            f"Duplicate h3 placeholder in {rel}"
     assert not list(output.rglob("*.md"))
     validate_features(output)
+    validate_localized_pages(output, data)
     validate_notices(output)
     validate_sitemap(output)
     validate_llms(output)
     validate_resources(output)
     print("Validated language metadata, reciprocal hreflang, JSON-LD, sitemap URLs, llms.txt links, all HTML/CSS resources and protected entry points")
+
+
+def validate_localized_pages(output, data):
+    """Validate canonical, reciprocal hreflang, and zero i18n.js on localized What's new, Notices, and Import-place."""
+    def check_group(path_for, languages, default_lang="en"):
+        expected = {l: ORIGIN + path_for(l) for l in languages}
+        expected["x-default"] = expected[default_lang]
+        for lang in languages:
+            path = path_for(lang)
+            target = output / "import-place.html" if path == "/import-place" else output / path.lstrip("/") / "index.html"
+            nodes = list(Document(target.read_text()).elements())
+            assert next(n for n in nodes if n.tag == "html").attrs.get("lang") == lang, f"Wrong lang in {path}"
+            assert len([n for n in nodes if n.tag == "h1"]) == 1, f"Needs one h1 in {path}"
+            canonical = [n.attrs["href"] for n in nodes if n.tag == "link" and n.attrs.get("rel") == "canonical"]
+            assert canonical == [expected[lang]], f"Wrong canonical in {path}: {canonical}"
+            alternatives = {n.attrs["hreflang"]: n.attrs["href"] for n in nodes if n.tag == "link" and "hreflang" in n.attrs}
+            assert alternatives == expected, f"Wrong hreflang in {path}: {alternatives}"
+            assert not any("i18n.js" in n.attrs.get("src", "") for n in nodes if n.tag == "script"), \
+                f"Static localized page should not load i18n.js: {path}"
+            jsonld = [n for n in nodes if n.tag == "script" and n.attrs.get("type") == "application/ld+json"]
+            assert len(jsonld) == 1 and json.loads("".join(jsonld[0].children)).get("@graph"), \
+                f"Missing valid JSON-LD in {path}"
+
+    check_group(whats_new_path, data["languages"])
+    check_group(notices_path, data["languages"])
+    check_group(import_place_path, IMPORT_PLACE_LANGUAGES)
+    for notice in json.loads((output / "notices/notices.json").read_text())["notices"]:
+        ordered = [l for l in data["languages"] if l in notice["title"]]
+        check_group(lambda l, n=notice["id"]: notice_path(n, l), ordered)
 
 
 def validate_llms(output):
@@ -689,7 +1117,7 @@ def validate_notices(output):
 def validate_features(output):
     for slug in FEATURE_PAGES:
         expected = {lang: ORIGIN + feature_path(slug, lang) for lang in FEATURE_LANGUAGES}
-        expected["x-default"] = expected["ko"]
+        expected["x-default"] = expected["en"]
         for lang in FEATURE_LANGUAGES:
             nodes = list(Document((output / feature_path(slug, lang).lstrip("/") / "index.html").read_text()).elements())
             assert next(n for n in nodes if n.tag == "html").attrs.get("lang") == lang, f"Wrong lang: {slug}/{lang}"
@@ -700,6 +1128,12 @@ def validate_features(output):
             assert alternatives == expected, f"Wrong hreflang: {slug}/{lang}"
             descriptions = [n.attrs.get("content", "") for n in nodes if n.tag == "meta" and n.attrs.get("name") == "description"]
             assert len(descriptions) == 1 and descriptions[0].strip(), f"Needs a description: {slug}/{lang}"
+            breadcrumbs = [n for n in nodes if n.tag == "nav" and n.attrs.get("class") == "feature-breadcrumb"]
+            assert len(breadcrumbs) == 1, f"Missing visible breadcrumb nav: {slug}/{lang}"
+            hero_imgs = [n for n in nodes if n.tag == "img" and "feature-hero__image" in n.attrs.get("class", "").split()]
+            assert len(hero_imgs) == 1 and hero_imgs[0].attrs.get("fetchpriority") == "high" \
+                and hero_imgs[0].attrs.get("srcset") and hero_imgs[0].attrs.get("sizes"), \
+                f"Hero image needs fetchpriority and responsive srcset: {slug}/{lang}"
             for node in nodes:
                 if node.tag == "script" and node.attrs.get("type") == "application/ld+json":
                     parsed = json.loads("".join(node.children))
@@ -719,12 +1153,15 @@ def main():
     # Explicit public entry points prevent accidental publication of local docs,
     # repository internals, optimizer tools or agent configuration.
     for name in ["assets", ".well-known", "join", "privacy", "terms", "whats-new", "notices", "ja", "eu", "us"]:
-        shutil.copytree(ROOT / name, output / name, ignore=shutil.ignore_patterns("*.md", "__pycache__", "optimized-assets.json"))
+        shutil.copytree(ROOT / name, output / name, ignore=shutil.ignore_patterns("*.md", "__pycache__", "optimized-assets.json", ".DS_Store"))
+    for guide_png in (output / "assets/img/guide/google-maps").glob("*.png"):
+        guide_png.unlink()
     for source in ROOT.iterdir():
-        if source.is_file() and (source.suffix == ".html" or source.name in {"CNAME", ".nojekyll", "robots.txt", "app-ads.txt", "llms.txt"}):
+        if source.is_file() and (source.suffix == ".html" or source.name in {"CNAME", ".nojekyll", "robots.txt", "app-ads.txt", "llms.txt", "favicon.ico", "apple-touch-icon.png"}):
             shutil.copy2(source, output / source.name)
-    whats_new_lastmod = whats_new(output, data)
+    whats_new_entries, latest_version = whats_new(output, data)
     notice_entries = notices(output, data)
+    import_place(output, data)
     download = output / "download.html"
     content = download.read_text()
     for store, key in [("ios", "APP_STORE_URL"), ("android", "PLAY_STORE_URL")]:
@@ -739,32 +1176,32 @@ def main():
     for lang in data["languages"]:
         target = output / home_path(lang).lstrip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(landing(source, lang, data))
+        target.write_text(landing(source, lang, data, version=latest_version))
     # Keep / as the canonical Korean URL while serving the manually requested /ko/ path.
     ko_alias = output / "ko" / "index.html"
     ko_alias.parent.mkdir(parents=True, exist_ok=True)
-    ko_alias.write_text(landing(source, "ko", data))
+    ko_alias.write_text(landing(source, "ko", data, version=latest_version))
     for slug in FEATURE_PAGES:
         for lang in FEATURE_LANGUAGES:
             target = output / feature_path(slug, lang).lstrip("/") / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(feature_page(slug, lang, data))
+            target.write_text(feature_page(slug, lang, data, version=latest_version))
     validate_legal()
     in_force = embed_legal(output, build_day())
+    enrich_regional_legal_pages(output)
     # Keep explicit content dates stable across rebuilds. Update these dates only
     # when the corresponding public content changes, never on every deployment.
-    entries = [(ORIGIN + home_path(lang), "2026-12-04") for lang in data["languages"]]
+    entries = [(ORIGIN + home_path(lang), LANDING_LASTMOD) for lang in data["languages"]]
     # Legal pages change content on the effective date of their version in force.
     entries += [(ORIGIN + "/" + page, date) for page, date in in_force.items()]
-    entries += [(ORIGIN + "/ja/commercial-transactions.html", "2026-09-28")]
-    # Import guides are listed at their canonical extensionless URLs. The Triple guide is now a
+    entries += [(ORIGIN + "/ja/commercial-transactions.html", "2026-10-29")]
+    # Import guides are listed at their canonical URLs. The Triple guide is now a
     # noindex end-of-service notice the app still opens, so it is left out.
-    entries += [(ORIGIN + "/import-place", "2026-11-26")]
+    entries += [(ORIGIN + import_place_path(lang), IMPORT_PLACE_LASTMOD) for lang in IMPORT_PLACE_LANGUAGES]
     entries += [(ORIGIN + feature_path(slug, lang), date)
                 for slug, date in FEATURE_PAGES.items() for lang in FEATURE_LANGUAGES]
     # Changes with every published release, so it follows the newest release date.
-    if whats_new_lastmod:
-        entries += [(ORIGIN + "/whats-new/", whats_new_lastmod)]
+    entries += whats_new_entries
     entries += notice_entries
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{url}</loc><lastmod>{date}</lastmod></url>\n" for url, date in entries) + "</urlset>\n"
@@ -780,6 +1217,7 @@ def main():
     assert marker in llms_base, "llms.txt must contain an Optional section"
     llms = llms_base.replace(marker, "\n" + localized_index + marker, 1)
     (output / "llms.txt").write_text(llms)
+    stamp_asset_versions(output)
     validate(output, data)
     print(f"Built {len(data['languages'])} static landing languages and {len(entries)} sitemap URLs in dist/")
 

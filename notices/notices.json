@@ -89,7 +89,7 @@
       },
       "links": [
         {
-          "href": "/terms?version=2026-12-12",
+          "href": "/terms/?version=2026-12-12",
           "label": {
             "ko": "개정 약관 보기",
             "en": "View the updated Terms",
@@ -200,7 +200,7 @@
       },
       "links": [
         {
-          "href": "/terms?version=2026-12-08",
+          "href": "/terms/?version=2026-12-08",
           "label": {
             "ko": "개정 약관 보기",
             "en": "View the updated Terms",
@@ -213,7 +213,7 @@
           }
         },
         {
-          "href": "/privacy?version=2026-12-08",
+          "href": "/privacy/?version=2026-12-08",
           "label": {
             "ko": "개정 개인정보처리방침 보기",
             "en": "View the updated Privacy Policy",
@@ -344,7 +344,7 @@
       },
       "links": [
         {
-          "href": "/terms?version=2026-12-05",
+          "href": "/terms/?version=2026-12-05",
           "label": {
             "ko": "개정 약관 보기",
             "en": "View the updated Terms",
@@ -357,7 +357,7 @@
           }
         },
         {
-          "href": "/privacy?version=2026-12-05",
+          "href": "/privacy/?version=2026-12-05",
           "label": {
             "ko": "개정 개인정보처리방침 보기",
             "en": "View the updated Privacy Policy",
@@ -610,7 +610,7 @@
         ]
       },
       "link": {
-        "href": "/privacy",
+        "href": "/privacy/",
         "label": {
           "ko": "개인정보처리방침 보기",
           "en": "View the Privacy Policy",

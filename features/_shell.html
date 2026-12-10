@@ -23,6 +23,9 @@
     <meta property="og:title" content="{{title}}" />
     <meta property="og:description" content="{{description}}" />
     <meta property="og:image" content="https://npsomewhere.com/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="{{title}}" />
     <meta property="og:locale" content="{{locale}}" />
     {{locale_alternates}}
 
@@ -31,8 +34,11 @@
     <meta name="twitter:description" content="{{description}}" />
     <meta name="twitter:image" content="https://npsomewhere.com/assets/img/og-image.jpg" />
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/assets/img/app-icon.svg" />
-    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/assets/css/fonts.css?v=20261210-fonts" />
     <link rel="stylesheet" href="/assets/css/style.css?v=20261127-entity-faq" />
 
     <script>
@@ -54,7 +60,7 @@
     <header class="nav">
       <div class="container nav__inner">
         <a class="brand" href="{{home}}" aria-label="SOMEWHERE">
-          <img class="logo" src="/assets/img/app-icon.svg" alt="" />
+          <img class="logo" src="/assets/img/app-icon.svg" alt="" width="35" height="35" />
           <span>SOMEWHERE</span>
         </a>
 
@@ -86,20 +92,20 @@
       <div class="container footer__inner">
         <div>
           <a class="brand" href="{{home}}" aria-label="SOMEWHERE">
-            <img class="logo" src="/assets/img/app-icon.svg" alt="" />
+            <img class="logo" src="/assets/img/app-icon.svg" alt="" width="35" height="35" />
             <span>SOMEWHERE</span>
           </a>
           <p class="footer__meta">
             <span>{{footer_contact}}</span>:
-            <span class="contact-email" data-contact-email>contact@npsomewhere.com</span>
+            <span class="contact-email" data-contact-email data-copy-email-label="{{copy_email_label}}">contact@npsomewhere.com</span>
           </p>
         </div>
 
         <div class="footer__links">
-          <a href="/notices/">{{footer_notices}}</a>
-          <a href="/whats-new/">{{footer_whats_new}}</a>
-          <a href="{{privacy}}">{{footer_privacy}}</a>
-          <a href="{{terms}}">{{footer_terms}}</a>
+          <a href="{{notices_href}}">{{footer_notices}}</a>
+          <a href="{{whats_new_href}}">{{footer_whats_new}}</a>
+          <a href="{{privacy}}" data-legal-route="privacy">{{footer_privacy}}</a>
+          <a href="{{terms}}" data-legal-route="terms">{{footer_terms}}</a>
           <span class="footer__meta">© 2026 SOMEWHERE</span>
         </div>
 
@@ -111,16 +117,7 @@
       <p class="footer__legal">{{footer_legal}}</p>
     </footer>
 
-    <script src="/assets/js/config.js"></script>
-    <script src="/assets/js/main.js?v=20260926-seo"></script>
-    <script>
-      document.querySelectorAll("[data-feature-language]").forEach((select) => {
-        select.addEventListener("change", () => {
-          // Same explicit choice the landing pages record, so the home page follows it.
-          try { localStorage.setItem("somewhere-lang-explicit", select.value); } catch (_) {}
-          window.location.assign(select.selectedOptions[0].dataset.href);
-        });
-      });
-    </script>
+    <script defer src="/assets/js/config.js"></script>
+    <script defer src="/assets/js/main.js?v=20261210-seo-p0"></script>
   </body>
 </html>

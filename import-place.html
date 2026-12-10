@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<!-- Frame for localized Google Maps place import guides (/import-place and /en/import-place/). -->
+<html lang="{{lang}}" data-page-lang="{{lang}}" data-page-base="import-place" data-page-langs="ko,en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>구글 지도에서 장소 SOMEWHERE로 가져오기 — SOMEWHERE</title>
-    <meta
-      name="description"
-      content="구글 지도에서 장소를 SOMEWHERE로 간편하게 가져오는 방법 안내 / Learn how to easily import places from Google Maps into SOMEWHERE"
-    />
+    <title>{{title}} — SOMEWHERE</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#f5f5f5" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
@@ -15,34 +14,36 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self';"
     />
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://npsomewhere.com/import-place" />
+    <!-- Canonical URL & Alternates -->
+    <link rel="canonical" href="{{url}}" />
+    {{alternates}}
+    <script{{redirect_defer}} src="/assets/js/landing-redirect.js"></script>
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="SOMEWHERE" />
     <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://npsomewhere.com/import-place" />
-    <meta property="og:title" content="구글 지도에서 장소 SOMEWHERE로 가져오기 — SOMEWHERE" />
-    <meta
-      property="og:description"
-      content="구글 지도에서 장소를 SOMEWHERE로 간편하게 가져오는 방법 안내 / Learn how to easily import places from Google Maps into SOMEWHERE"
-    />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:title" content="{{title}} — SOMEWHERE" />
+    <meta property="og:description" content="{{description}}" />
     <meta property="og:image" content="https://npsomewhere.com/assets/img/og-image.jpg" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="{{title}} — SOMEWHERE" />
+    <meta property="og:locale" content="{{locale}}" />
+    {{locale_alternates}}
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="구글 지도에서 장소 SOMEWHERE로 가져오기 — SOMEWHERE" />
-    <meta
-      name="twitter:description"
-      content="구글 지도에서 장소를 SOMEWHERE로 간편하게 가져오는 방법 안내 / Learn how to easily import places from Google Maps into SOMEWHERE"
-    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{title}} — SOMEWHERE" />
+    <meta name="twitter:description" content="{{description}}" />
     <meta name="twitter:image" content="https://npsomewhere.com/assets/img/og-image.jpg" />
 
-    <link rel="icon" type="image/svg+xml" href="assets/img/app-icon.svg" />
-    <link rel="stylesheet" href="assets/css/fonts.css" />
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/app-icon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/assets/css/style.css" />
 
     <script>
       try {
@@ -54,18 +55,10 @@
             ? "dark"
             : "light";
         document.documentElement.setAttribute("data-theme", theme);
-
-        const params = new URLSearchParams(window.location.search);
-        const paramLang = params.get("lang");
-        if (paramLang) {
-          try {
-            localStorage.setItem("somewhere-lang-explicit", paramLang);
-            localStorage.setItem("somewhere-lang", paramLang);
-          } catch (_) {}
-          document.documentElement.setAttribute("lang", paramLang === "ko" ? "ko" : "en");
-        }
       } catch (_) {}
     </script>
+
+    <script type="application/ld+json">{{schema}}</script>
 
     <style>
       .guide-main {
@@ -123,49 +116,39 @@
   <body>
     <main class="guide-main">
       <div class="guide-top-nav">
-        <h1 class="guide-title">
-          <span class="lang-ko">구글 지도에서 장소<br />SOMEWHERE로 가져오기</span>
-          <span class="lang-en">Import Places from Google Maps<br />to SOMEWHERE</span>
-        </h1>
+        <h1 class="guide-title">{{heading_html}}</h1>
         <label class="language-picker">
-          <svg class="language-picker__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg>
-          <span class="language-picker__value" data-language-value aria-hidden="true">한국어</span>
-          <select class="language-picker__select" data-action="change-lang"
-            data-i18n-aria="lang.select" aria-label="언어 선택">
-            <option value="ko" data-i18n="lang.option.ko">한국어</option>
-            <option value="en" data-i18n="lang.option.en">English</option>
+          <svg class="language-picker__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43 1.08 2.76 1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg>
+          <span class="language-picker__value" aria-hidden="true">{{language_name}}</span>
+          <select class="language-picker__select" data-route-language aria-label="{{language_label}}">
+            {{language_options}}
           </select>
         </label>
       </div>
 
-
       <section class="guide-section">
-        <p class="guide-intro">
-          <span class="lang-ko">Google 지도 공개 목록도 아래와 같은 방법으로 한 번에 가져올 수 있고, 임시보관함의 ‘+ 추가’ → ‘Google 지도 링크로 추가’에 공유 링크를 직접 붙여넣어 추가할 수도 있어요</span>
-          <span class="lang-en">You can import public Google Maps lists as shown below, or paste a shared link directly under Saved items → '+ Add' → 'Add via Google Maps link'</span>
-        </p>
+        <p class="guide-intro">{{intro}}</p>
         <div class="guide-images">
           <img
-            src="assets/img/guide/google-maps/import-place-1.png"
-            alt="구글 지도 장소 화면 하단 공유 선택"
-            data-alt-ko="구글 지도 장소 화면 하단 공유 선택"
-            data-alt-en="Tap Share at the bottom of the place details in Google Maps"
+            src="/assets/img/guide/google-maps/import-place-1.webp"
+            srcset="/assets/img/guide/google-maps/import-place-1-800w.webp 800w, /assets/img/guide/google-maps/import-place-1.webp 1188w"
+            sizes="(max-width: 440px) calc(100vw - 40px), 400px"
+            alt="{{alt_1}}"
             width="1188"
             height="1158"
+            fetchpriority="high"
           />
           <img
-            src="assets/img/guide/google-maps/import-place-2.png"
-            alt="공유 시트에서 Somewhere 앱 선택"
-            data-alt-ko="공유 시트에서 Somewhere 앱 선택"
-            data-alt-en="Select Somewhere in the share sheet"
+            src="/assets/img/guide/google-maps/import-place-2.webp"
+            srcset="/assets/img/guide/google-maps/import-place-2-800w.webp 800w, /assets/img/guide/google-maps/import-place-2.webp 1188w"
+            sizes="(max-width: 440px) calc(100vw - 40px), 400px"
+            alt="{{alt_2}}"
             width="1188"
             height="1145"
+            decoding="async"
           />
         </div>
-        <p class="guide-tip">
-          <span class="lang-ko">안 보일 경우 맨 오른쪽에 있는 ‘더 보기’ 선택 후 ‘Somewhere 앱’ 선택</span>
-          <span class="lang-en">If you don't see it, tap 'More' on the far right and select Somewhere</span>
-        </p>
+        <p class="guide-tip">{{tip}}</p>
       </section>
     </main>
 
@@ -173,79 +156,32 @@
     <footer class="footer">
       <div class="container footer__inner">
         <div>
-          <a class="brand" href="index.html" aria-label="SOMEWHERE">
-            <img class="logo" src="assets/img/app-icon.svg" alt="" />
+          <a class="brand" href="{{home}}" aria-label="SOMEWHERE">
+            <img class="logo" src="/assets/img/app-icon.svg" alt="" width="35" height="35" />
             <span>SOMEWHERE</span>
           </a>
           <p class="footer__meta">
-            <span data-i18n="footer.contact">문의</span>:
-            <span class="contact-email" data-contact-email>contact@npsomewhere.com</span>
+            <span>{{footer_contact}}</span>:
+            <span class="contact-email" data-contact-email data-copy-email-label="{{copy_email_label}}">contact@npsomewhere.com</span>
           </p>
         </div>
 
         <div class="footer__links">
-          <a href="/notices/" data-i18n="footer.notices">공지사항</a>
-          <a href="/whats-new/" data-i18n="whatsNew.title">새로운 기능</a>
-          <a href="privacy.html" data-i18n="footer.privacy">개인정보처리방침</a>
-          <a href="terms.html" data-i18n="footer.terms">서비스 이용약관</a>
+          <a href="{{notices_href}}">{{footer_notices}}</a>
+          <a href="{{whats_new_href}}">{{footer_whats_new}}</a>
+          <a href="{{privacy}}" data-legal-route="privacy">{{footer_privacy}}</a>
+          <a href="{{terms}}" data-legal-route="terms">{{footer_terms}}</a>
           <span class="footer__meta">© 2026 SOMEWHERE</span>
         </div>
 
         <details class="footer__business">
-          <summary data-i18n="footer.business">사업자 정보</summary>
-          <div class="footer__business-body" data-i18n-html="footer.businessInfo">
-            상호: 엔피(NP)<br />
-            대표자: 이세종<br />
-            사업자등록번호: 545-01-04035<br />
-            통신판매업 신고번호: 제 2026-서울양천-0818 호<br />
-            사업장 소재지: 서울특별시 양천구 중앙로45길 25-22, 402호(신정동, 신정빌라)<br />
-            이메일: np@npsomewhere.com
-          </div>
+          <summary>{{footer_business}}</summary>
+          <div class="footer__business-body">{{footer_business_info}}</div>
         </details>
       </div>
-      <p class="footer__legal" data-i18n="footer.legal">
-        Apple and the Apple logo are trademarks of Apple Inc., registered in the
-        U.S. and other countries. App Store is a service mark of Apple Inc.,
-        registered in the U.S. and other countries. Google Play and the Google
-        Play logo are trademarks of Google LLC.
-      </p>
+      <p class="footer__legal">{{footer_legal}}</p>
     </footer>
 
-    <script src="assets/js/i18n.js?v=20261208-v481"></script>
-    <script src="assets/js/main.js"></script>
-    <script>
-      (function () {
-        function updateGuideContent(lang) {
-          const isKo = lang === "ko";
-          const altLang = isKo ? "ko" : "en";
-
-          const select = document.querySelector(".language-picker__select");
-          if (select) {
-            select.value = altLang;
-          }
-          const label = document.querySelector("[data-language-value]");
-          if (label) {
-            label.textContent = isKo ? "한국어" : "English";
-          }
-
-          document.querySelectorAll("img[data-alt-ko][data-alt-en]").forEach((img) => {
-            img.setAttribute("alt", img.getAttribute(`data-alt-${altLang}`));
-          });
-
-          document.title = isKo
-            ? "구글 지도에서 장소 SOMEWHERE로 가져오기 — SOMEWHERE"
-            : "Import Places from Google Maps to SOMEWHERE — SOMEWHERE";
-        }
-
-        document.addEventListener("DOMContentLoaded", function () {
-          const currentLang = document.documentElement.getAttribute("lang") || "ko";
-          updateGuideContent(currentLang);
-
-          window.addEventListener("somewhere:langchange", function (e) {
-            updateGuideContent(e.detail);
-          });
-        });
-      })();
-    </script>
+    <script defer src="/assets/js/main.js"></script>
   </body>
 </html>

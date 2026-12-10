@@ -82,9 +82,11 @@
     }
     </script>
 
-    <link rel="icon" type="image/svg+xml" href="assets/img/app-icon.svg" />
-    <link rel="apple-touch-icon" href="assets/img/app-icon.svg" />
-    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/app-icon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/css/fonts.css?v=20261210-fonts" />
     <link rel="stylesheet" href="assets/css/style.css?v=20261127-entity-faq" />
   </head>
   <body class="is-home">
@@ -92,7 +94,7 @@
     <header class="nav">
       <div class="container nav__inner">
         <a class="brand" href="index.html" aria-label="SOMEWHERE">
-          <img class="logo" src="assets/img/app-icon.svg" alt="" />
+          <img class="logo" src="assets/img/app-icon.svg" alt="" width="35" height="35" />
           <span>SOMEWHERE</span>
         </a>
 
@@ -133,7 +135,7 @@
       <section class="hero intro-hero">
         <div class="container hero__inner">
           <div class="hero__copy reveal">
-            <img class="hero__logo" src="assets/img/app-icon.svg" alt="SOMEWHERE" />
+            <img class="hero__logo" src="assets/img/app-icon.svg" alt="SOMEWHERE" width="88" height="88" />
             <h1>
               <span class="wordmark" data-i18n="hero.title.1">SOMEWHERE</span><br />
               <span class="hero__subtitle" data-i18n="hero.title.2">AI 여행 계획 앱</span>
@@ -171,14 +173,20 @@
             aria-label="SOMEWHERE 앱 스크린샷">
             <img class="screen-shot screen-shot--main"
               src="assets/img/screens/1-apple-ko-trips.webp"
+              srcset="assets/img/screens/1-apple-ko-trips-600w.webp 600w, assets/img/screens/1-apple-ko-trips.webp 990w"
+              sizes="(max-width: 520px) 57vw, 280px"
               data-i18n-src="assets/img/screens/1-apple-{lang}-trips.webp"
+              data-i18n-srcset="assets/img/screens/1-apple-{lang}-trips-600w.webp 600w, assets/img/screens/1-apple-{lang}-trips.webp 990w"
               data-i18n-alt="hero.screen.trips"
               alt="SOMEWHERE 여행 목록 화면"
               width="990" height="2024"
               fetchpriority="high" />
             <img class="screen-shot screen-shot--overlap"
               src="assets/img/screens/2-android-ko-tripmap.webp"
+              srcset="assets/img/screens/2-android-ko-tripmap-600w.webp 600w, assets/img/screens/2-android-ko-tripmap.webp 950w"
+              sizes="(max-width: 520px) 55vw, 270px"
               data-i18n-src="assets/img/screens/2-android-{lang}-tripmap.webp"
+              data-i18n-srcset="assets/img/screens/2-android-{lang}-tripmap-600w.webp 600w, assets/img/screens/2-android-{lang}-tripmap.webp 950w"
               data-i18n-alt="hero.screen.map"
               alt="SOMEWHERE 지도 동선 화면"
               width="950" height="2000" />
@@ -202,11 +210,14 @@
               </div>
               <img class="story-image story-image--tablet"
                 src="assets/img/screens/3-apple-ko-tablet-tripmap.webp"
+                srcset="assets/img/screens/3-apple-ko-tablet-tripmap-960w.webp 960w, assets/img/screens/3-apple-ko-tablet-tripmap.webp 2216w"
+                sizes="(max-width: 520px) calc(100vw - 68px), (max-width: 1056px) calc(100vw - 96px), 960px"
                 data-i18n-src="assets/img/screens/3-apple-{lang}-tablet-tripmap.webp"
+                data-i18n-srcset="assets/img/screens/3-apple-{lang}-tablet-tripmap-960w.webp 960w, assets/img/screens/3-apple-{lang}-tablet-tripmap.webp 2216w"
                 data-i18n-alt="feature.map.alt"
                 alt="태블릿에서 보는 SOMEWHERE 여행 지도 화면"
                 width="2216" height="1578"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </article>
 
             <article class="story-card story-card--live-activity reveal">
@@ -220,17 +231,20 @@
               <div class="live-activity-shot live-activity-shot--top">
                 <img
                   src="assets/img/screens/4-apple-ko-live-activities-dynamic-island.webp"
+                  srcset="assets/img/screens/4-apple-ko-live-activities-dynamic-island-600w.webp 600w, assets/img/screens/4-apple-ko-live-activities-dynamic-island.webp 1008w"
+                  sizes="(max-width: 520px) 280px, 320px"
                   data-i18n-src="assets/img/screens/4-apple-{lang}-live-activities-dynamic-island.webp"
+                  data-i18n-srcset="assets/img/screens/4-apple-{lang}-live-activities-dynamic-island-600w.webp 600w, assets/img/screens/4-apple-{lang}-live-activities-dynamic-island.webp 1008w"
                   data-i18n-alt="feature.live.dynamic.alt"
                   alt="홈 화면의 Dynamic Island에서 확인하는 현재 여행 현황"
                   width="1008" height="2283"
-                  loading="lazy" />
+                  loading="lazy" decoding="async" />
               </div>
             </article>
 
             <article class="story-card story-card--live-activity reveal">
               <div class="story-card__copy">
-                <h3 class="story-card__title-placeholder" data-i18n="feature.live.lock.title" aria-hidden="true">실시간 현황</h3>
+                <span class="story-card__title-placeholder" data-i18n="feature.live.lock.title" aria-hidden="true">실시간 현황</span>
                 <p data-i18n="feature.live.lock.desc">
                   잠금 화면에서 현재 여행 현황을 한눈에 확인하세요
                   (SOMEWHERE PRO에서 이용 가능)
@@ -239,11 +253,14 @@
               <div class="live-activity-shot live-activity-shot--bottom">
                 <img
                   src="assets/img/screens/5-apple-ko-live-activities-lock-screen.webp"
+                  srcset="assets/img/screens/5-apple-ko-live-activities-lock-screen-600w.webp 600w, assets/img/screens/5-apple-ko-live-activities-lock-screen.webp 1008w"
+                  sizes="(max-width: 520px) 280px, 320px"
                   data-i18n-src="assets/img/screens/5-apple-{lang}-live-activities-lock-screen.webp"
+                  data-i18n-srcset="assets/img/screens/5-apple-{lang}-live-activities-lock-screen-600w.webp 600w, assets/img/screens/5-apple-{lang}-live-activities-lock-screen.webp 1008w"
                   data-i18n-alt="feature.live.lock.alt"
                   alt="잠금 화면 하단에서 확인하는 현재 여행 현황"
                   width="1008" height="2060"
-                  loading="lazy" />
+                  loading="lazy" decoding="async" />
               </div>
             </article>
 
@@ -258,11 +275,14 @@
               </div>
               <img class="story-image story-image--phone"
                 src="assets/img/screens/6-apple-ko-expense.webp"
+                srcset="assets/img/screens/6-apple-ko-expense-600w.webp 600w, assets/img/screens/6-apple-ko-expense.webp 990w"
+                sizes="(max-width: 520px) 260px, 300px"
                 data-i18n-src="assets/img/screens/6-apple-{lang}-expense.webp"
+                data-i18n-srcset="assets/img/screens/6-apple-{lang}-expense-600w.webp 600w, assets/img/screens/6-apple-{lang}-expense.webp 990w"
                 data-i18n-alt="feature.expense.alt"
                 alt="여행 소비 지출 내역 및 정산 화면"
                 width="990" height="2024"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </article>
 
             <article class="story-card reveal">
@@ -276,11 +296,14 @@
               </div>
               <img class="story-image story-image--phone"
                 src="assets/img/screens/7-apple-ko-tripmates.webp"
+                srcset="assets/img/screens/7-apple-ko-tripmates-600w.webp 600w, assets/img/screens/7-apple-ko-tripmates.webp 990w"
+                sizes="(max-width: 520px) 260px, 300px"
                 data-i18n-src="assets/img/screens/7-apple-{lang}-tripmates.webp"
+                data-i18n-srcset="assets/img/screens/7-apple-{lang}-tripmates-600w.webp 600w, assets/img/screens/7-apple-{lang}-tripmates.webp 990w"
                 data-i18n-alt="feature.together.alt"
                 alt="여행 친구 초대 및 권한 화면"
                 width="990" height="2024"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </article>
 
             <article class="story-card reveal">
@@ -294,11 +317,14 @@
               </div>
               <img class="story-image story-image--phone"
                 src="assets/img/screens/10-apple-ko-supplies.webp"
+                srcset="assets/img/screens/10-apple-ko-supplies-600w.webp 600w, assets/img/screens/10-apple-ko-supplies.webp 990w"
+                sizes="(max-width: 520px) 260px, 300px"
                 data-i18n-src="assets/img/screens/10-apple-{lang}-supplies.webp"
+                data-i18n-srcset="assets/img/screens/10-apple-{lang}-supplies-600w.webp 600w, assets/img/screens/10-apple-{lang}-supplies.webp 990w"
                 data-i18n-alt="feature.supplies.alt"
                 alt="공동 준비물 체크리스트 화면"
                 width="990" height="2024"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </article>
 
             <article class="story-card reveal">
@@ -312,11 +338,14 @@
               </div>
               <img class="story-image story-image--phone"
                 src="assets/img/screens/10-apple-ko-ticket.webp"
+                srcset="assets/img/screens/10-apple-ko-ticket-600w.webp 600w, assets/img/screens/10-apple-ko-ticket.webp 990w"
+                sizes="(max-width: 520px) 260px, 300px"
                 data-i18n-src="assets/img/screens/10-apple-{lang}-ticket.webp"
+                data-i18n-srcset="assets/img/screens/10-apple-{lang}-ticket-600w.webp 600w, assets/img/screens/10-apple-{lang}-ticket.webp 990w"
                 data-i18n-alt="feature.voucher.alt"
                 alt="항공권 상세 화면"
                 width="990" height="2024"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </article>
 
             <article class="story-card story-card--wide story-card--foldable reveal">
@@ -328,11 +357,14 @@
               </div>
               <img class="story-image story-image--foldable"
                 src="assets/img/screens/8-android-ko-foldable-trip.webp"
+                srcset="assets/img/screens/8-android-ko-foldable-trip-800w.webp 800w, assets/img/screens/8-android-ko-foldable-trip.webp 1999w"
+                sizes="(max-width: 520px) calc(100vw - 68px), (max-width: 816px) calc(100vw - 96px), 720px"
                 data-i18n-src="assets/img/screens/8-android-{lang}-foldable-trip.webp"
+                data-i18n-srcset="assets/img/screens/8-android-{lang}-foldable-trip-800w.webp 800w, assets/img/screens/8-android-{lang}-foldable-trip.webp 1999w"
                 data-i18n-alt="feature.large.alt"
                 alt="폴더블에서 보는 SOMEWHERE 여행 일정 화면"
                 width="1999" height="2060"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </article>
           </div>
         </div>
@@ -467,20 +499,21 @@
       <div class="container footer__inner">
         <div>
           <a class="brand" href="index.html" aria-label="SOMEWHERE">
-            <img class="logo" src="assets/img/app-icon.svg" alt="" />
+            <img class="logo" src="assets/img/app-icon.svg" alt="" width="35" height="35" />
             <span>SOMEWHERE</span>
           </a>
           <p class="footer__meta">
             <span data-i18n="footer.contact">문의</span>:
-            <span class="contact-email" data-contact-email>contact@npsomewhere.com</span>
+            <span class="contact-email" data-contact-email
+              data-i18n-copy-label="footer.copyEmail" data-copy-email-label="이메일 주소 복사">contact@npsomewhere.com</span>
           </p>
         </div>
 
         <div class="footer__links">
           <a href="/notices/" data-i18n="footer.notices">공지사항</a>
           <a href="/whats-new/" data-i18n="whatsNew.title">새로운 기능</a>
-          <a href="privacy.html" data-i18n="footer.privacy">개인정보처리방침</a>
-          <a href="terms.html" data-i18n="footer.terms">서비스 이용약관</a>
+          <a href="privacy.html" data-legal-route="privacy" data-i18n="footer.privacy">개인정보처리방침</a>
+          <a href="terms.html" data-legal-route="terms" data-i18n="footer.terms">서비스 이용약관</a>
           <span class="footer__meta">© 2026 SOMEWHERE</span>
         </div>
 
@@ -504,9 +537,8 @@
       </p>
     </footer>
 
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/i18n.js?v=20261208-v481"></script>
-    <script src="assets/js/vendor/qrcode-generator.min.js"></script>
-    <script src="assets/js/main.js?v=20260926-seo"></script>
+    <script defer src="assets/js/config.js"></script>
+    <script defer src="assets/js/vendor/qrcode-generator.min.js"></script>
+    <script defer src="assets/js/main.js?v=20261210-seo-p0"></script>
   </body>
 </html>

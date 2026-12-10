@@ -208,7 +208,9 @@ const I18N = {
     "hero.eyebrow": "SOMEWHERE AI Trip Planner App",
     "hero.title.1": "SOMEWHERE",
     "hero.title.2": "AI Trip Planner App",
-    "seo.title": "Travel Planner App with AI, Maps & Expense Splitting",
+    "seo.title": "AI Travel Planner, Route Maps & Expense Split",
+    "seo.description":
+      "Plan trips without the busywork. SOMEWHERE brings AI itineraries, route maps, expense splitting, packing lists, and vouchers into one flow.",
     "hero.lead":
       "Plan trips without the busywork. The SOMEWHERE travel planner app brings AI itineraries, route maps, expense splitting, packing lists, and vouchers into one flow.",
     "hero.note": "Free on the App Store and Google Play",
@@ -872,7 +874,9 @@ const I18N = {
     "hero.eyebrow": "Application de voyage IA SOMEWHERE",
     "hero.title.1": "SOMEWHERE",
     "hero.title.2": "Application de voyage IA",
-    "seo.title": "Planificateur de voyage : itinéraires et dépenses",
+    "seo.title": "Planificateur de voyage IA, carte et frais",
+    "seo.description":
+      "Créez facilement votre voyage. SOMEWHERE réunit itinéraires IA, carte des trajets, partage des frais, bagages et billets en un seul endroit.",
     "hero.lead":
       "Créez facilement votre propre voyage. SOMEWHERE réunit la planification, les itinéraires sur carte et le suivi des dépenses avec le partage des frais dans un seul parcours.",
     "hero.note": "Téléchargement gratuit sur l’App Store et Google Play",
@@ -1214,7 +1218,7 @@ const I18N = {
     "hero.eyebrow": "Aplicación de viajes con IA SOMEWHERE",
     "hero.title.1": "SOMEWHERE",
     "hero.title.2": "Aplicación de viajes con IA",
-    "seo.title": "Planificador de viajes con mapa de rutas y gastos",
+    "seo.title": "Planificador de viajes IA, mapas y gastos",
     "hero.lead":
       "Crea tu propio viaje sin complicaciones. SOMEWHERE reúne la planificación, las rutas en el mapa y el registro y reparto de gastos en un solo flujo.",
     "hero.note": "Descarga gratis en App Store y Google Play",
@@ -1474,6 +1478,12 @@ function applyLang(requestedLang) {
     el.setAttribute(
       "src",
       el.getAttribute("data-i18n-src").replace("{lang}", lang.toLowerCase())
+    );
+  });
+  document.querySelectorAll("[data-i18n-srcset]").forEach((el) => {
+    el.setAttribute(
+      "srcset",
+      el.getAttribute("data-i18n-srcset").replaceAll("{lang}", lang.toLowerCase())
     );
   });
 
