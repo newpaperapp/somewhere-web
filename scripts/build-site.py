@@ -139,6 +139,16 @@ def common_shell_values(lang, data):
         "language_name": html.escape(translate("lang.option." + lang)),
         "language_label": html.escape(translate("lang.select")),
         "theme_label": html.escape(translate("theme.toggle")),
+        "nav_features": html.escape(translate("nav.features")),
+        "nav_live": html.escape(translate("nav.live")),
+        "nav_pro": html.escape(translate("nav.pro")),
+        "nav_download": html.escape(translate("nav.downloadCta")),
+        "nav_close": html.escape(translate("nav.close")),
+        "modal_title": html.escape(translate("modal.title")),
+        "modal_qr": html.escape(translate("cta.qr")),
+        "modal_platforms": html.escape(translate("modal.platforms")),
+        "import_place_href": import_place_path("ko" if lang == "ko" else "en"),
+        "footer_import_place": html.escape(translate("footer.importPlace")),
         "footer_contact": html.escape(translate("footer.contact")),
         "copy_email_label": html.escape(translate("footer.copyEmail")),
         "notices_href": notices_path(lang),
@@ -452,6 +462,8 @@ def landing(source, lang, data, version=None):
         # Feature links point at the feature page in the landing page's own language.
         if "data-feature-page" in attrs:
             attrs["href"] = feature_path(attrs["data-feature-page"], lang)
+        if "data-import-place" in attrs:
+            attrs["href"] = import_place_path("ko" if lang == "ko" else "en")
         if attrs.get("data-store") in {"ios", "android"}:
             attrs["href"] = data["config"]["APP_STORE_URL" if attrs["data-store"] == "ios" else "PLAY_STORE_URL"]
         if node.tag == "html":
@@ -460,7 +472,8 @@ def landing(source, lang, data, version=None):
             head = node
         for attribute, output in [("data-i18n-aria", "aria-label"), ("data-i18n-title", "title"),
                                   ("data-i18n-alt", "alt"), ("data-i18n-content", "content"),
-                                  ("data-i18n-copy-label", "data-copy-email-label")]:
+                                  ("data-i18n-copy-label", "data-copy-email-label"),
+                                  ("data-i18n-reply", "data-reply")]:
             if attribute in attrs:
                 attrs[output] = translate(attrs[attribute])
         if node.tag == "script" and lang != "ko" and "landing-redirect.js" in attrs.get("src", ""):
@@ -475,10 +488,11 @@ def landing(source, lang, data, version=None):
             attrs.pop("selected", None)
             if attrs.get("value") == lang:
                 attrs["selected"] = None
+        koen = "ko" if lang == "ko" else "en"
         if "data-i18n-src" in attrs:
-            attrs["src"] = attrs["data-i18n-src"].replace("{lang}", lang.lower())
+            attrs["src"] = attrs["data-i18n-src"].replace("{lang}", lang.lower()).replace("{koen}", koen)
         if "data-i18n-srcset" in attrs:
-            attrs["srcset"] = attrs["data-i18n-srcset"].replace("{lang}", lang.lower())
+            attrs["srcset"] = attrs["data-i18n-srcset"].replace("{lang}", lang.lower()).replace("{koen}", koen)
         if node.tag == "title":
             node.children = [html.escape(title)]
         if node.tag == "meta":
@@ -538,9 +552,9 @@ def feature_page(slug, lang, data, version=None):
         + "".join(
             f'<a class="store-badge store-badge--{store}" data-store="{store}" href="{html.escape(data["config"][key])}"'
             f' target="_blank" rel="noopener" aria-label="{html.escape(translate("store." + store))}">'
-            f'<img src="/assets/img/badges/{badge}" alt="{html.escape(translate("store." + store))}" width="{width}" height="40" /></a>'
-            for store, key, badge, width in [("ios", "APP_STORE_URL", "download_on_the_app_store.svg", 120),
-                                             ("android", "PLAY_STORE_URL", "get_it_on_google_play.svg", 135)])
+            f'<img src="/assets/img/badges/{badge}" alt="{html.escape(translate("store." + store))}" width="{width}" height="46" /></a>'
+            for store, key, badge, width in [("ios", "APP_STORE_URL", "download_on_the_app_store.svg", 138),
+                                             ("android", "PLAY_STORE_URL", "get_it_on_google_play.svg", 155)])
         + "</div>")
     main = main.replace("<!-- store-badges -->", badges)
 
@@ -671,6 +685,7 @@ def whats_new(output, data):
             "url": url,
             "title": html.escape(page_title),
             "description": html.escape(page_desc, quote=True),
+            "filter_all": html.escape(tr("whatsNew.filterAll")),
             "alternates": alternates,
             "locale_alternates": locale_alternates_html(lang, languages),
             "schema": schema,
@@ -998,9 +1013,19 @@ def validate(output, data):
                 by_type = {item["@type"]: item for item in parsed["@graph"]}
                 assert "SOMEWHERE Travel Planner App" in by_type["SoftwareApplication"]["alternateName"]
                 assert len(by_type["SoftwareApplication"]["featureList"]) >= 8
+                def first_descendant(parent, tags):
+                    for child in parent.children:
+                        if isinstance(child, Element):
+                            if child.tag in tags:
+                                return child
+                            found = first_descendant(child, tags)
+                            if found is not None:
+                                return found
+                    return None
+
                 dom_faq = [
-                    (" ".join(text(next(c for c in item.children if isinstance(c, Element) and c.tag == "h3").render()).split()),
-                     " ".join(text(next(c for c in item.children if isinstance(c, Element) and c.tag == "p").render()).split()))
+                    (" ".join(text(first_descendant(item, {"h3", "summary"}).render()).split()),
+                     " ".join(text(first_descendant(item, {"p"}).render()).split()))
                     for item in nodes if item.attrs.get("class") == "faq-item"
                 ]
                 schema_faq = [
@@ -1009,11 +1034,12 @@ def validate(output, data):
                 assert len(dom_faq) == 6 and dom_faq == schema_faq, f"Landing FAQ mismatch in {lang}"
             values = [node.attrs.get("href", ""), node.attrs.get("src", "")]
             # Every language's screenshot (full + responsive srcset) must exist for the runtime language switch.
-            values += [node.attrs["data-i18n-src"].replace("{lang}", l.lower())
+            values += [node.attrs["data-i18n-src"].replace("{lang}", l.lower()).replace("{koen}", "ko" if l == "ko" else "en")
                        for l in data["languages"] if "data-i18n-src" in node.attrs]
             if "data-i18n-srcset" in node.attrs:
                 for l in data["languages"]:
-                    for candidate in node.attrs["data-i18n-srcset"].replace("{lang}", l.lower()).split(","):
+                    koen_l = "ko" if l == "ko" else "en"
+                    for candidate in node.attrs["data-i18n-srcset"].replace("{lang}", l.lower()).replace("{koen}", koen_l).split(","):
                         parts = candidate.strip().split()
                         if parts:
                             values.append(parts[0])
@@ -1022,7 +1048,8 @@ def validate(output, data):
                 if not parts.path or parts.scheme or parts.netloc:
                     continue
                 asset = output / parts.path.lstrip("/")
-                assert asset.exists(), f"Broken {lang} link: {value}"
+                ok = served(output, value) if node.tag == "a" else asset.exists()
+                assert ok, f"Broken {lang} link: {value}"
     ko_alias = output / "ko" / "index.html"
     ko_nodes = list(Document(ko_alias.read_text()).elements())
     assert next(n for n in ko_nodes if n.tag == "html").attrs["lang"] == "ko"
