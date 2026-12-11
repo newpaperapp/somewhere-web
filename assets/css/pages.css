@@ -1135,6 +1135,10 @@
 }
 
 @media (max-width: 720px) {
+  .hero__doodle-3,
+  .hero__doodle-4 {
+    display: none;
+  }
   .hero-trio__side {
     display: none;
   }
