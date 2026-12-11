@@ -22,9 +22,12 @@
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem(THEME_KEY, theme); } catch (_) { /* Optional preference. */ }
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+      localStorage.setItem("somewhere-color-scheme", theme);
+    } catch (_) { /* Optional preference. */ }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#1a1a1a" : "#f5f5f5");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#111113" : "#ffffff");
     document.querySelectorAll("[data-theme-icon]").forEach((el) => {
       el.querySelector(".ico-sun").classList.toggle("hidden", theme === "light");
       el.querySelector(".ico-moon").classList.toggle("hidden", theme === "dark");
