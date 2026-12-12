@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "4.8.3",
+      "date": "2026.12.12",
+      "items": [
+        {
+          "ko": "버그 수정 및 앱 안정성 개선",
+          "en": "Fixes bugs and improves app stability",
+          "ja": "バグ修正とアプリの安定性向上",
+          "zh-CN": "修复错误并提升应用稳定性",
+          "zh-TW": "修正錯誤並提升 App 穩定性",
+          "fr": "Corrections de bugs et amélioration de la stabilité de l’app",
+          "de": "Fehlerbehebungen und verbesserte App-Stabilität",
+          "es": "Corrección de errores y mejoras de estabilidad de la app"
+        }
+      ]
+    },
+    {
       "version": "4.8.2",
       "date": "2026.12.09",
       "items": [
