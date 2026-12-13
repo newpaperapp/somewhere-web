@@ -1,6 +1,158 @@
 {
   "notices": [
     {
+      "id": "2027-01-legal-update-affiliate-liability",
+      "date": "2026.12.14",
+      "title": {
+        "ko": "서비스 이용약관 개정 안내 (2027년 1월 20일 시행)",
+        "en": "Updates to the Terms of Service, effective January 20, 2027",
+        "ja": "利用規約改定のお知らせ（2027年1月20日施行）",
+        "zh-CN": "服务条款修订通知（2027年1月20日生效）",
+        "zh-TW": "服務條款修訂通知（2027年1月20日生效）",
+        "fr": "Modification des Conditions d’utilisation, en vigueur le 20 janvier 2027",
+        "de": "Änderung der Nutzungsbedingungen, gültig ab 20. Januar 2027",
+        "es": "Cambios en los Términos del servicio, vigentes desde el 20 de enero de 2027"
+      },
+      "body": {
+        "ko": [
+          "SOMEWHERE 서비스 이용약관이 2027년 1월 20일부터 개정돼요. 2026년 12월 21일 시행되는 제휴 링크 개정에 이은 변경이에요. 회사는 제휴 링크로 연결되는 제휴사 상품·서비스 거래의 당사자가 아니므로, 회사와 제휴사의 책임 범위를 명확히 하기 위해 개정해요. 이용자에게 불리할 수 있는 변경이라 30일 이상 앞서 알려드려요.",
+          [
+            "이용약관 제10조의2: 회사는 제휴사 상품·서비스 거래의 당사자가 아니며, 제휴사 사이트에 표시되는 가격·재고·상품 정보의 정확성을 보증하지 않음",
+            "이용약관 제10조의2: 이용자는 구매 전에 제휴사의 약관과 환불 규정을 직접 확인",
+            "이용약관 제10조의2: 회사는 제휴 링크의 표시 여부와 제휴사를 사전 통지 없이 변경하거나 중단할 수 있음",
+            "이용약관 제10조의2: 회사는 제휴사가 제공하는 상품·서비스의 내용·품질, 이용자와 제휴사 사이의 거래 및 그로 인한 분쟁에 대하여 회사의 고의 또는 과실이 없는 한 책임을 지지 않음(관련 법령상 제한할 수 없는 이용자의 권리는 제한하지 않음)",
+            "이용약관 제23조: 제휴 링크를 통해 이용한 제휴사 상품·서비스에 관한 회사의 책임은 제10조의2를 따름",
+            "이용약관 제11조: Somewhere Pro의 광고 제거 혜택은 일반 광고에 적용되며 제휴 링크는 제외됨을 명시",
+            "이용약관 제3조: 약관 변경 시 7일 전 공지, 불리하거나 중대한 변경은 30일 전 공지와 함께 회원에게 이메일·앱 알림 등으로 개별 통지",
+            "이용약관 제13조: 환불은 결제한 오픈마켓을 통해 신청하며, 회사에 청약철회를 요청하면 오픈마켓 정책상 가능한 경우 직접 처리하고 그렇지 않으면 오픈마켓 환불 절차를 지체 없이 안내",
+            "이용약관 제6조·제20조·제25조: 포괄적 해지 사유(기타 정당한 사유)를 삭제하고, 회사의 해지에 사전 통지 절차를 적용하며, 긴급하게 사전 통지 없이 제한·해지한 경우 지체 없이 사유를 통지",
+            "이용약관 제26조: 약관 변경의 공지·통지는 제3조에 따름",
+            "이용약관 전반: 상호 표기(NP(엔피))와 문의 이메일 통일, 문구 정비"
+          ],
+          "개정 약관에 동의하지 않으시면 시행일 전까지 서비스를 탈퇴하실 수 있어요. 시행일 이후에도 계속 서비스를 이용하시면 변경된 약관에 동의하신 것으로 봐요(법령상 명시적 동의가 필요한 사항 제외)."
+        ],
+        "en": [
+          "The SOMEWHERE Terms of Service change on January 20, 2027. Following the affiliate-link update effective December 21, 2026, this change clarifies the scope of our responsibility for partners’ products and services, because we are not a party to the transactions you make with partners through affiliate links. Because it may be less favorable to you, we are giving you at least 30 days’ notice.",
+          [
+            "Terms of Service: we are not a party to transactions with partners and do not guarantee the accuracy of prices, availability or product information on a partner’s site",
+            "Terms of Service: please check a partner’s terms and refund policy before you buy",
+            "Terms of Service: we may change or stop showing affiliate links, or change partners, without prior notice",
+            "Terms of Service: unless there is intent or negligence on our part, we are not liable for the content or quality of a partner’s products or services, or for transactions and disputes between you and a partner (user rights that cannot be limited under applicable law are not affected)",
+            "Korean Terms of Service Article 23: our liability for partner products and services used through affiliate links follows Article 10-2",
+            "Terms of Service: Somewhere Pro’s ad removal applies to standard ads and does not remove affiliate links",
+            "Terms of Service: changes are announced at least 7 days ahead, and unfavorable or material changes at least 30 days ahead with individual notice to you by email, in-app notification or similar means",
+            "Korean Terms of Service Article 13: refunds are requested through the marketplace you paid with; if you ask us for a withdrawal, we process it directly where the marketplace’s policies allow and otherwise promptly guide you through the marketplace’s refund process",
+            "Korean Terms of Service Articles 6, 20 and 25: the catch-all termination ground is removed, termination by us follows the prior-notice procedure, and if we act without prior notice in an urgent case we tell you the reason without delay",
+            "Korean Terms of Service Article 26: notices of changes to the Terms follow Article 3",
+            "US Terms of Service: Pro benefits stay with the account that made the purchase and can’t be transferred or merged; sign-up credits may not be awarded again after an earlier award, a duplicate UID/email claim, or within 90 days of account deletion; an AI conversation response uses 2 credits even when it is an ordinary answer or clarification request with no itinerary change",
+            "Terms of Service: business name (NP) and contact email aligned, and wording clarified"
+          ],
+          "If you do not agree to the updated Terms, you can stop using the Service and delete your account before the effective date. Continuing to use the Service after the effective date is deemed acceptance of the changes, except where applicable law requires explicit consent."
+        ],
+        "ja": [
+          "SOMEWHEREの利用規約を2027年1月20日に改定します。2026年12月21日施行のアフィリエイトリンクに関する改定に続く変更です。当社はアフィリエイトリンクを通じた提携先との取引の当事者ではないため、当社と提携先の責任の範囲を明確にするために改定します。利用者にとって不利となり得る変更のため、30日以上前にお知らせします。",
+          [
+            "利用規約：当社は提携先との取引の当事者ではなく、提携先のサイトに表示される価格・在庫・商品情報の正確性を保証しない",
+            "利用規約：購入前に提携先の規約および返金規定を利用者自身で確認",
+            "利用規約：当社は事前の通知なくアフィリエイトリンクの表示を変更・中止し、または提携先を変更できる",
+            "利用規約：当社に故意または過失がある場合を除き、提携先の商品・サービスの内容・品質、利用者と提携先との取引およびこれに起因する紛争について当社は責任を負わない（適用法令上制限できない利用者の権利は制限しない）",
+            "利用規約：Somewhere Proの広告非表示は一般広告に適用され、アフィリエイトリンクは対象外であることを明記",
+            "利用規約：規約変更は少なくとも7日前、不利益な変更または重要な変更は少なくとも30日前にお知らせし、会員にはメール・アプリ通知等で個別に通知",
+            "利用規約：表現の明確化および用語の統一"
+          ],
+          "改定後の利用規約に同意されない場合は、施行日までにアカウントを削除（退会）できます。施行日以降も本サービスを継続して利用された場合は、変更に同意したものとみなします（法令上、明示的な同意が必要な事項を除きます）。"
+        ],
+        "zh-CN": [
+          "SOMEWHERE 服务条款将于2027年1月20日修订。继2026年12月21日生效的联盟链接修订之后，由于公司并非用户通过联盟链接与合作方进行交易的当事人，本次修订旨在明确公司与合作方之间的责任范围。由于此变更可能对您不利，我们提前30天以上通知。",
+          [
+            "服务条款：公司并非与合作方交易的当事人，不保证合作方网站所示价格、库存和商品信息的准确性",
+            "服务条款：请在购买前自行确认合作方的条款与退款规定",
+            "服务条款：公司可不经事先通知变更或停止显示联盟链接，或更换合作方",
+            "服务条款：除公司存在故意或过失外，公司不对合作方商品和服务的内容与质量、用户与合作方之间的交易及由此产生的纠纷承担责任（不限制适用法律规定不得限制的用户权利）",
+            "服务条款：明确 Somewhere Pro 的去广告权益适用于一般广告，不包括联盟链接",
+            "服务条款：条款变更至少提前7天公告，对用户不利或重大的变更至少提前30天公告，并通过电子邮件、应用通知等方式单独通知会员",
+            "服务条款：退款通过付款的应用商店申请；向公司申请撤回时，应用商店政策允许的由公司直接处理，否则及时告知应用商店的退款流程",
+            "服务条款：删除公司终止合同的概括性事由，并适用事先通知程序；紧急情况下未经事先通知采取限制或终止措施时，及时告知理由",
+            "服务条款：通过联盟链接使用的合作方商品和服务，公司的责任依照第10条之2",
+            "服务条款：条款变更的公告与通知依照第3条",
+            "服务条款：统一商号与联系邮箱并完善措辞"
+          ],
+          "如您不同意修订后的条款，可在生效日前注销账号。生效日后继续使用服务即视为同意本次修订（法律要求明确同意的事项除外）。"
+        ],
+        "zh-TW": [
+          "SOMEWHERE 服務條款將於2027年1月20日修訂。繼2026年12月21日生效的聯盟連結修訂之後，由於公司並非使用者透過聯盟連結與合作夥伴進行交易的當事人，本次修訂旨在明確公司與合作夥伴之間的責任範圍。由於此變更可能對您不利，我們提前30天以上通知。",
+          [
+            "服務條款：公司並非與合作夥伴交易的當事人，不保證合作夥伴網站所示價格、庫存與商品資訊的正確性",
+            "服務條款：請於購買前自行確認合作夥伴的條款與退款規定",
+            "服務條款：公司得不經事先通知變更或停止顯示聯盟連結，或更換合作夥伴",
+            "服務條款：除公司有故意或過失外，公司不對合作夥伴商品與服務的內容與品質、使用者與合作夥伴之間的交易及因此產生的爭議負責（不限制適用法律規定不得限制的使用者權利）",
+            "服務條款：明定 Somewhere Pro 的移除廣告權益適用於一般廣告，不包括聯盟連結",
+            "服務條款：條款變更至少提前7天公告，對使用者不利或重大的變更至少提前30天公告，並透過電子郵件、App 通知等方式個別通知會員",
+            "服務條款：退款透過付款的應用程式商店申請；向公司申請撤回時，應用程式商店政策允許者由公司直接處理，否則及時告知應用程式商店的退款流程",
+            "服務條款：刪除公司終止契約的概括性事由，並適用事前通知程序；緊急情況下未經事前通知採取限制或終止措施時，及時告知理由",
+            "服務條款：透過聯盟連結使用的合作夥伴商品與服務，公司的責任依第10條之2",
+            "服務條款：條款變更的公告與通知依第3條",
+            "服務條款：統一商號與聯絡信箱並修正文字"
+          ],
+          "如您不同意修訂後的條款，可於生效日前刪除帳號。生效日後繼續使用服務即視為同意本次修訂（法律要求明確同意的事項除外）。"
+        ],
+        "fr": [
+          "Les Conditions d’utilisation de SOMEWHERE changent le 20 janvier 2027. Après la mise à jour relative aux liens d’affiliation en vigueur le 21 décembre 2026, cette modification précise l’étendue de notre responsabilité pour les produits et services des partenaires, car nous ne sommes pas partie aux transactions que vous concluez avec eux via des liens d’affiliation. Comme elle peut vous être moins favorable, nous vous en informons au moins 30 jours à l’avance.",
+          [
+            "Conditions d’utilisation : nous ne sommes pas partie aux transactions avec les partenaires et ne garantissons pas l’exactitude des prix, de la disponibilité ou des informations produits affichés sur leur site",
+            "Conditions d’utilisation : veuillez consulter les conditions et la politique de remboursement du partenaire avant tout achat",
+            "Conditions d’utilisation : nous pouvons modifier ou cesser l’affichage des liens d’affiliation, ou changer de partenaires, sans préavis",
+            "Conditions d’utilisation : sauf faute de notre part, nous ne sommes pas responsables du contenu ou de la qualité des produits ou services d’un partenaire, ni des transactions et litiges entre vous et ce partenaire (vos droits impératifs de consommateur ne sont pas affectés)",
+            "Conditions d’utilisation : la suppression des publicités de Somewhere Pro concerne les publicités standard et non les liens d’affiliation",
+            "Conditions d’utilisation : les modifications sont annoncées au moins 7 jours à l’avance, et les modifications défavorables ou importantes au moins 30 jours à l’avance avec une information individuelle par e-mail, notification dans l’application ou moyen similaire",
+            "Conditions d’utilisation : précisions rédactionnelles et harmonisation de la terminologie"
+          ],
+          "Si vous n’êtes pas d’accord avec les Conditions mises à jour, vous pouvez cesser d’utiliser le Service et supprimer votre compte avant la date d’entrée en vigueur. Si vous continuez à utiliser le Service après cette date, cela vaudra acceptation des modifications, sauf lorsque la loi exige votre consentement explicite."
+        ],
+        "de": [
+          "Die Nutzungsbedingungen von SOMEWHERE ändern sich am 20. Januar 2027. Im Anschluss an die Aktualisierung zu Affiliate-Links, die am 21. Dezember 2026 in Kraft tritt, stellt diese Änderung den Umfang unserer Verantwortung für Produkte und Leistungen von Partnern klar, da wir nicht Partei der Geschäfte sind, die Sie über Affiliate-Links mit Partnern abschließen. Da sie für Sie nachteilig sein kann, informieren wir Sie mindestens 30 Tage im Voraus.",
+          [
+            "Nutzungsbedingungen: Wir sind nicht Vertragspartei der Geschäfte zwischen Ihnen und Partnern und übernehmen keine Gewähr für die Richtigkeit von Preisen, Verfügbarkeit oder Produktangaben auf deren Websites",
+            "Nutzungsbedingungen: Bitte prüfen Sie vor einem Kauf die Bedingungen und Erstattungsregeln des Partners",
+            "Nutzungsbedingungen: Wir können die Anzeige von Affiliate-Links ohne vorherige Ankündigung ändern oder einstellen oder Partner wechseln",
+            "Nutzungsbedingungen: Sofern kein Verschulden unsererseits vorliegt, haften wir nicht für Inhalt oder Qualität der Produkte oder Leistungen eines Partners oder für Geschäfte und Streitigkeiten zwischen Ihnen und dem Partner (zwingende Verbraucherrechte bleiben unberührt)",
+            "Nutzungsbedingungen: Die Werbeentfernung von Somewhere Pro betrifft allgemeine Werbung, nicht Affiliate-Links",
+            "Nutzungsbedingungen: Änderungen werden mindestens 7 Tage, nachteilige oder wesentliche Änderungen mindestens 30 Tage vorher angekündigt, mit individueller Mitteilung per E-Mail, App-Benachrichtigung oder auf ähnliche Weise",
+            "Nutzungsbedingungen: redaktionelle Klarstellungen und einheitliche Begriffe"
+          ],
+          "Wenn Sie mit den geänderten Bedingungen nicht einverstanden sind, können Sie den Dienst beenden und Ihr Konto vor dem Inkrafttreten löschen. Wenn Sie den Dienst danach weiter nutzen, gilt dies als Zustimmung zu den Änderungen, außer wenn das Gesetz Ihre ausdrückliche Zustimmung verlangt."
+        ],
+        "es": [
+          "Los Términos del servicio de SOMEWHERE cambian el 20 de enero de 2027. Tras la actualización sobre enlaces de afiliado que entra en vigor el 21 de diciembre de 2026, este cambio aclara el alcance de nuestra responsabilidad por los productos y servicios de los socios comerciales, ya que no somos parte de las transacciones que usted realiza con ellos a través de enlaces de afiliado. Como puede resultarle menos favorable, se lo comunicamos con al menos 30 días de antelación.",
+          [
+            "Términos del servicio: no somos parte de las transacciones con los socios comerciales ni garantizamos la exactitud de los precios, la disponibilidad o la información sobre los productos de su sitio",
+            "Términos del servicio: consulte las condiciones y la política de reembolso del socio comercial antes de comprar",
+            "Términos del servicio: podemos modificar o dejar de mostrar enlaces de afiliado, o cambiar de socios comerciales, sin previo aviso",
+            "Términos del servicio: salvo culpa nuestra, no somos responsables del contenido o la calidad de los productos o servicios de un socio comercial, ni de las transacciones y controversias entre usted y ese socio comercial (sus derechos imperativos como consumidor no se ven afectados)",
+            "Términos del servicio: la retirada de anuncios de Somewhere Pro se aplica a los anuncios generales y no a los enlaces de afiliado",
+            "Términos del servicio: los cambios se anuncian con al menos 7 días de antelación, y los cambios desfavorables o importantes con al menos 30 días, con aviso individual por correo electrónico, notificación en la app o un medio similar",
+            "Términos del servicio: aclaraciones de redacción y terminología unificada"
+          ],
+          "Si no está de acuerdo con los Términos actualizados, puede dejar de usar el Servicio y eliminar su cuenta antes de la fecha de entrada en vigor. Si continúa usando el Servicio después de esa fecha, se considerará que acepta los cambios, salvo cuando la ley exija su consentimiento explícito."
+        ]
+      },
+      "links": [
+        {
+          "href": "/terms/?version=2027-01-20",
+          "label": {
+            "ko": "개정 약관 보기",
+            "en": "View the updated Terms",
+            "ja": "改定後の利用規約を見る",
+            "zh-CN": "查看修订后的服务条款",
+            "zh-TW": "查看修訂後的服務條款",
+            "fr": "Voir les Conditions mises à jour",
+            "de": "Aktualisierte Nutzungsbedingungen ansehen",
+            "es": "Ver los Términos actualizados"
+          }
+        }
+      ]
+    },
+    {
       "id": "2026-12-legal-update-affiliate",
       "date": "2026.12.13",
       "title": {
