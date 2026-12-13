@@ -115,7 +115,7 @@
           <div class="legal__loading muted" data-legal-loading>
             <span class="lang-ko">문서를 불러오는 중입니다.</span><span class="lang-en">Loading document.</span>
           </div>
-          <div data-legal-content data-legal-embedded="2026-12-08">
+          <div data-legal-content data-legal-embedded="2026-12-21">
 <!-- legal-body:start -->
 <div class="policy" data-lang="ko">
             <p>
@@ -188,7 +188,7 @@
             </p>
             <p>
               로그인한 회원의 Firebase UID를 Google Analytics for Firebase의 사용자 식별자로 전송하고, 화면 조회·로그인·구독·광고
-              보상·알림 등 이용 이벤트와 회원 유형·혜택 알림 수신 여부(promotion_opt_in)를 분석해요. 이메일은 Analytics 사용자 식별자로 전송하지 않아요. Google Signals, 도시 수준
+              보상·알림·제휴 링크 노출·클릭 등 이용 이벤트와 회원 유형·혜택 알림 수신 여부(promotion_opt_in)를 분석해요. 이메일은 Analytics 사용자 식별자로 전송하지 않아요. Google Signals, 도시 수준
               위치·세부 기기 데이터 및 광고 개인화 설정에 따른 데이터 처리도 이루어질 수 있으며, 광고 제공 방식은 지역·광고 동의·기기 설정에 따라 달라져요.
             </p>
             <p>
@@ -272,6 +272,7 @@
               <li>여행 공유: 이용자가 선택한 초대 대상에게 설정한 일정·지출 권한에 따라 여행 제목·날짜·일정·장소·메모·이미지·지출·정산 정보와 공동 바우처·티켓 및 공동 준비물을 제공해요. 개인 바우처·티켓, 개인 준비물, 개인 지출은 다른 멤버에게 제공하지 않아요. 해당 이용자와의 여행 공유를 해제할 수 있어요.</li>
               <li>친구·프로필 확인: QR 코드 등으로 정확한 UID를 확인한 로그인 이용자는 해당 회원의 이름·이메일·프로필 이미지를 조회할 수 있어요. 전체 회원 목록의 조회·검색은 허용하지 않으며, 여행 공유 해제만으로 프로필 조회 가능성이 없어지는 것은 아니에요.</li>
               <li>Google·Apple 로그인·결제, 지도·광고 및 Instagram 문의 등 외부 서비스: 각 사업자가 자신의 서비스 제공과 법적 의무를 위해 개인정보를 독립적으로 처리할 수 있어요. 회사의 위탁 처리와는 구분하며 해당 사업자의 정책도 적용돼요.</li>
+              <li>제휴 링크(Klook·Saily): 이용자가 장소·바우처·준비물 화면의 제휴 링크를 누르면 해당 사업자 사이트가 앱 내 브라우저로 열리며, 여행지·장소 이름 또는 국가가 사이트 주소에 포함될 수 있어요. 회사는 이용자의 계정 정보 등 개인정보를 제휴사에 제공하지 않으며, 이동한 사이트에서의 정보 처리와 쿠키 이용에는 해당 사업자의 개인정보처리방침이 적용돼요.</li>
             </ul>
             <p>
               맞춤형 광고 과정의 데이터 처리는 금전적 대가를 받는 개인정보 판매와 별개로, 적용되는 법령상 광고 목적의 공유에 해당할 수 있어요. 광고 관련 처리
@@ -403,6 +404,10 @@
               Google Analytics for Firebase는 UID·화면·기능 이벤트 및 Google Signals 등 설정에 따른 분석 정보를 처리해요.
               연결된 Google 광고 서비스와 광고 개인화 설정에 따라 이용 통계가 광고에 활용될 수 있어요.
             </p>
+            <p>
+              여행 장소·바우처·준비물 화면에 Klook·Saily 제휴 링크를 표시하며, 링크 노출·클릭 시 제휴사, 노출 위치, 플랫폼, 이동 대상 유형(홈·국가·도시·장소)과
+              eSIM 링크의 국가 코드를 Google Analytics for Firebase로 분석해요. 링크 주소·검색어·장소 이름은 이 이벤트에 포함하지 않아요.
+            </p>
             <ul>
               <li>회사 보유기간: Analytics 사용자·이벤트 수준 데이터 2개월, 광고 보상 검증 기록 90일. Google이 독립적으로 보유하는 정보의 기준은 제6조에서 확인할 수 있어요.</li>
               <li>Android: 설정 → Google → 광고 → 광고 ID 삭제 또는 맞춤형 광고 설정 변경</li>
@@ -512,7 +517,7 @@
 
             <h2>제15조 - 개인정보 처리방침의 변경</h2>
             <p>
-              이 개인정보처리방침은 2026년 12월 8일부터 적용돼요. 2026년 12월 8일 개정에서는 앱 내 의견·버그 제보(Firebase 저장, 180일 보관, 미연결 업로드 24시간 삭제, 계정 삭제 시 삭제), 사전 동의 기반의 앱 내 혜택·이벤트 알림, 약관·중요 서비스 안내 이메일 발송을 위한 Brevo 위탁·국외 이전, 준비물(공동·개인)·개인 지출 비공유·배지, 바우처 첨부파일 오프라인 로컬 저장, 요청 횟수 제한 기록 보유기간 및 운영자 감사 로그 범위를 반영하고, 광고 개인정보 설정 메뉴 경로와 기존 가져오기 잔재 문구를 정비했어요. 변경 시 시행일·주요 변경사항을 본 페이지 또는 서비스 내에서 안내하고, 권리에 중대한 영향을
+              이 개인정보처리방침은 2026년 12월 21일부터 적용돼요. 2026년 12월 21일 개정에서는 여행 장소·바우처·준비물 화면의 Klook·Saily 제휴 링크 노출·클릭 분석 이벤트와 제휴 링크 이동 시 정보 처리 안내를 반영했어요. 2026년 12월 8일 개정에서는 앱 내 의견·버그 제보(Firebase 저장, 180일 보관, 미연결 업로드 24시간 삭제, 계정 삭제 시 삭제), 사전 동의 기반의 앱 내 혜택·이벤트 알림, 약관·중요 서비스 안내 이메일 발송을 위한 Brevo 위탁·국외 이전, 준비물(공동·개인)·개인 지출 비공유·배지, 바우처 첨부파일 오프라인 로컬 저장, 요청 횟수 제한 기록 보유기간 및 운영자 감사 로그 범위를 반영하고, 광고 개인정보 설정 메뉴 경로와 기존 가져오기 잔재 문구를 정비했어요. 변경 시 시행일·주요 변경사항을 본 페이지 또는 서비스 내에서 안내하고, 권리에 중대한 영향을
               미치는 변경은 개정 전 또는 개정 즉시 알리며 별도 동의가 필요한 경우 동의를 받아요. 이전 방침은 위 「지난 개인정보처리방침」에서 확인할 수 있어요.
             </p>
 
@@ -601,7 +606,7 @@
             </p>
             <p>
               We send signed-in members’ Firebase UID to Google Analytics for Firebase as a user
-              identifier and analyze screen views, login, subscription, ad-reward, and notification events, user
+              identifier and analyze screen views, login, subscription, ad-reward, notification, and affiliate-link impression/click events, user
               type, and offers-notification opt-in status (promotion_opt_in). We do not send email as an Analytics user identifier. Processing may also occur
               under Google Signals, city-level location/granular-device collection, and
               ads-personalization settings; actual ad delivery depends on region, advertising
@@ -703,6 +708,7 @@
               <li>Trip sharing: the invitees you select receive trip titles/dates/itineraries/places/notes/images/expenses/settlements, shared vouchers and tickets, and shared packing lists according to itinerary and expense permissions. Private vouchers and tickets, private packing lists, and private expenses are not shared with other members. You can remove the trip share.</li>
               <li>Friend/profile verification: signed-in users who know an exact UID, including through a QR code, can retrieve the member’s name, email, and profile image. Member-directory queries and searches are prohibited; removing a trip share does not itself prevent exact-UID profile retrieval.</li>
               <li>External services: Google/Apple sign-in and payments, maps, ads, and Instagram support may involve independent processing by those providers for their own services and legal obligations. This is distinct from processing on our behalf and is also governed by their policies.</li>
+              <li>Affiliate links (Klook, Saily): when you tap an affiliate link on a place, voucher, or packing-list screen, the partner’s site opens in the in-app browser, and the destination or place name or country may be included in the site address. We do not provide your account information or other personal information to the partner; the partner’s privacy policy governs processing and cookies on its site.</li>
             </ul>
             <p>
               Personalized-ad processing may constitute advertising-related “sharing” under
@@ -849,6 +855,12 @@
               Google Signals and related settings. Connected Google ad services and
               ads-personalization settings may allow usage statistics to be used for advertising.
             </p>
+            <p>
+              We show Klook and Saily affiliate links on place, voucher, and packing-list screens. When a
+              link is shown or tapped, Google Analytics for Firebase analyzes the partner, placement,
+              platform, target type (home, country, city, or place), and, for eSIM links, the country
+              code. These events do not include the link address, search terms, or place names.
+            </p>
             <ul>
               <li>Company retention: Analytics user/event-level data for 2 months; ad-reward verification records for 90 days. See Section 6 for Google’s independent retention criteria.</li>
               <li>Android: Settings → Google → Ads → delete the advertising ID or change personalized-ad settings</li>
@@ -974,7 +986,7 @@
 
             <h2>15. Changes to This Policy</h2>
             <p>
-              This Privacy Policy is effective December 8, 2026. The December 8, 2026 revision adds
+              This Privacy Policy is effective December 21, 2026. The December 21, 2026 revision adds analytics events for Klook and Saily affiliate-link impressions and clicks on place, voucher, and packing-list screens and explains what happens when you open an affiliate link. The December 8, 2026 revision adds
               in-app feedback and bug reports (stored in Firebase, retained for 180 days, unlinked uploads deleted after 24 hours, deleted on account deletion), opt-in in-app offers and event notifications, Brevo as a processor and transfer recipient for important service and legal-update emails, shared/private packing lists, non-sharing of private expenses, badges, local offline storage for voucher attachments, rate-limit record retention, and updated administrator audit log scope, and updates the ad privacy settings menu path and removes residual import-job wording. We announce the effective date
               and material changes on this page or in the Service, notify changes that significantly
               affect your rights before or at amendment, and obtain separate consent where required.
@@ -1038,6 +1050,6 @@
     <script src="assets/js/i18n.js?v=20261027-notices"></script>
     <script src="assets/js/main.js?v=20260909-i18n"></script>
     <script src="assets/js/legal-doc.js?v=20261027-legal-versions"></script>
-    <script src="assets/js/privacy.js?v=20261027-legal-versions"></script>
+    <script src="assets/js/privacy.js?v=20261213-legal"></script>
   </body>
 </html>
