@@ -1,6 +1,130 @@
 {
   "notices": [
     {
+      "id": "2026-12-legal-update-affiliate",
+      "date": "2026.12.13",
+      "title": {
+        "ko": "서비스 이용약관·개인정보처리방침 개정 안내 (2026년 12월 21일 시행)",
+        "en": "Updates to the Terms of Service and Privacy Policy, effective December 21, 2026",
+        "ja": "利用規約・プライバシーポリシー改定のお知らせ（2026年12月21日施行）",
+        "zh-CN": "服务条款和隐私政策修订通知（2026年12月21日生效）",
+        "zh-TW": "服務條款與隱私權政策修訂通知（2026年12月21日生效）",
+        "fr": "Modification des Conditions d’utilisation et de la Politique de confidentialité, en vigueur le 21 décembre 2026",
+        "de": "Änderung der Nutzungsbedingungen und der Datenschutzhinweise, gültig ab 21. Dezember 2026",
+        "es": "Cambios en los Términos del servicio y la Política de privacidad, vigentes desde el 21 de diciembre de 2026"
+      },
+      "body": {
+        "ko": [
+          "SOMEWHERE 서비스 이용약관과 개인정보처리방침이 2026년 12월 21일부터 개정돼요. 여행 장소·바우처·준비물 화면에 표시할 제휴 링크(Klook·Saily)에 관한 내용을 반영했어요.",
+          [
+            "이용약관: 서비스 내용에 여행지 관련 제휴 상품·서비스 링크 제공 추가",
+            "이용약관: 제휴 링크 표시, 제휴 링크를 통한 구매 시 회사의 수수료 수령, 제휴사 상품·서비스의 구매·결제·환불·이용은 이용자와 제휴사 간 계약으로 제휴사의 약관·정책 적용(제10조의2 신설)",
+            "개인정보처리방침: 제휴 링크 노출·클릭 시 제휴사·노출 위치·플랫폼·이동 대상 유형·eSIM 링크 국가 코드를 Google Analytics for Firebase로 분석(링크 주소·검색어·장소 이름은 이벤트에 포함하지 않음)",
+            "개인정보처리방침: 제휴 링크를 누르면 제휴사 사이트가 앱 내 브라우저로 열리고 여행지·장소 이름 또는 국가가 사이트 주소에 포함될 수 있으며, 회사는 개인정보를 제휴사에 제공하지 않고 제휴사 사이트에서는 제휴사의 개인정보처리방침이 적용됨을 안내"
+          ],
+          "개정 약관에 동의하지 않으시면 시행일 전까지 서비스를 탈퇴하실 수 있어요. 시행일 이후에도 계속 서비스를 이용하시면 변경된 약관에 동의하신 것으로 봐요(법령상 명시적 동의가 필요한 사항 제외)."
+        ],
+        "en": [
+          "The SOMEWHERE Terms of Service and Privacy Policy change on December 21, 2026 to cover affiliate links (Klook and Saily) shown on place, voucher and packing-list screens.",
+          [
+            "Terms of Service: add links to destination-related affiliate products and services to the service description",
+            "Terms of Service: new Article 10-2 on affiliate links — links are marked as affiliate links, we may receive a commission on purchases made through them, and purchases, payments, refunds and use of a partner’s products or services are an agreement between you and that partner under its terms and policies",
+            "Privacy Policy: when an affiliate link is shown or tapped, Google Analytics for Firebase analyzes the partner, placement, platform, target type and, for eSIM links, the country code (without the link address, search terms or place names)",
+            "Privacy Policy: tapping an affiliate link opens the partner’s site in the in-app browser, where the destination or place name or country may appear in the site address; we do not provide personal information to the partner, and the partner’s privacy policy applies on its site"
+          ],
+          "If you do not agree to the updated Terms, you can stop using the Service and delete your account before the effective date. Continuing to use the Service after the effective date is deemed acceptance of the changes, except where applicable law requires explicit consent."
+        ],
+        "ja": [
+          "SOMEWHEREの利用規約とプライバシーポリシーを2026年12月21日に改定します。場所・バウチャー・持ち物リストの画面に表示するアフィリエイトリンク（Klook・Saily）に関する内容を反映します。",
+          [
+            "利用規約：サービス内容に旅行先に関連する提携商品・サービスへのリンクの提供を追加",
+            "利用規約：アフィリエイトリンク（広告）の表示、リンク経由の購入時に当社が手数料を受け取ること、提携先の商品・サービスの購入・決済・返金・利用は利用者と提携先との契約で提携先の規約・ポリシーが適用されることを明記",
+            "プライバシーポリシー：アフィリエイトリンクの表示・タップ時に、提携先・表示位置・プラットフォーム・遷移先の種類・eSIMリンクの国コードをGoogle Analytics for Firebaseで分析（リンクのアドレス・検索語・場所の名前はイベントに含めません）",
+            "プライバシーポリシー：リンクをタップすると提携先のサイトがアプリ内ブラウザで開き、旅行先・場所の名前または国がアドレスに含まれる場合があること、当社は個人情報を提携先に提供せず提携先サイトでは提携先のプライバシーポリシーが適用されることを案内"
+          ],
+          "改定後の利用規約に同意されない場合は、施行日までにアカウントを削除（退会）できます。施行日以降も本サービスを継続して利用された場合は、変更に同意したものとみなします（法令上、明示的な同意が必要な事項を除きます）。"
+        ],
+        "zh-CN": [
+          "SOMEWHERE 服务条款和隐私政策将于2026年12月21日修订，新增在地点、预订凭证和行李清单页面显示的联盟链接（Klook、Saily）相关内容。",
+          [
+            "服务条款：在服务内容中新增提供与目的地相关的合作商品和服务链接",
+            "服务条款：明确联盟链接会标注说明；通过联盟链接购买时公司可能获得佣金；合作方商品和服务的购买、支付、退款与使用属于用户与合作方之间的合同，适用合作方的条款和政策",
+            "隐私政策：联盟链接展示或点击时，通过 Google Analytics for Firebase 分析合作方、展示位置、平台、跳转目标类型以及 eSIM 链接的国家代码（事件中不包含链接地址、搜索词或地点名称）",
+            "隐私政策：点击联盟链接后，合作方网站会在应用内浏览器中打开，目的地或地点名称、国家可能包含在网址中；公司不向合作方提供个人信息，合作方网站适用其自身的隐私政策"
+          ],
+          "如您不同意修订后的条款，可在生效日前注销账号。生效日后继续使用服务即视为同意本次修订（法律要求明确同意的事项除外）。"
+        ],
+        "zh-TW": [
+          "SOMEWHERE 服務條款與隱私權政策將於2026年12月21日修訂，新增在地點、票券憑證與行李清單頁面顯示的聯盟連結（Klook、Saily）相關內容。",
+          [
+            "服務條款：於服務內容中新增提供與旅遊目的地相關的合作商品與服務連結",
+            "服務條款：明定聯盟連結會標示說明；透過聯盟連結購買時公司可能獲得佣金；合作夥伴商品與服務的購買、付款、退款與使用屬於使用者與合作夥伴之間的契約，適用合作夥伴的條款與政策",
+            "隱私權政策：聯盟連結顯示或點擊時，透過 Google Analytics for Firebase 分析合作夥伴、顯示位置、平台、前往目標類型以及 eSIM 連結的國家代碼（事件中不包含連結網址、搜尋字詞或地點名稱）",
+            "隱私權政策：點擊聯盟連結後，合作夥伴網站會在 App 內瀏覽器開啟，目的地或地點名稱、國家可能包含在網址中；公司不向合作夥伴提供個人資料，合作夥伴網站適用其自身的隱私權政策"
+          ],
+          "如您不同意修訂後的條款，可於生效日前刪除帳號。生效日後繼續使用服務即視為同意本次修訂（法律要求明確同意的事項除外）。"
+        ],
+        "fr": [
+          "Les Conditions d’utilisation et la Politique de confidentialité de SOMEWHERE changent le 21 décembre 2026 pour couvrir les liens d’affiliation (Klook et Saily) affichés sur les écrans des lieux, des réservations et des listes d’affaires.",
+          [
+            "Conditions d’utilisation : ajout des liens vers des produits et services partenaires liés à la destination dans la description du Service",
+            "Conditions d’utilisation : les liens d’affiliation sont signalés comme tels, nous pouvons percevoir une commission sur les achats effectués via ces liens, et l’achat, le paiement, le remboursement et l’utilisation des produits ou services d’un partenaire relèvent d’un contrat entre vous et ce partenaire, selon ses conditions et politiques",
+            "Politique de confidentialité : lorsqu’un lien d’affiliation est affiché ou touché, Google Analytics for Firebase analyse le partenaire, l’emplacement, la plateforme, le type de destination et, pour les liens eSIM, le code pays (sans adresse du lien, termes de recherche ni noms de lieux)",
+            "Politique de confidentialité : toucher un lien ouvre le site du partenaire dans le navigateur intégré, et le nom de la destination ou du lieu, ou le pays, peut figurer dans l’adresse ; nous ne transmettons pas de données personnelles au partenaire, dont la politique de confidentialité s’applique sur son site"
+          ],
+          "Si vous n’êtes pas d’accord avec les Conditions mises à jour, vous pouvez cesser d’utiliser le Service et supprimer votre compte avant la date d’entrée en vigueur. Si vous continuez à utiliser le Service après cette date, cela vaudra acceptation des modifications, sauf lorsque la loi exige votre consentement explicite."
+        ],
+        "de": [
+          "Die Nutzungsbedingungen und Datenschutzhinweise von SOMEWHERE ändern sich am 21. Dezember 2026 und berücksichtigen Affiliate-Links (Klook und Saily) auf den Bildschirmen für Orte, Buchungen und Packlisten.",
+          [
+            "Nutzungsbedingungen: Links zu reisezielbezogenen Partnerprodukten und -leistungen werden in die Leistungsbeschreibung aufgenommen",
+            "Nutzungsbedingungen: Affiliate-Links werden als Werbung gekennzeichnet, wir können für Käufe über diese Links eine Provision erhalten, und Kauf, Zahlung, Erstattung und Nutzung der Produkte oder Leistungen eines Partners erfolgen im Vertrag zwischen Ihnen und dem Partner nach dessen Bedingungen und Richtlinien",
+            "Datenschutzhinweise: Wird ein Affiliate-Link angezeigt oder angetippt, analysiert Google Analytics for Firebase Partner, Platzierung, Plattform, Zieltyp und bei eSIM-Links den Ländercode (ohne Linkadresse, Suchbegriffe oder Ortsnamen)",
+            "Datenschutzhinweise: Beim Antippen öffnet sich die Website des Partners im In-App-Browser, wobei Reiseziel, Ort oder Land in der Adresse enthalten sein können; wir übermitteln keine personenbezogenen Daten an den Partner, auf dessen Website seine eigene Datenschutzerklärung gilt"
+          ],
+          "Wenn Sie mit den geänderten Bedingungen nicht einverstanden sind, können Sie den Dienst beenden und Ihr Konto vor dem Inkrafttreten löschen. Wenn Sie den Dienst danach weiter nutzen, gilt dies als Zustimmung zu den Änderungen, außer wenn das Gesetz Ihre ausdrückliche Zustimmung verlangt."
+        ],
+        "es": [
+          "Los Términos del servicio y la Política de privacidad de SOMEWHERE cambian el 21 de diciembre de 2026 para incluir los enlaces de afiliado (Klook y Saily) que se muestran en las pantallas de lugares, reservas y listas de equipaje.",
+          [
+            "Términos del servicio: se añaden a la descripción del servicio los enlaces a productos y servicios de socios relacionados con el destino",
+            "Términos del servicio: los enlaces de afiliado se identifican como tales, podemos recibir una comisión por las compras realizadas a través de ellos, y la compra, el pago, el reembolso y el uso de los productos o servicios de un socio constituyen un contrato entre usted y ese socio conforme a sus condiciones y políticas",
+            "Política de privacidad: cuando un enlace de afiliado se muestra o se toca, Google Analytics for Firebase analiza el socio, la ubicación, la plataforma, el tipo de destino y, en los enlaces de eSIM, el código de país (sin dirección del enlace, términos de búsqueda ni nombres de lugares)",
+            "Política de privacidad: al tocar un enlace se abre el sitio del socio en el navegador integrado y el nombre del destino o del lugar, o el país, puede figurar en la dirección; no facilitamos datos personales al socio, cuya política de privacidad se aplica en su sitio"
+          ],
+          "Si no está de acuerdo con los Términos actualizados, puede dejar de usar el Servicio y eliminar su cuenta antes de la fecha de entrada en vigor. Si continúa usando el Servicio después de esa fecha, se considerará que acepta los cambios, salvo cuando la ley exija su consentimiento explícito."
+        ]
+      },
+      "links": [
+        {
+          "href": "/terms/?version=2026-12-21",
+          "label": {
+            "ko": "개정 약관 보기",
+            "en": "View the updated Terms",
+            "ja": "改定後の利用規約を見る",
+            "zh-CN": "查看修订后的服务条款",
+            "zh-TW": "查看修訂後的服務條款",
+            "fr": "Voir les Conditions mises à jour",
+            "de": "Aktualisierte Nutzungsbedingungen ansehen",
+            "es": "Ver los Términos actualizados"
+          }
+        },
+        {
+          "href": "/privacy/?version=2026-12-21",
+          "label": {
+            "ko": "개정 개인정보처리방침 보기",
+            "en": "View the updated Privacy Policy",
+            "ja": "改定後のプライバシーポリシーを見る",
+            "zh-CN": "查看修订后的隐私政策",
+            "zh-TW": "查看修訂後的隱私權政策",
+            "fr": "Voir la Politique de confidentialité mise à jour",
+            "de": "Aktualisierte Datenschutzerklärung ansehen",
+            "es": "Ver la Política de privacidad actualizada"
+          }
+        }
+      ]
+    },
+    {
       "id": "2026-12-legal-update-batch-expense",
       "date": "2026.12.04",
       "title": {
