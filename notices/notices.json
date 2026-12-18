@@ -1,6 +1,93 @@
 {
   "notices": [
     {
+      "id": "2026-12-legal-update-affiliate-partners",
+      "date": "2026.12.18",
+      "title": {
+        "ko": "개인정보처리방침 개정 안내 (2026년 12월 26일 시행)",
+        "en": "Update to the Privacy Policy, effective December 26, 2026",
+        "ja": "プライバシーポリシー改定のお知らせ（2026年12月26日施行）",
+        "zh-CN": "隐私政策修订通知（2026年12月26日生效）",
+        "zh-TW": "隱私權政策修訂通知（2026年12月26日生效）",
+        "fr": "Modification de la Politique de confidentialité, en vigueur le 26 décembre 2026",
+        "de": "Änderung der Datenschutzhinweise, gültig ab 26. Dezember 2026",
+        "es": "Cambio en la Política de privacidad, vigente desde el 26 de diciembre de 2026"
+      },
+      "body": {
+        "ko": [
+          "SOMEWHERE 개인정보처리방침이 2026년 12월 26일부터 개정돼요. 제휴 링크를 제공하는 제휴사 표기를 넓혔어요.",
+          [
+            "제휴 링크의 제휴사 표기를 'Klook·Saily'에서 'Klook·Saily·마이리얼트립 등 여행 상품·서비스 제휴사'로 변경",
+            "분석하는 정보와 제휴 링크를 눌렀을 때의 정보 처리 방식은 바뀌지 않으며, 회사는 개인정보를 제휴사에 제공하지 않음"
+          ]
+        ],
+        "en": [
+          "The SOMEWHERE Privacy Policy changes on December 26, 2026 to describe affiliate partners more broadly.",
+          [
+            "The affiliate partners named change from Klook and Saily to travel product and service partners such as Klook, Saily and MyRealTrip",
+            "What we analyze and what happens when you tap an affiliate link stay the same, and we do not provide personal information to partners"
+          ]
+        ],
+        "ja": [
+          "SOMEWHEREのプライバシーポリシーを2026年12月26日に改定します。アフィリエイトリンクの提携先の表記を広げます。",
+          [
+            "アフィリエイトリンクの提携先の表記を「Klook・Saily」から「Klook、Saily、MyRealTripなどの旅行商品・サービスの提携先」に変更",
+            "分析する情報やアフィリエイトリンクを開いた場合の情報の取扱いは変わらず、当社は個人情報を提携先に提供しません"
+          ]
+        ],
+        "zh-CN": [
+          "SOMEWHERE 隐私政策将于2026年12月26日修订，扩大了联盟链接合作方的表述范围。",
+          [
+            "联盟链接合作方的表述由“Klook、Saily”改为“Klook、Saily、MyRealTrip 等旅行商品和服务合作方”",
+            "分析的信息以及点击联盟链接后的信息处理方式不变，公司不向合作方提供个人信息"
+          ]
+        ],
+        "zh-TW": [
+          "SOMEWHERE 隱私權政策將於2026年12月26日修訂，擴大聯盟連結合作夥伴的表述範圍。",
+          [
+            "聯盟連結合作夥伴的表述由「Klook、Saily」改為「Klook、Saily、MyRealTrip 等旅遊商品與服務合作夥伴」",
+            "分析的資訊以及點擊聯盟連結後的資訊處理方式不變，公司不向合作夥伴提供個人資料"
+          ]
+        ],
+        "fr": [
+          "La Politique de confidentialité de SOMEWHERE change le 26 décembre 2026 pour désigner plus largement les partenaires d’affiliation.",
+          [
+            "Les partenaires d’affiliation désignés passent de Klook et Saily aux partenaires de produits et services de voyage tels que Klook, Saily et MyRealTrip",
+            "Les données analysées et ce qui se passe lorsque vous touchez un lien d’affiliation restent inchangés, et nous ne fournissons aucune donnée personnelle aux partenaires"
+          ]
+        ],
+        "de": [
+          "Die Datenschutzhinweise von SOMEWHERE ändern sich am 26. Dezember 2026 und beschreiben die Affiliate-Partner allgemeiner.",
+          [
+            "Die genannten Affiliate-Partner ändern sich von Klook und Saily zu Partnern für Reiseprodukte und -leistungen wie Klook, Saily und MyRealTrip",
+            "Die ausgewerteten Daten und was beim Antippen eines Affiliate-Links geschieht, bleiben gleich, und wir geben keine personenbezogenen Daten an Partner weiter"
+          ]
+        ],
+        "es": [
+          "La Política de privacidad de SOMEWHERE cambia el 26 de diciembre de 2026 para describir de forma más amplia a los socios de afiliado.",
+          [
+            "Los socios de afiliado mencionados pasan de Klook y Saily a socios de productos y servicios de viaje como Klook, Saily y MyRealTrip",
+            "Los datos que analizamos y lo que ocurre al tocar un enlace de afiliado no cambian, y no proporcionamos datos personales a los socios"
+          ]
+        ]
+      },
+      "links": [
+        {
+          "href": "/privacy/?version=2026-12-26",
+          "label": {
+            "ko": "개정 개인정보처리방침 보기",
+            "en": "View the updated Privacy Policy",
+            "ja": "改定後のプライバシーポリシーを見る",
+            "zh-CN": "查看修订后的隐私政策",
+            "zh-TW": "查看修訂後的隱私權政策",
+            "fr": "Voir la Politique de confidentialité mise à jour",
+            "de": "Aktualisierte Datenschutzerklärung ansehen",
+            "es": "Ver la Política de privacidad actualizada"
+          }
+        }
+      ]
+    },
+    {
       "id": "2027-01-legal-update-affiliate-liability",
       "date": "2026.12.14",
       "title": {
