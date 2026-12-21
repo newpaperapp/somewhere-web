@@ -243,8 +243,14 @@ def _build_about_body(lang, breadcrumb_label):
         u = UI_LABELS[lang]
         hp = home_path(lang)
         principles_html = "".join(f"<li>{html.escape(p)}</li>" for p in c["principles"])
-        company_rows = "".join(f"<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>" for k, v in c["company_rows"])
-        company_rows += f'<tr><th>{html.escape(u["email_label"])}</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></td></tr>'
+        location_line = {
+            "ja": "NP · 大韓民国ソウル",
+            "zh-CN": "NP · 韩国首尔",
+            "zh-TW": "NP · 韓國首爾",
+            "fr": "NP · Séoul, République de Corée",
+            "de": "NP · Seoul, Republik Korea",
+            "es": "NP · Seúl, República de Corea",
+        }.get(lang, "NP · Seoul, Republic of Korea")
         return (
             f'<main id="main-content" class="container"><div class="content-page">'
             f'{_breadcrumb_nav(hp, breadcrumb_label, c["heading"])}'
@@ -261,8 +267,7 @@ def _build_about_body(lang, breadcrumb_label):
             f'<a href="/ja/privacy.html">{html.escape(u["privacy_ja"])}</a>'
             f'<a href="/privacy.html">{html.escape(u["privacy_kr"])}</a>'
             f'</div>'
-            f'<h2>{html.escape(c["company_heading"])}</h2>'
-            f'<div class="content-table-wrap"><table class="content-table"><tbody>{company_rows}</tbody></table></div>'
+            f'<p class="content-meta">{html.escape(location_line)} · <a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></p>'
             f'<div class="content-inline-links"><a href="{hp}features/">{html.escape(u["all_features"])} →</a><a href="{hp}pricing/">{html.escape(u["pricing"])} →</a><a href="{hp}contact/">{html.escape(u["contact"])} →</a></div>'
             f'<p class="content-meta">{html.escape(u["updated"])}: {CONTENT_LASTMOD}</p>'
             f'</div></main>'
@@ -291,15 +296,7 @@ def _build_about_body(lang, breadcrumb_label):
             f'<a href="/eu/privacy.html">EU Privacy Policy</a>'
             f'<a href="/eu/terms.html">EU Terms of Service</a>'
             f'</div>'
-            f'<h2>사업자 정보</h2>'
-            f'<div class="content-table-wrap"><table class="content-table"><tbody>'
-            f'<tr><th>상호</th><td>엔피 (NP)</td></tr>'
-            f'<tr><th>대표자</th><td>이세종 (Sejong Lee)</td></tr>'
-            f'<tr><th>사업자등록번호</th><td>545-01-04035</td></tr>'
-            f'<tr><th>통신판매업 신고번호</th><td>제 2026-서울양천-0818 호</td></tr>'
-            f'<tr><th>주소</th><td>서울특별시 양천구 중앙로45길 25-22, 402호 (신정동, 신정빌라)</td></tr>'
-            f'<tr><th>이메일</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></td></tr>'
-            f'</tbody></table></div>'
+            f'<p class="content-meta">NP · 대한민국 서울 · <a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></p>'
             f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/contact/">문의하기 →</a></div>'
             f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
             f'</div></main>'
@@ -328,15 +325,7 @@ def _build_about_body(lang, breadcrumb_label):
         f'<a href="/ja/privacy.html">Japan Privacy Policy</a>'
         f'<a href="/privacy.html">Korea Privacy Policy</a>'
         f'</div>'
-        f'<h2>Company Information</h2>'
-        f'<div class="content-table-wrap"><table class="content-table"><tbody>'
-        f'<tr><th>Company</th><td>NP (NP SOMEWHERE)</td></tr>'
-        f'<tr><th>Representative</th><td>Sejong Lee</td></tr>'
-        f'<tr><th>Business Registration</th><td>545-01-04035</td></tr>'
-        f'<tr><th>Mail-order Registration</th><td>2026-Seoul Yangcheon-0818</td></tr>'
-        f'<tr><th>Address</th><td>Room 402, Sinjeong Villa, 25-22 Jungang-ro 45-gil, Yangcheon-gu, Seoul 08060, Republic of Korea</td></tr>'
-        f'<tr><th>Email</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></td></tr>'
-        f'</tbody></table></div>'
+        f'<p class="content-meta">NP · Seoul, Republic of Korea · <a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></p>'
         f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/contact/">Contact →</a></div>'
         f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
         f'</div></main>'
