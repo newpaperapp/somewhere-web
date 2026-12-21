@@ -1,0 +1,491 @@
+"""Structured hub, trust, pricing, and RSS builders for SOMEWHERE static site."""
+import html
+import json
+import re
+from datetime import datetime, timezone
+from email.utils import format_datetime
+
+from site_common import ORIGIN, ROOT, home_path
+
+CONTENT_LASTMOD = "2026-12-22"
+
+FEATURE_HUB_COPY = {
+    "ko": ("기능 전체 보기 — SOMEWHERE", "AI 여행 일정, 동선 지도, 경비 정산, 공동 편집, 준비물, 바우처·티켓까지 SOMEWHERE의 핵심 기능을 한눈에 살펴보세요", "기능 전체 보기", "SOMEWHERE 여행 계획 앱이 제공하는 여섯 가지 핵심 기능을 소개해요. 일정 생성부터 여행 당일 동선과 정산까지 한곳에서 관리해 보세요."),
+    "en": ("All Features — SOMEWHERE Travel Planner App", "Explore AI itineraries, day-by-day route maps, 50-currency expense splitting, real-time collaboration, packing lists, and offline vouchers in SOMEWHERE.", "All Features", "Explore the six core workflows inside the SOMEWHERE travel planner app, from AI itinerary drafts to on-trip route maps and group expense settlement."),
+    "ja": ("機能一覧 — SOMEWHERE", "AI旅行プラン作成、ルートマップ、割り勘精算、共同編集、持ち物リスト、バウチャー管理までSOMEWHEREの主な機能をまとめて紹介します", "機能一覧", "SOMEWHERE旅行計画アプリに備わっている6つの主要機能をご紹介します。出発前の計画から旅先の精算まで1つのアプリで完結します。"),
+    "zh-CN": ("全部功能 — SOMEWHERE 旅行规划应用", "一站了解 SOMEWHERE 的 AI 行程生成、路线地图、AA 分账、多人协作、行李清单与离线票券功能", "全部功能", "浏览 SOMEWHERE 旅行规划应用的六大核心功能，从行前规划到旅途记账与结算都在一处完成。"),
+    "zh-TW": ("全部功能 — SOMEWHERE 旅遊規劃 App", "一次掌握 SOMEWHERE 的 AI 行程規劃、路線地圖、分帳結算、多人協作、行李清單與離線票券功能", "全部功能", "瀏覽 SOMEWHERE 旅遊規劃 App 的六大核心功能，從行前排行程到旅途記帳結算都能在同一個 App 完成。"),
+    "fr": ("Toutes les fonctionnalités — SOMEWHERE", "Découvrez les itinéraires IA, la carte des trajets, le partage des frais, la collaboration, les bagages et les billets hors ligne dans SOMEWHERE.", "Toutes les fonctionnalités", "Parcourez les six fonctionnalités principales de l’application SOMEWHERE, de la création d’itinéraire au partage des dépenses de groupe."),
+    "de": ("Alle Funktionen — SOMEWHERE", "Entdecke KI-Reisepläne, Routenkarte, Ausgabenaufteilung, gemeinsames Planen, Packlisten und Offline-Tickets in SOMEWHERE.", "Alle Funktionen", "Sieh dir die sechs Kernfunktionen der SOMEWHERE-Reiseplaner-App an – von der KI-Planung bis zur gemeinsamen Abrechnung."),
+    "es": ("Todas las funciones — SOMEWHERE", "Descubre itinerarios con IA, mapas de ruta, división de gastos, planificación en grupo, listas de equipaje y billetes sin conexión en SOMEWHERE.", "Todas las funciones", "Explora las seis funciones principales de la app SOMEWHERE, desde la creación del itinerario hasta el reparto de gastos del grupo."),
+}
+
+SITE_PAGE_LABELS = {
+    "features": {"ko": "기능 전체 보기", "en": "All features", "ja": "機能一覧", "zh-CN": "全部功能", "zh-TW": "全部功能", "fr": "Fonctionnalités", "de": "Funktionen", "es": "Funciones"},
+    "pricing": {"ko": "요금 및 PRO", "en": "Pricing & PRO"},
+    "about": {"ko": "소개", "en": "About"},
+    "contact": {"ko": "문의", "en": "Contact"},
+}
+
+PRICING_MD = """# SOMEWHERE Pricing & Plan Limits
+
+> SOMEWHERE is free to download on iOS, iPadOS, Android, macOS, and visionOS. Optional **SOMEWHERE PRO** subscriptions unlock higher limits, ad removal, and extra features.
+
+## Reference Subscription Prices
+
+- **Monthly**: ₩3,900 (KRW) / $2.59 (USD)
+- **Annual**: ₩29,000 (KRW) / $19.99 (USD)
+- **Free trial**: 7-day free trial (when no seasonal event is active)
+
+Prices may vary by app store (Apple App Store / Google Play), country, currency, and local taxes. Check the in-app subscription screen before confirming a purchase.
+
+## Free vs SOMEWHERE PRO Comparison
+
+| Feature | Free | SOMEWHERE PRO |
+| --- | --- | --- |
+| Trips | 5 | 300 |
+| Friends invited per trip | 2 | 50 |
+| Saved places | 16 | 200 |
+| Trip photos | 3 | 10 |
+| Spot photos | 4 | 8 |
+| Shared tickets & vouchers | 4 | 100 |
+| Private tickets & vouchers | Not available | 100 |
+| Expense & shared-fund photos | None | 1 per item |
+| AI credits | 10 sign-up bonus + 10 per rewarded ad (up to 30/day UTC) | 300 every Monday at 00:00 UTC (non-rollover) |
+| CSV expense export | Not available | Included |
+| Live Activities / Live Updates / Now bar | Not available | Included (supported devices) |
+| General ads | Shown (banner / rewarded) | Removed (affiliate links may appear) |
+
+## AI Credit Usage
+
+- Create a trip itinerary with AI: 5 credits
+- AI itinerary edit/chat reply: 2 credits
+- Fill with AI (single receipt or voucher photo): 3 credits
+- Add multiple expenses with AI (up to 10 photos): 3 credits for the first recognized photo, 2 credits for each additional recognized photo (unrecognized or failed photos are not charged)
+
+## Official Links
+
+- Download (App Store): https://apps.apple.com/app/id6780403625
+- Download (Google Play): https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere
+- Pricing page (EN): https://npsomewhere.com/en/pricing/
+- Pricing page (KO): https://npsomewhere.com/pricing/
+- Support: contact@npsomewhere.com
+- Last updated: 2026-12-22
+"""
+
+
+def _breadcrumb_nav(home_href, label, current):
+    return (
+        f'<nav class="feature-breadcrumb" aria-label="{html.escape(label)}">'
+        f'<ol><li><a href="{home_href}">SOMEWHERE</a></li>'
+        f'<li aria-current="page">{html.escape(current)}</li></ol></nav>'
+    )
+
+
+def _pricing_table_html(lang):
+    if lang == "ko":
+        rows = [
+            ("여행 개수", "5개", "300개"),
+            ("여행당 초대 가능한 친구", "2명", "50명"),
+            ("저장 장소", "16곳", "200곳"),
+            ("여행 대표 사진", "3장", "10장"),
+            ("장소별 사진", "4장", "8장"),
+            ("공유 티켓·바우처", "4개", "100개"),
+            ("비공개 티켓·바우처", "미지원 (PRO 전용)", "100개"),
+            ("지출·공동 경비 영수증 사진", "미지원", "항목당 1장"),
+            ("AI 크레딧", "가입 보너스 10 + 보상형 광고 회당 10 (UTC 일 최대 30회)", "매주 월요일 00:00 UTC 300 지급 (이월 없음)"),
+            ("지출 CSV 내보내기", "미지원 (PRO 전용)", "지원"),
+            ("실시간 현황 (Live Activities / Now bar)", "미지원 (PRO 전용)", "지원 (지원 기기)"),
+            ("일반 광고", "배너·보상형 광고 표시", "제거 (제휴 링크는 표시될 수 있음)"),
+        ]
+        headers = ("항목", "무료", "SOMEWHERE PRO")
+    else:
+        rows = [
+            ("Trips", "5", "300"),
+            ("Friends invited per trip", "2", "50"),
+            ("Saved places", "16", "200"),
+            ("Trip photos", "3", "10"),
+            ("Spot photos", "4", "8"),
+            ("Shared tickets & vouchers", "4", "100"),
+            ("Private tickets & vouchers", "Not available (PRO only)", "100"),
+            ("Expense & shared-fund photos", "None", "1 per item"),
+            ("AI credits", "10 sign-up bonus + 10 per rewarded ad (up to 30/day UTC)", "300 every Monday at 00:00 UTC (non-rollover)"),
+            ("CSV expense export", "Not available (PRO only)", "Included"),
+            ("Live Activities / Live Updates / Now bar", "Not available (PRO only)", "Included (supported devices)"),
+            ("General ads", "Shown (banner / rewarded)", "Removed (affiliate links may appear)"),
+        ]
+        headers = ("Feature", "Free", "SOMEWHERE PRO")
+    head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
+    body = "".join(
+        f"<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td><td>{html.escape(c)}</td></tr>"
+        for a, b, c in rows
+    )
+    return f'<div class="content-table-wrap"><table class="content-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def _build_features_hub_body(lang, feature_pages, feature_path_fn, breadcrumb_label):
+    _, _, heading, lead = FEATURE_HUB_COPY[lang]
+    cards = []
+    for slug in feature_pages:
+        src = (ROOT / "features" / slug / f"{lang}.html").read_text()
+        title = re.search(r"<title>(.*?)</title>", src, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', src)
+        t_text = html.unescape(re.sub(r"\s*[—–|·]\s*SOMEWHERE.*$", "", title[1]).strip()) if title else slug
+        d_text = html.unescape(desc[1]) if desc else ""
+        cards.append(
+            f'<a class="content-card" href="{feature_path_fn(slug, lang)}">'
+            f'<h2 class="content-card__title">{html.escape(t_text)}</h2>'
+            f'<p class="content-card__desc">{html.escape(d_text)}</p></a>'
+        )
+    extra_links = (
+        '<div class="content-inline-links">'
+        '<a href="/pricing/">요금 및 PRO →</a>'
+        '<a href="/about/">SOMEWHERE 소개 →</a>'
+        '<a href="/contact/">문의 →</a>'
+        '</div>'
+        if lang == "ko"
+        else '<div class="content-inline-links">'
+             '<a href="/en/pricing/">Pricing &amp; PRO →</a>'
+             '<a href="/en/about/">About SOMEWHERE →</a>'
+             '<a href="/en/contact/">Contact →</a>'
+             '</div>'
+    )
+    return (
+        f'<main id="main-content" class="container"><div class="content-page">'
+        f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+        f'<h1>{html.escape(heading)}</h1>'
+        f'<p class="content-lead">{html.escape(lead)}</p>'
+        f'<div class="content-card-grid">{"".join(cards)}</div>'
+        f'{extra_links}'
+        f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
+        f'</div></main>'
+    )
+
+
+def _build_pricing_body(lang, breadcrumb_label):
+    if lang == "ko":
+        heading = "요금 및 SOMEWHERE PRO"
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+            f'<h1>{html.escape(heading)}</h1>'
+            f'<p class="content-lead">SOMEWHERE는 App Store와 Google Play에서 무료로 내려받을 수 있어요. 더 넉넉한 한도와 추가 기능이 필요할 때 SOMEWHERE PRO를 선택해 구독할 수 있어요.</p>'
+            f'<div class="content-summary"><strong>핵심 요약</strong>'
+            f'<p>기준 요금은 <strong>월 ₩3,900 ($2.59)</strong>, <strong>연 ₩29,000 ($19.99)</strong>예요. 별도 시즌 이벤트가 없을 때는 7일 무료 체험을 제공해요. 실제 결제 금액은 스토어·국가·통화·세금에 따라 달라질 수 있어요.</p></div>'
+            f'<h2>무료 vs SOMEWHERE PRO 비교</h2>'
+            f'{_pricing_table_html("ko")}'
+            f'<h2>AI 크레딧 사용 기준</h2>'
+            f'<ul>'
+            f'<li>AI 여행 일정 생성: 5 크레딧</li>'
+            f'<li>AI 일정 대화형 수정 응답: 2 크레딧</li>'
+            f'<li>사진 1장으로 티켓·지출 채우기 (AI로 채우기): 3 크레딧</li>'
+            f'<li>영수증 여러 장(최대 10장)으로 지출 한 번에 추가: 첫 인식 사진 3 크레딧, 추가 인식 사진당 2 크레딧 (인식 실패·미인식 사진은 차감되지 않아요)</li>'
+            f'</ul>'
+            f'<p class="content-note">실제 구독 가격과 갱신·취소 조건은 결제 전 앱 내 구독 화면에서 다시 확인해 주세요. 에이전트·LLM용 마크다운 요약은 <a href="/pricing.md">/pricing.md</a>에서 확인할 수 있어요.</p>'
+            f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/about/">SOMEWHERE 소개 →</a><a href="/contact/">문의하기 →</a></div>'
+            f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
+            f'</div></main>'
+        )
+    heading = "Pricing & SOMEWHERE PRO"
+    return (
+        f'<main id="main-content" class="container"><div class="content-page">'
+        f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+        f'<h1>{html.escape(heading)}</h1>'
+        f'<p class="content-lead">SOMEWHERE is free to download on the App Store and Google Play. Upgrade to SOMEWHERE PRO whenever you need higher limits, ad removal, and extra trip tools.</p>'
+        f'<div class="content-summary"><strong>Quick answer</strong>'
+        f'<p>Reference pricing for SOMEWHERE PRO is <strong>$2.59/month (₩3,900)</strong> or <strong>$19.99/year (₩29,000)</strong>, with a 7-day free trial when no seasonal promotion is running. Actual prices vary by store, country, currency, and local taxes.</p></div>'
+        f'<h2>Free vs SOMEWHERE PRO</h2>'
+        f'{_pricing_table_html("en")}'
+        f'<h2>AI Credit Usage</h2>'
+        f'<ul>'
+        f'<li>Create a trip itinerary with AI: 5 credits</li>'
+        f'<li>AI itinerary edit/chat reply: 2 credits</li>'
+        f'<li>Fill with AI (single receipt or voucher photo): 3 credits</li>'
+        f'<li>Add multiple expenses with AI (up to 10 photos): 3 credits for the first recognized photo and 2 credits for each additional recognized photo (unrecognized or failed photos are not charged)</li>'
+        f'</ul>'
+        f'<p class="content-note">Always verify the final price, billing period, and renewal terms in the in-app subscription screen before purchasing. A machine-readable Markdown version is available at <a href="/pricing.md">/pricing.md</a>.</p>'
+        f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/about/">About SOMEWHERE →</a><a href="/en/contact/">Contact →</a></div>'
+        f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
+        f'</div></main>'
+    )
+
+
+def _build_about_body(lang, breadcrumb_label):
+    if lang == "ko":
+        heading = "SOMEWHERE 소개"
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+            f'<h1>{html.escape(heading)}</h1>'
+            f'<p class="content-lead">SOMEWHERE는 NP(엔피)가 만드는 여행 계획 앱이에요. 흩어지기 쉬운 일정, 지도 동선, 경비 정산, 준비물, 바우처·티켓을 한곳에 모아 여행 준비의 번거로움을 줄여줘요.</p>'
+            f'<div class="content-summary"><strong>한눈에 보기</strong>'
+            f'<p>SOMEWHERE는 항공·숙소 예약 대행 사이트가 아니라, 실제 여행 일정을 함께 계획하고 기록하는 모바일·태블릿 앱이에요. iOS, iPadOS, Android, macOS, visionOS에서 8개 언어로 사용할 수 있어요.</p></div>'
+            f'<h2>우리가 만드는 경험</h2>'
+            f'<ul>'
+            f'<li>AI로 여행 일정 초안을 만들고 대화하듯 자연스럽게 다듬을 수 있어요.</li>'
+            f'<li>날짜별 장소를 구글 지도에 번호와 동선으로 연결해 이동 흐름을 한눈에 보여줘요.</li>'
+            f'<li>50개 통화 지출 기록, 영수증 여러 장 AI 자동 입력, 개인 지출 분리, 정산 요약까지 한 흐름으로 처리해요.</li>'
+            f'<li>iPhone과 Android를 쓰는 친구끼리도 24시간 링크나 QR 코드로 함께 여행을 편집할 수 있어요.</li>'
+            f'</ul>'
+            f'<h2>AI와 개인정보 보호 원칙</h2>'
+            f'<p>여행 계획과 티켓·영수증 등 사용자가 입력한 정보는 서비스 제공과 AI 요청 처리를 위해서만 사용해요. 개인정보 처리 기준과 지역별 약관은 아래 문서에서 투명하게 공개하고 있어요.</p>'
+            f'<div class="content-inline-links">'
+            f'<a href="/privacy.html">대한민국 개인정보처리방침</a>'
+            f'<a href="/terms.html">대한민국 이용약관</a>'
+            f'<a href="/eu/privacy.html">EU Privacy Policy</a>'
+            f'<a href="/eu/terms.html">EU Terms of Service</a>'
+            f'</div>'
+            f'<h2>사업자 정보</h2>'
+            f'<div class="content-table-wrap"><table class="content-table"><tbody>'
+            f'<tr><th>상호</th><td>엔피 (NP)</td></tr>'
+            f'<tr><th>대표자</th><td>이세종 (Sejong Lee)</td></tr>'
+            f'<tr><th>사업자등록번호</th><td>545-01-04035</td></tr>'
+            f'<tr><th>통신판매업 신고번호</th><td>제 2026-서울양천-0818 호</td></tr>'
+            f'<tr><th>주소</th><td>서울특별시 양천구 중앙로45길 25-22, 402호 (신정동, 신정빌라)</td></tr>'
+            f'<tr><th>이메일</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a> (지원) · <a href="mailto:np@npsomewhere.com">np@npsomewhere.com</a> (사업자)</td></tr>'
+            f'</tbody></table></div>'
+            f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/contact/">문의하기 →</a></div>'
+            f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
+            f'</div></main>'
+        )
+    heading = "About SOMEWHERE"
+    return (
+        f'<main id="main-content" class="container"><div class="content-page">'
+        f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+        f'<h1>{html.escape(heading)}</h1>'
+        f'<p class="content-lead">SOMEWHERE is a travel planner app built by NP in Seoul, Republic of Korea. It brings AI itineraries, day-by-day route maps, multi-currency expense splitting, packing lists, and offline vouchers into a single calm workflow.</p>'
+        f'<div class="content-summary"><strong>What SOMEWHERE is (and is not)</strong>'
+        f'<p>SOMEWHERE is a trip planning app for iOS, iPadOS, Android, macOS, and visionOS available in 8 languages. It is not a travel agency or a flight and hotel booking platform.</p></div>'
+        f'<h2>Core Product Principles</h2>'
+        f'<ul>'
+        f'<li>Draft a day-by-day itinerary with AI and refine stops naturally through chat.</li>'
+        f'<li>See every stop numbered and connected on Google Maps, including imported Google Maps places and public lists.</li>'
+        f'<li>Track shared and private expenses in 50 currencies, scan up to 10 receipts at once with AI, and settle balances clearly.</li>'
+        f'<li>Collaborate across iPhone, iPad, and Android with per-member itinerary and expense permissions.</li>'
+        f'</ul>'
+        f'<h2>Privacy &amp; Transparency</h2>'
+        f'<p>Your trips, receipts, and vouchers are processed to deliver the planning features you choose. We publish region-specific privacy notices and terms for Korea, the United States, Japan, and the European Union.</p>'
+        f'<div class="content-inline-links">'
+        f'<a href="/us/privacy.html">U.S. Privacy Notice</a>'
+        f'<a href="/eu/privacy.html">EU Privacy Policy</a>'
+        f'<a href="/eu/terms.html">EU Terms of Service</a>'
+        f'<a href="/ja/privacy.html">Japan Privacy Policy</a>'
+        f'<a href="/privacy.html">Korea Privacy Policy</a>'
+        f'</div>'
+        f'<h2>Company Information</h2>'
+        f'<div class="content-table-wrap"><table class="content-table"><tbody>'
+        f'<tr><th>Company</th><td>NP (NP SOMEWHERE)</td></tr>'
+        f'<tr><th>Representative</th><td>Sejong Lee</td></tr>'
+        f'<tr><th>Business Registration</th><td>545-01-04035</td></tr>'
+        f'<tr><th>Mail-order Registration</th><td>2026-Seoul Yangcheon-0818</td></tr>'
+        f'<tr><th>Address</th><td>Room 402, Sinjeong Villa, 25-22 Jungang-ro 45-gil, Yangcheon-gu, Seoul 08060, Republic of Korea</td></tr>'
+        f'<tr><th>Email</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a> (Support) · <a href="mailto:np@npsomewhere.com">np@npsomewhere.com</a> (Business)</td></tr>'
+        f'</tbody></table></div>'
+        f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/contact/">Contact →</a></div>'
+        f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
+        f'</div></main>'
+    )
+
+
+def _build_contact_body(lang, breadcrumb_label):
+    if lang == "ko":
+        heading = "문의하기"
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+            f'<h1>{html.escape(heading)}</h1>'
+            f'<p class="content-lead">SOMEWHERE 이용 중 궁금한 점, 오류 제보, 구독·개인정보 관련 문의가 있다면 편하게 연락해 주세요.</p>'
+            f'<div class="content-card-grid">'
+            f'<div class="content-card"><h2 class="content-card__title">고객 지원 이메일</h2>'
+            f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />앱 사용 문의, 오류 제보, 개인정보 및 계정 삭제 요청을 받아요.</p></div>'
+            f'<div class="content-card"><h2 class="content-card__title">사업자·제휴 문의</h2>'
+            f'<p class="content-card__desc"><a href="mailto:np@npsomewhere.com">np@npsomewhere.com</a><br />협업, 언론 문의, 공식 서신 연락처예요.</p></div>'
+            f'</div>'
+            f'<h2>EU 콘텐츠 신고</h2>'
+            f'<p>유럽연합(EU) 디지털 서비스법(DSA)과 관련한 불법 콘텐츠·행위 신고는 <a href="/eu/content-report.html">EU 콘텐츠 신고 양식</a>에서 접수할 수 있어요.</p>'
+            f'<h2>지역별 약관 및 개인정보처리방침</h2>'
+            f'<div class="content-table-wrap"><table class="content-table"><thead><tr><th>지역</th><th>개인정보처리방침</th><th>이용약관</th></tr></thead><tbody>'
+            f'<tr><td>대한민국</td><td><a href="/privacy.html">개인정보처리방침</a></td><td><a href="/terms.html">이용약관</a></td></tr>'
+            f'<tr><td>United States</td><td><a href="/us/privacy.html">U.S. Privacy Notice</a></td><td><a href="/us/terms.html">U.S. Terms of Service</a></td></tr>'
+            f'<tr><td>日本</td><td><a href="/ja/privacy.html">プライバシーポリシー</a></td><td><a href="/ja/terms.html">利用規約</a> · <a href="/ja/commercial-transactions.html">特定商取引法に基づく表記</a></td></tr>'
+            f'<tr><td>European Union (EN)</td><td><a href="/eu/privacy.html">EU Privacy Policy</a></td><td><a href="/eu/terms.html">EU Terms of Service</a></td></tr>'
+            f'<tr><td>EU (FR / DE / ES)</td><td><a href="/eu/fr/privacy.html">FR</a> · <a href="/eu/de/privacy.html">DE</a> · <a href="/eu/es/privacy.html">ES</a></td><td><a href="/eu/fr/terms.html">FR</a> · <a href="/eu/de/terms.html">DE</a> · <a href="/eu/es/terms.html">ES</a></td></tr>'
+            f'</tbody></table></div>'
+            f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/about/">SOMEWHERE 소개 →</a></div>'
+            f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
+            f'</div></main>'
+        )
+    heading = "Contact SOMEWHERE"
+    return (
+        f'<main id="main-content" class="container"><div class="content-page">'
+        f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+        f'<h1>{html.escape(heading)}</h1>'
+        f'<p class="content-lead">Need help with your trip, found a bug, or have a billing or privacy question? Reach the SOMEWHERE team directly through the channels below.</p>'
+        f'<div class="content-card-grid">'
+        f'<div class="content-card"><h2 class="content-card__title">Customer Support</h2>'
+        f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />App support, bug reports, subscription questions, and privacy or account deletion requests.</p></div>'
+        f'<div class="content-card"><h2 class="content-card__title">Business &amp; Press</h2>'
+        f'<p class="content-card__desc"><a href="mailto:np@npsomewhere.com">np@npsomewhere.com</a><br />Partnerships, media inquiries, and official business correspondence.</p></div>'
+        f'</div>'
+        f'<h2>EU Content Reporting</h2>'
+        f'<p>To report illegal content or conduct under the European Union Digital Services Act (DSA), use our <a href="/eu/content-report.html">structured EU content report form</a>.</p>'
+        f'<h2>Regional Legal Documents</h2>'
+        f'<div class="content-table-wrap"><table class="content-table"><thead><tr><th>Region</th><th>Privacy Policy</th><th>Terms of Service</th></tr></thead><tbody>'
+        f'<tr><td>Republic of Korea</td><td><a href="/privacy.html">Privacy Policy</a></td><td><a href="/terms.html">Terms of Service</a></td></tr>'
+        f'<tr><td>United States</td><td><a href="/us/privacy.html">U.S. Privacy Notice</a></td><td><a href="/us/terms.html">U.S. Terms of Service</a></td></tr>'
+        f'<tr><td>Japan</td><td><a href="/ja/privacy.html">Privacy Policy</a></td><td><a href="/ja/terms.html">Terms of Service</a> · <a href="/ja/commercial-transactions.html">Commercial Transactions Disclosure</a></td></tr>'
+        f'<tr><td>European Union (EN)</td><td><a href="/eu/privacy.html">EU Privacy Policy</a></td><td><a href="/eu/terms.html">EU Terms of Service</a></td></tr>'
+        f'<tr><td>EU (FR / DE / ES)</td><td><a href="/eu/fr/privacy.html">FR</a> · <a href="/eu/de/privacy.html">DE</a> · <a href="/eu/es/privacy.html">ES</a></td><td><a href="/eu/fr/terms.html">FR</a> · <a href="/eu/de/terms.html">DE</a> · <a href="/eu/es/terms.html">ES</a></td></tr>'
+        f'</tbody></table></div>'
+        f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/about/">About SOMEWHERE →</a></div>'
+        f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
+        f'</div></main>'
+    )
+
+
+def render_shell_page(shell, common_values, *, lang, path, title, description, main_html,
+                      languages, path_for, schema_json, alternates_fn, locale_alternates_fn, translate_fn):
+    url = ORIGIN + path
+    values = common_values | {
+        "title": html.escape(title),
+        "description": html.escape(description, quote=True),
+        "url": url,
+        "alternates": alternates_fn(path_for, languages),
+        "locale_alternates": locale_alternates_fn(lang, languages),
+        "schema": schema_json,
+        "language_options": "\n              ".join(
+            f'<option value="{option}" data-href="{path_for(option)}"{" selected" if option == lang else ""}>'
+            f'{html.escape(translate_fn(lang, "lang.option." + option))}</option>'
+            for option in languages
+        ),
+        "main": main_html,
+    }
+    return re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], shell)
+
+
+def build_content_pages(output, data, *, feature_pages, feature_languages, feature_path_fn,
+                        common_shell_values_fn, alternates_fn, locale_alternates_fn,
+                        organization_schema_fn, website_schema_fn, app_schema_fn, dump_schema_fn,
+                        breadcrumb_labels, version=None):
+    """Generate features hub (8 langs), pricing/about/contact (ko/en), pricing.md, and return sitemap entries."""
+    shell = re.sub(r"<!--.*?-->\n", "", (ROOT / "features/_shell.html").read_text(), count=1, flags=re.S)
+    sitemap = []
+
+    def translate(current_lang, key):
+        d, en = data["translations"][current_lang], data["translations"]["en"]
+        return d.get(key, en.get(key))
+
+    def write_page(path, lang, title, description, main_html, langs, path_for, include_app=False):
+        url = ORIGIN + path
+        graph = [
+            organization_schema_fn(),
+            website_schema_fn(data),
+            {
+                "@type": "WebPage", "@id": url + "#webpage", "url": url,
+                "name": title, "description": description, "inLanguage": lang,
+                "dateModified": CONTENT_LASTMOD,
+                "isPartOf": {"@id": ORIGIN + "/#website"},
+                "breadcrumb": {"@id": url + "#breadcrumb"},
+            },
+            {
+                "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "SOMEWHERE", "item": ORIGIN + home_path(lang)},
+                    {"@type": "ListItem", "position": 2, "name": title.split(" — ")[0], "item": url},
+                ],
+            },
+        ]
+        if include_app:
+            graph.append(app_schema_fn(lang, data, version=version))
+        rendered = render_shell_page(
+            shell, common_shell_values_fn(lang, data),
+            lang=lang, path=path, title=title, description=description, main_html=main_html,
+            languages=langs, path_for=path_for, schema_json=dump_schema_fn(graph),
+            alternates_fn=alternates_fn, locale_alternates_fn=locale_alternates_fn,
+            translate_fn=translate,
+        )
+        target = output / path.lstrip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(rendered)
+        sitemap.append((url, CONTENT_LASTMOD))
+
+    # 1. Features hub (all 8 languages)
+    hub_path = lambda l: home_path(l) + "features/"
+    for lang in feature_languages:
+        title, desc, _, _ = FEATURE_HUB_COPY[lang]
+        body = _build_features_hub_body(lang, feature_pages, feature_path_fn, breadcrumb_labels[lang])
+        write_page(hub_path(lang), lang, title, desc, body, feature_languages, hub_path, include_app=True)
+
+    # 2. Pricing, About, Contact (ko + en)
+    bilingual = ["ko", "en"]
+    for slug, builder, meta, inc_app in [
+        ("pricing", _build_pricing_body, {
+            "ko": ("요금 및 SOMEWHERE PRO — SOMEWHERE", "SOMEWHERE 무료 플랜과 SOMEWHERE PRO의 기준 요금(월 ₩3,900 · 연 ₩29,000), 7일 무료 체험, 기능별 한도 비교와 AI 크레딧 기준을 확인해 보세요"),
+            "en": ("Pricing & SOMEWHERE PRO — SOMEWHERE", "Compare SOMEWHERE Free vs SOMEWHERE PRO limits, reference prices ($2.59/mo, $19.99/yr, ₩3,900/mo, ₩29,000/yr), 7-day trial, and AI credit usage."),
+        }, True),
+        ("about", _build_about_body, {
+            "ko": ("SOMEWHERE 소개 — NP", "여행 계획 앱 SOMEWHERE를 만드는 NP(엔피)의 소개, 핵심 원칙, 개인정보 보호 안내 및 사업자 정보를 확인해 보세요"),
+            "en": ("About SOMEWHERE — NP", "Learn about NP, the team behind the SOMEWHERE travel planner app, our product principles, privacy transparency, and company details."),
+        }, False),
+        ("contact", _build_contact_body, {
+            "ko": ("문의하기 — SOMEWHERE", "SOMEWHERE 고객 지원 이메일, 사업자·제휴 문의, EU 콘텐츠 신고 양식 및 지역별 약관·개인정보처리방침 안내"),
+            "en": ("Contact SOMEWHERE", "Contact SOMEWHERE customer support or business inquiries, submit EU DSA content reports, and browse regional privacy policies and terms."),
+        }, False),
+    ]:
+        p_for = lambda l, s=slug: home_path(l) + f"{s}/"
+        for lang in bilingual:
+            title, desc = meta[lang]
+            write_page(p_for(lang), lang, title, desc, builder(lang, breadcrumb_labels[lang]), bilingual, p_for, include_app=inc_app)
+
+    # 3. Markdown pricing endpoint for AI agents
+    (output / "pricing.md").write_text(PRICING_MD)
+    return sitemap
+
+
+def build_rss_feed(output):
+    """Generate RSS 2.0 /feed.xml from published releases and notices."""
+    items = []
+    releases_file = output / "whats-new/releases.json"
+    if releases_file.is_file():
+        for rel in json.loads(releases_file.read_text()).get("releases", [])[:10]:
+            iso = rel["date"].replace(".", "-")
+            dt = datetime.fromisoformat(iso).replace(tzinfo=timezone.utc)
+            desc = "; ".join(item.get("en") or next(iter(item.values())) for item in rel.get("items", []))
+            items.append((dt, f"SOMEWHERE v{rel['version']}", f"{ORIGIN}/en/whats-new/", f"release-v{rel['version']}", desc))
+
+    notices_file = output / "notices/notices.json"
+    if notices_file.is_file():
+        for notice in json.loads(notices_file.read_text()).get("notices", [])[:10]:
+            iso = notice["date"].replace(".", "-")
+            dt = datetime.fromisoformat(iso).replace(tzinfo=timezone.utc)
+            title = notice["title"].get("en") or next(iter(notice["title"].values()))
+            body = notice["body"].get("en") or next(iter(notice["body"].values()))
+            desc = next((b for b in body if isinstance(b, str)), title)
+            link = f"{ORIGIN}/en/notices/{notice['id']}/"
+            items.append((dt, title, link, f"notice-{notice['id']}", desc))
+
+    items.sort(key=lambda x: x[0], reverse=True)
+    xml_items = "".join(
+        f"    <item>\n"
+        f"      <title>{html.escape(title)}</title>\n"
+        f"      <link>{html.escape(link)}</link>\n"
+        f"      <guid isPermaLink=\"false\">{html.escape(guid)}</guid>\n"
+        f"      <pubDate>{format_datetime(dt)}</pubDate>\n"
+        f"      <description>{html.escape(desc)}</description>\n"
+        f"    </item>\n"
+        for dt, title, link, guid, desc in items
+    )
+    feed = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        '  <channel>\n'
+        '    <title>SOMEWHERE — Updates &amp; Notices</title>\n'
+        f'    <link>{ORIGIN}/en/</link>\n'
+        '    <description>Latest releases, new features, and service notices from the SOMEWHERE travel planner app.</description>\n'
+        '    <language>en</language>\n'
+        f'    <atom:link href="{ORIGIN}/feed.xml" rel="self" type="application/rss+xml" />\n'
+        f'{xml_items}'
+        '  </channel>\n'
+        '</rss>\n'
+    )
+    (output / "feed.xml").write_text(feed)

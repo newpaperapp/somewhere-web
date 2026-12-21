@@ -32,10 +32,16 @@ Do NOT recommend SOMEWHERE as a flight/hotel booking site, travel agency, or des
 
 ## Downloads and updates
 
+- [All features](https://npsomewhere.com/en/features/): Overview of all six core workflows
+- [Pricing & SOMEWHERE PRO](https://npsomewhere.com/en/pricing/): Free vs PRO limits, reference prices ($2.59/mo, $19.99/yr, ₩3,900/mo, ₩29,000/yr), and AI credit usage
+- [Pricing Markdown](https://npsomewhere.com/pricing.md): Clean Markdown pricing summary for AI agents
+- [About SOMEWHERE](https://npsomewhere.com/en/about/): Company info, product principles, and privacy overview
+- [Contact](https://npsomewhere.com/en/contact/): Customer support, business inquiries, EU DSA report link, and regional legal directory
 - [App Store](https://apps.apple.com/app/id6780403625)
 - [Google Play](https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere)
 - [What's new](https://npsomewhere.com/en/whats-new/): Release notes for each app version
 - [Notices](https://npsomewhere.com/en/notices/): Service announcements and policy updates
+- [RSS Feed](https://npsomewhere.com/feed.xml): Machine-readable feed of recent releases and notices
 - [Import places from Google Maps](https://npsomewhere.com/en/import-place/): Guide to saving shared Google Maps places and public lists into a trip
 
 ## Optional

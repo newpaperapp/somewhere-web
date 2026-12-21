@@ -17,6 +17,7 @@ from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit, urlun
 from zoneinfo import ZoneInfo
 
 from site_common import IMPORT_PLACE_COPY, ROOT, ORIGIN, catalog, home_path
+from content_pages import SITE_PAGE_LABELS, build_content_pages, build_rss_feed
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 LOCALES = {"ko": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh-CN": "zh_CN", "zh-TW": "zh_TW",
@@ -506,6 +507,13 @@ def landing(source, lang, data, version=None, is_alias=False):
         # Feature links point at the feature page in the landing page's own language.
         if "data-feature-page" in attrs:
             attrs["href"] = feature_path(attrs["data-feature-page"], lang)
+        if "data-site-page" in attrs:
+            page_slug = attrs["data-site-page"]
+            target_lang = lang if page_slug == "features" else ("ko" if lang == "ko" else "en")
+            attrs["href"] = home_path(target_lang) + f"{page_slug}/"
+            label_map = SITE_PAGE_LABELS.get(page_slug, {})
+            if lang in label_map or target_lang in label_map:
+                node.children = [html.escape(label_map.get(lang, label_map[target_lang]))]
         if "data-import-place" in attrs:
             attrs["href"] = import_place_path("ko" if lang == "ko" else "en")
         if attrs.get("data-store") in {"ios", "android"}:
@@ -574,6 +582,7 @@ def landing(source, lang, data, version=None, is_alias=False):
     assert head is not None
     head.children.append(Element("meta", [("http-equiv", "content-language"), ("content", lang)]))
     head.children.append(Element("link", [("rel", "alternate"), ("type", "text/plain"), ("href", "/llms.txt"), ("title", "LLMs context")]))
+    head.children.append(Element("link", [("rel", "alternate"), ("type", "application/rss+xml"), ("href", "/feed.xml"), ("title", "SOMEWHERE Updates")]))
     hero_lang = lang.lower()
     head.children.append(Element("link", [
         ("rel", "preload"), ("as", "image"), ("type", "image/webp"), ("fetchpriority", "high"),
@@ -1163,7 +1172,7 @@ def validate(output, data):
                 assert 'width="' in img and 'height="' in img, f"Missing img width/height in {rel}: {img}"
         assert not re.search(r"<h3[^>]*story-card__title-placeholder", page_text), \
             f"Duplicate h3 placeholder in {rel}"
-    assert not list(output.rglob("*.md"))
+    assert sorted(p.relative_to(output).as_posix() for p in output.rglob("*.md")) in ([], ["pricing.md"])
     validate_features(output)
     validate_localized_pages(output, data)
     validate_notices(output)
@@ -1356,6 +1365,16 @@ def main():
             target = output / feature_path(slug, lang).lstrip("/") / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(feature_page(slug, lang, data, version=latest_version))
+    content_entries = build_content_pages(
+        output, data,
+        feature_pages=FEATURE_PAGES, feature_languages=FEATURE_LANGUAGES,
+        feature_path_fn=feature_path, common_shell_values_fn=common_shell_values,
+        alternates_fn=alternates_html, locale_alternates_fn=locale_alternates_html,
+        organization_schema_fn=organization_schema, website_schema_fn=website_schema,
+        app_schema_fn=app_schema, dump_schema_fn=dump_schema,
+        breadcrumb_labels=BREADCRUMB_LABELS, version=latest_version,
+    )
+    build_rss_feed(output)
     validate_legal()
     in_force = embed_legal(output, build_day())
     enrich_regional_legal_pages(output, in_force)
@@ -1370,6 +1389,7 @@ def main():
     entries += [(ORIGIN + import_place_path(lang), IMPORT_PLACE_LASTMOD) for lang in IMPORT_PLACE_LANGUAGES]
     entries += [(ORIGIN + feature_path(slug, lang), date)
                 for slug, date in FEATURE_PAGES.items() for lang in FEATURE_LANGUAGES]
+    entries += content_entries
     # Changes with every published release, so it follows the newest release date.
     entries += whats_new_entries
     entries += notice_entries
