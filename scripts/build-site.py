@@ -376,7 +376,7 @@ def organization_schema():
         "@type": "Organization",
         "@id": ORIGIN + "/#organization",
         "name": "NP",
-        "alternateName": "엔피",
+        "alternateName": ["엔피", "SOMEWHERE", "NP SOMEWHERE", "썸웨어"],
         "url": ORIGIN + "/",
         "logo": {
             "@type": "ImageObject",
@@ -384,11 +384,27 @@ def organization_schema():
             "width": 192,
             "height": 192,
         },
+        "founder": {
+            "@type": "Person",
+            "name": "Sejong Lee",
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Room 402, Sinjeong Villa, 25-22 Jungang-ro 45-gil",
+            "addressLocality": "Yangcheon-gu, Seoul",
+            "postalCode": "08060",
+            "addressCountry": "KR",
+        },
         "email": "np@npsomewhere.com",
+        "sameAs": [
+            "https://apps.apple.com/app/id6780403625",
+            "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere",
+        ],
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer support",
             "email": "contact@npsomewhere.com",
+            "availableLanguage": ["Korean", "English", "Japanese"],
         },
     }
 
@@ -406,12 +422,37 @@ def app_schema(lang, data, version=None):
         return text(dictionary.get(key, english.get(key)))
 
     listings = store_listings(data["config"])
+    currency = {"ko": "KRW", "ja": "JPY", "fr": "EUR", "de": "EUR", "es": "EUR"}.get(lang, "USD")
+    keywords = (
+        "여행 계획 앱, AI 여행 일정, 여행 동선 지도, 여행 경비 정산, 공동 경비, 준비물 체크리스트, 바우처 보관, SOMEWHERE, 썸웨어"
+        if lang == "ko"
+        else "travel planner app, AI trip planner, itinerary maker, route map, travel expense splitter, multi-currency settlement, packing list, travel vouchers, SOMEWHERE"
+    )
+    offers = [
+        {"@type": "Offer", "name": "Free Download", "price": "0", "priceCurrency": currency},
+        {"@type": "Offer", "name": "SOMEWHERE PRO (Monthly)",
+         "price": "3900" if lang == "ko" else "2.59",
+         "priceCurrency": "KRW" if lang == "ko" else "USD"},
+        {"@type": "Offer", "name": "SOMEWHERE PRO (Annual)",
+         "price": "29000" if lang == "ko" else "19.99",
+         "priceCurrency": "KRW" if lang == "ko" else "USD"},
+    ]
     schema = {
         "@type": "SoftwareApplication", "@id": ORIGIN + "/#app", "name": "SOMEWHERE",
         "alternateName": ["SOMEWHERE Travel Planner App", "SOMEWHERE Trip Planner", "썸웨어"],
         "operatingSystem": "iOS, iPadOS, Android, macOS, visionOS",
         "applicationCategory": "TravelApplication", "url": ORIGIN + "/",
         "inLanguage": data["languages"], "description": tr("hero.lead"),
+        "keywords": keywords,
+        "knowsAbout": [
+            "AI trip itinerary planning",
+            "Day-by-day Google Maps route planning",
+            "Multi-currency travel expense tracking and splitting",
+            "AI receipt scanning",
+            "Collaborative group trip planning",
+            "Travel packing checklists",
+            "Offline flight and hotel voucher storage",
+        ],
         "image": ORIGIN + "/assets/img/og-image.jpg",
         "screenshot": [ORIGIN + "/assets/img/screens/" + tpl.format(lang=lang.lower()) for tpl in APP_SCREENSHOT_TEMPLATES],
         "releaseNotes": ORIGIN + whats_new_path(lang),
@@ -421,8 +462,7 @@ def app_schema(lang, data, version=None):
             tr("feature.large.title"), tr("pro.liveActivities"), tr("support.weather"), tr("support.duplicate"),
         ],
         "publisher": {"@id": ORIGIN + "/#organization"},
-        "offers": {"@type": "Offer", "price": "0",
-                   "priceCurrency": {"ko": "KRW", "ja": "JPY", "fr": "EUR", "de": "EUR", "es": "EUR"}.get(lang, "USD")},
+        "offers": offers,
         "downloadUrl": listings,
         "sameAs": listings,
     }
@@ -533,6 +573,7 @@ def landing(source, lang, data, version=None, is_alias=False):
                 attrs[attribute] = re.sub(r"(^|,\s*)assets/", r"\1/assets/", attrs[attribute])
     assert head is not None
     head.children.append(Element("meta", [("http-equiv", "content-language"), ("content", lang)]))
+    head.children.append(Element("link", [("rel", "alternate"), ("type", "text/plain"), ("href", "/llms.txt"), ("title", "LLMs context")]))
     hero_lang = lang.lower()
     head.children.append(Element("link", [
         ("rel", "preload"), ("as", "image"), ("type", "image/webp"), ("fetchpriority", "high"),
@@ -1161,10 +1202,65 @@ def validate_localized_pages(output, data):
         check_group(lambda l, n=notice["id"]: notice_path(n, l), ordered)
 
 
+def write_llms_full(output, llms_text):
+    """Generate dist/llms-full.txt with consolidated feature details, pricing, and recent release notes."""
+    sections = [llms_text.strip()]
+    sections.append(
+        "## Pricing & Plan Limits (Reference)\n\n"
+        "SOMEWHERE is free to download on the App Store and Google Play. Optional SOMEWHERE PRO subscriptions unlock higher limits, ad removal, and extra features. Prices vary by store, country, and currency.\n\n"
+        "- Reference Monthly Price: ₩3,900 (KRW) / $2.59 (USD)\n"
+        "- Reference Annual Price: ₩29,000 (KRW) / $19.99 (USD)\n"
+        "- Free Trial: 7-day free trial (when no seasonal event is active)\n\n"
+        "| Feature | Free | SOMEWHERE PRO |\n"
+        "| --- | --- | --- |\n"
+        "| Trips | 5 | 300 |\n"
+        "| Friends invited per trip | 2 | 50 |\n"
+        "| Saved places | 16 | 200 |\n"
+        "| Trip photos | 3 | 10 |\n"
+        "| Spot photos | 4 | 8 |\n"
+        "| Shared tickets / vouchers | 4 | 100 |\n"
+        "| Private tickets / vouchers | Not available | 100 |\n"
+        "| Expense / shared-fund photos | None | 1 per item |\n"
+        "| AI credits | 10 sign-up bonus + 10 per rewarded ad (up to 30/day UTC) | 300 every Monday at 00:00 UTC (non-rollover) |\n"
+        "| CSV expense export | Not available | Included |\n"
+        "| Live Activities / Live Updates / Now bar | Not available | Included (supported devices) |\n"
+        "| General ads | Shown (banner / rewarded) | Removed (affiliate links may appear) |\n"
+    )
+    sections.append("## Detailed Feature Reference (English)")
+    for slug in FEATURE_PAGES:
+        src = (ROOT / "features" / slug / "en.html").read_text()
+        title_m = re.search(r"<title>(.*?)</title>", src, re.S)
+        main_m = re.search(r"<main\b[^>]*>(.*?)</main>", src, re.S)
+        if not main_m:
+            continue
+        body = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "", main_m[1], flags=re.S | re.I)
+        body = re.sub(r"</(h[1-6]|p|li|tr|div|section)>", "\n", body, flags=re.I)
+        body = re.sub(r"<br\s*/?>", "\n", body, flags=re.I)
+        plain_body = html.unescape(re.sub(r"<[^>]+>", " ", body))
+        lines = [" ".join(line.split()) for line in plain_body.splitlines()]
+        compact = "\n".join(line for line in lines if line)
+        heading = text(title_m[1]) if title_m else slug
+        sections.append(f"### {heading}\nURL: {ORIGIN + feature_path(slug, 'en')}\n\n{compact}")
+
+    releases_path = output / "whats-new/releases.json"
+    if releases_path.is_file():
+        releases = json.loads(releases_path.read_text()).get("releases", [])[:5]
+        if releases:
+            rel_lines = ["## Recent Releases"]
+            for rel in releases:
+                rel_lines.append(f"\n### v{rel['version']} ({rel['date']})")
+                for item in rel.get("items", []):
+                    rel_lines.append(f"- {item.get('en') or next(iter(item.values()))}")
+            sections.append("\n".join(rel_lines))
+
+    (output / "llms-full.txt").write_text("\n\n".join(sections) + "\n")
+
+
 def validate_llms(output):
     """Every site URL listed in dist/llms.txt resolves to a served page."""
     for url in re.findall(r"\((" + re.escape(ORIGIN) + r"/[^)]*)\)", (output / "llms.txt").read_text()):
         assert served(output, url[len(ORIGIN):]), f"llms.txt URL is not served: {url}"
+    assert (output / "llms-full.txt").is_file(), "Missing dist/llms-full.txt"
 
 
 def served(output, href):
@@ -1291,6 +1387,7 @@ def main():
     assert marker in llms_base, "llms.txt must contain an Optional section"
     llms = llms_base.replace(marker, "\n" + localized_index + marker, 1)
     (output / "llms.txt").write_text(llms)
+    write_llms_full(output, llms)
     stamp_asset_versions(output)
     validate(output, data)
     print(f"Built {len(data['languages'])} static landing languages and {len(entries)} sitemap URLs in dist/")
