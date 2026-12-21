@@ -559,8 +559,8 @@ def build_content_pages(output, data, *, feature_pages, feature_languages, featu
     bilingual = ["ko", "en"]
     for slug, builder, meta, inc_app in [
         ("pricing", _build_pricing_body, {
-            "ko": ("요금 및 SOMEWHERE PRO — SOMEWHERE", "SOMEWHERE 무료 플랜과 SOMEWHERE PRO의 기준 요금(월 ₩3,900 · 연 ₩29,000), 7일 무료 체험, 기능별 한도 비교와 AI 크레딧 기준을 확인해 보세요"),
-            "en": ("Pricing & SOMEWHERE PRO — SOMEWHERE", "Compare SOMEWHERE Free vs SOMEWHERE PRO limits, reference prices ($2.59/mo, $19.99/yr, ₩3,900/mo, ₩29,000/yr), 7-day trial, and AI credit usage."),
+            "ko": ("요금 및 SOMEWHERE PRO", "SOMEWHERE 무료 플랜과 SOMEWHERE PRO의 기준 요금(월 ₩3,900 · 연 ₩29,000), 7일 무료 체험, 기능별 한도 비교와 AI 크레딧 기준을 확인해 보세요"),
+            "en": ("Pricing & SOMEWHERE PRO", "Compare SOMEWHERE Free vs SOMEWHERE PRO limits, reference prices ($2.59/mo, $19.99/yr, ₩3,900/mo, ₩29,000/yr), 7-day trial, and AI credit usage."),
         }, True),
         ("about", _build_about_body, {
             "ko": ("SOMEWHERE 소개 — NP", "여행 계획 앱 SOMEWHERE를 만드는 NP(엔피)의 소개, 핵심 원칙, 개인정보 보호 안내 및 사업자 정보를 확인해 보세요"),
@@ -579,11 +579,11 @@ def build_content_pages(output, data, *, feature_pages, feature_languages, featu
     # 3. Comparison pages (balanced, table-first)
     for slug, builder, langs, meta in [
         ("compare/wanderlog", _build_compare_wanderlog, ["ko", "en"], {
-            "ko": ("SOMEWHERE vs Wanderlog 비교 — SOMEWHERE", "SOMEWHERE와 Wanderlog의 플랫폼, 다국어, AI 일정 편집, 지도 동선, 경비 정산, 바우처 기능을 사실 기준으로 비교해 보세요"),
+            "ko": ("SOMEWHERE vs Wanderlog 비교", "SOMEWHERE와 Wanderlog의 플랫폼, 다국어, AI 일정 편집, 지도 동선, 경비 정산, 바우처 기능을 사실 기준으로 비교해 보세요"),
             "en": ("SOMEWHERE vs Wanderlog — Honest Feature Comparison", "Compare SOMEWHERE and Wanderlog side by side across platforms, AI planning, Google Maps routes, batch AI receipt scanning, and pricing."),
         }),
         ("compare/spreadsheets", _build_compare_spreadsheets, ["ko", "en"], {
-            "ko": ("SOMEWHERE vs 구글 지도·엑셀·정산 앱 조합 — SOMEWHERE", "구글 지도, 엑셀, 정산 앱을 따로 쓰는 방식과 SOMEWHERE 하나로 여행을 관리하는 방식을 한눈에 비교해 보세요"),
+            "ko": ("SOMEWHERE vs 구글 지도·엑셀·정산 앱 조합", "구글 지도, 엑셀, 정산 앱을 따로 쓰는 방식과 SOMEWHERE 하나로 여행을 관리하는 방식을 한눈에 비교해 보세요"),
             "en": ("SOMEWHERE vs Google Maps, Spreadsheets & Splitwise", "Compare juggling Google Maps lists, spreadsheets, and Splitwise against managing itineraries, routes, expenses, and vouchers in SOMEWHERE."),
         }),
     ]:
