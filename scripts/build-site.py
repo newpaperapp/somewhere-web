@@ -1152,6 +1152,8 @@ def validate(output, data):
     assert next(n for n in ko_nodes if n.tag == "html").attrs["lang"] == "ko"
     assert [n.attrs["href"] for n in ko_nodes if n.tag == "link" and n.attrs.get("rel") == "canonical"] == [ORIGIN + "/"]
     assert [n.attrs["value"] for n in ko_nodes if n.tag == "option" and "selected" in n.attrs] == ["ko"]
+    ko_robots = [n.attrs.get("content", "") for n in ko_nodes if n.tag == "meta" and n.attrs.get("name") == "robots"]
+    assert ko_robots == ["noindex, follow"], f"Unexpected /ko/ robots meta: {ko_robots}"
     for name in ["CNAME", ".nojekyll", "robots.txt", "favicon.ico", "apple-touch-icon.png", ".well-known/apple-app-site-association", ".well-known/assetlinks.json", "join/index.html", "privacy/index.html", "terms/index.html", "assets/fonts/PretendardVariable.woff2"]:
         assert (ROOT / name).read_bytes() == (output / name).read_bytes(), f"Changed protected entry point: {name}"
     assert (output / "assets/img/favicon-96x96.png").is_file(), "Missing 96x96 raster favicon"
@@ -1206,6 +1208,9 @@ def validate_localized_pages(output, data):
     check_group(whats_new_path, data["languages"])
     check_group(notices_path, data["languages"])
     check_group(import_place_path, IMPORT_PLACE_LANGUAGES)
+    check_group(lambda l: home_path(l) + "features/", FEATURE_LANGUAGES)
+    for slug in ["pricing", "about", "contact", "compare/wanderlog", "compare/spreadsheets"]:
+        check_group(lambda l, s=slug: home_path(l) + f"{s}/", ["ko", "en"])
     for notice in json.loads((output / "notices/notices.json").read_text())["notices"]:
         ordered = [l for l in data["languages"] if l in notice["title"]]
         check_group(lambda l, n=notice["id"]: notice_path(n, l), ordered)

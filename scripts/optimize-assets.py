@@ -126,6 +126,9 @@ def collect_lang_text(data, languages, include_guides=False):
     if include_guides:
         chunks.append(plain_html((ROOT / "import-trip.html").read_text()))
         chunks.append(plain_html((ROOT / "404.html").read_text()))
+        content_pages_py = ROOT / "scripts/content_pages.py"
+        if content_pages_py.is_file():
+            chunks.append(content_pages_py.read_text())
         for lang in languages:
             if lang in IMPORT_PLACE_COPY:
                 chunks.append(plain_html(" ".join(IMPORT_PLACE_COPY[lang].values())))
@@ -136,6 +139,8 @@ def main():
     icons_only = "--icons-only" in sys.argv
     fonts_only = "--fonts-only" in sys.argv
     report_path = ROOT / "assets/optimized-assets.json"
+    if fonts_only:
+        assert report_path.is_file(), "assets/optimized-assets.json is required for --fonts-only"
     existing_report = json.loads(report_path.read_text()) if report_path.is_file() else {}
     icons = existing_report.get("icons", []) if fonts_only else generate_icons()
     if icons_only:

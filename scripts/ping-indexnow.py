@@ -21,6 +21,9 @@ def main():
     if not key:
         print("INDEXNOW_KEY not set; skipping IndexNow ping.")
         return 0
+    if not re.fullmatch(r"[A-Za-z0-9-]{8,128}", key):
+        print("INDEXNOW_KEY must be 8-128 alphanumeric or hyphen characters.", file=sys.stderr)
+        return 1
 
     sitemap = ROOT / "dist/sitemap.xml"
     if not sitemap.is_file():
@@ -28,6 +31,9 @@ def main():
         return 1
 
     urls = re.findall(r"<loc>([^<]+)</loc>", sitemap.read_text())
+    if not urls:
+        print("No URLs found in dist/sitemap.xml.", file=sys.stderr)
+        return 1
     payload = {
         "host": HOST,
         "key": key,
