@@ -1031,13 +1031,13 @@
       },
       {
         "output": "assets/fonts/subsets/Pretendard-ko-pages.woff2",
-        "bytes": 49744,
-        "codepointCount": 237
+        "bytes": 65104,
+        "codepointCount": 311
       },
       {
         "output": "assets/fonts/subsets/Pretendard-cjk-common.woff2",
-        "bytes": 24120,
-        "codepointCount": 102
+        "bytes": 10212,
+        "codepointCount": 33
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-00.woff2",
@@ -1061,47 +1061,47 @@
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-04.woff2",
-        "bytes": 17120,
+        "bytes": 16724,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-05.woff2",
-        "bytes": 64532,
+        "bytes": 65860,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-06.woff2",
-        "bytes": 73052,
+        "bytes": 72876,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-07.woff2",
-        "bytes": 37944,
+        "bytes": 38252,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-08.woff2",
-        "bytes": 51480,
+        "bytes": 51148,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-09.woff2",
-        "bytes": 55748,
+        "bytes": 55948,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-10.woff2",
-        "bytes": 60580,
+        "bytes": 60408,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-11.woff2",
-        "bytes": 57736,
+        "bytes": 57708,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-12.woff2",
-        "bytes": 49540,
+        "bytes": 49400,
         "codepointCount": 256
       },
       {
@@ -1111,193 +1111,193 @@
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-14.woff2",
-        "bytes": 50956,
+        "bytes": 50920,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-15.woff2",
-        "bytes": 49460,
+        "bytes": 49840,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-16.woff2",
-        "bytes": 50064,
+        "bytes": 50172,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-17.woff2",
-        "bytes": 54564,
+        "bytes": 54404,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-18.woff2",
-        "bytes": 50724,
+        "bytes": 50848,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-19.woff2",
-        "bytes": 49828,
+        "bytes": 50300,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-20.woff2",
-        "bytes": 44020,
+        "bytes": 43444,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-21.woff2",
-        "bytes": 49180,
+        "bytes": 49128,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-22.woff2",
-        "bytes": 45660,
+        "bytes": 45572,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-23.woff2",
-        "bytes": 49152,
+        "bytes": 49420,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-24.woff2",
-        "bytes": 48160,
+        "bytes": 47880,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-25.woff2",
-        "bytes": 44844,
+        "bytes": 44644,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-26.woff2",
-        "bytes": 50864,
+        "bytes": 51404,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-27.woff2",
-        "bytes": 50904,
+        "bytes": 51432,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-28.woff2",
-        "bytes": 55620,
+        "bytes": 55608,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-29.woff2",
-        "bytes": 53468,
+        "bytes": 53140,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-30.woff2",
-        "bytes": 57640,
+        "bytes": 57708,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-31.woff2",
-        "bytes": 53880,
+        "bytes": 53192,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-32.woff2",
-        "bytes": 63344,
+        "bytes": 62936,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-33.woff2",
-        "bytes": 53108,
+        "bytes": 52924,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-34.woff2",
-        "bytes": 59768,
+        "bytes": 59800,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-35.woff2",
-        "bytes": 57068,
+        "bytes": 56488,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-36.woff2",
-        "bytes": 57788,
+        "bytes": 58404,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-37.woff2",
-        "bytes": 61708,
+        "bytes": 61324,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-38.woff2",
-        "bytes": 56684,
+        "bytes": 56476,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-39.woff2",
-        "bytes": 53632,
+        "bytes": 53728,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-40.woff2",
-        "bytes": 49236,
+        "bytes": 49784,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-41.woff2",
-        "bytes": 56552,
+        "bytes": 56408,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-42.woff2",
-        "bytes": 48368,
+        "bytes": 47760,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-43.woff2",
-        "bytes": 51084,
+        "bytes": 50776,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-44.woff2",
-        "bytes": 49064,
+        "bytes": 49228,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-45.woff2",
-        "bytes": 48904,
+        "bytes": 48728,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-46.woff2",
-        "bytes": 51988,
+        "bytes": 52704,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-47.woff2",
-        "bytes": 61108,
+        "bytes": 61852,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-48.woff2",
-        "bytes": 55400,
+        "bytes": 54672,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-49.woff2",
-        "bytes": 61300,
+        "bytes": 60988,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-50.woff2",
-        "bytes": 98084,
+        "bytes": 94908,
         "codepointCount": 256
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-51.woff2",
-        "bytes": 22908,
-        "codepointCount": 49
+        "bytes": 22892,
+        "codepointCount": 44
       }
     ]
   }

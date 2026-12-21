@@ -129,6 +129,9 @@ def collect_lang_text(data, languages, include_guides=False):
         content_pages_py = ROOT / "scripts/content_pages.py"
         if content_pages_py.is_file():
             chunks.append(content_pages_py.read_text())
+        content_i18n_py = ROOT / "scripts/content_i18n.py"
+        if content_i18n_py.is_file():
+            chunks.append(content_i18n_py.read_text())
         for lang in languages:
             if lang in IMPORT_PLACE_COPY:
                 chunks.append(plain_html(" ".join(IMPORT_PLACE_COPY[lang].values())))
