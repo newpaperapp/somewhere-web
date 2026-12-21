@@ -6,6 +6,15 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 
 from site_common import ORIGIN, ROOT, home_path
+from content_i18n import (
+    ABOUT_COPY,
+    ALL_LANGS,
+    COMPARE_SHEETS_COPY,
+    COMPARE_WANDERLOG_COPY,
+    CONTACT_COPY,
+    PRICING_COPY,
+    UI_LABELS,
+)
 
 CONTENT_LASTMOD = "2026-12-22"
 
@@ -21,10 +30,10 @@ FEATURE_HUB_COPY = {
 }
 
 SITE_PAGE_LABELS = {
-    "features": {"ko": "기능 전체 보기", "en": "All features", "ja": "機能一覧", "zh-CN": "全部功能", "zh-TW": "全部功能", "fr": "Fonctionnalités", "de": "Funktionen", "es": "Funciones"},
-    "pricing": {"ko": "요금 및 PRO", "en": "Pricing & PRO"},
-    "about": {"ko": "소개", "en": "About"},
-    "contact": {"ko": "문의", "en": "Contact"},
+    "features": {l: UI_LABELS[l]["all_features"] for l in ALL_LANGS},
+    "pricing": {l: UI_LABELS[l]["pricing"] for l in ALL_LANGS},
+    "about": {l: UI_LABELS[l]["about"] for l in ALL_LANGS},
+    "contact": {l: UI_LABELS[l]["contact"] for l in ALL_LANGS},
 }
 
 PRICING_MD = """# SOMEWHERE Pricing & Plan Limits
@@ -137,22 +146,16 @@ def _build_features_hub_body(lang, feature_pages, feature_path_fn, breadcrumb_la
             f'<h2 class="content-card__title">{html.escape(t_text)}</h2>'
             f'<p class="content-card__desc">{html.escape(d_text)}</p></a>'
         )
+    u = UI_LABELS[lang]
+    hp = home_path(lang)
     extra_links = (
-        '<div class="content-inline-links">'
-        '<a href="/pricing/">요금 및 PRO →</a>'
-        '<a href="/compare/wanderlog/">SOMEWHERE vs Wanderlog →</a>'
-        '<a href="/compare/spreadsheets/">SOMEWHERE vs 엑셀·스프레드시트 →</a>'
-        '<a href="/about/">SOMEWHERE 소개 →</a>'
-        '<a href="/contact/">문의 →</a>'
-        '</div>'
-        if lang == "ko"
-        else '<div class="content-inline-links">'
-             '<a href="/en/pricing/">Pricing &amp; PRO →</a>'
-             '<a href="/en/compare/wanderlog/">SOMEWHERE vs Wanderlog →</a>'
-             '<a href="/en/compare/spreadsheets/">SOMEWHERE vs Spreadsheets &amp; Splitwise →</a>'
-             '<a href="/en/about/">About SOMEWHERE →</a>'
-             '<a href="/en/contact/">Contact →</a>'
-             '</div>'
+        f'<div class="content-inline-links">'
+        f'<a href="{hp}pricing/">{html.escape(u["pricing"])} →</a>'
+        f'<a href="{hp}compare/wanderlog/">{html.escape(u["wanderlog_link"])} →</a>'
+        f'<a href="{hp}compare/spreadsheets/">{html.escape(u["sheets_link"])} →</a>'
+        f'<a href="{hp}about/">{html.escape(u["about"])} →</a>'
+        f'<a href="{hp}contact/">{html.escape(u["contact"])} →</a>'
+        f'</div>'
     )
     return (
         f'<main id="main-content" class="container"><div class="content-page">'
@@ -167,6 +170,26 @@ def _build_features_hub_body(lang, feature_pages, feature_path_fn, breadcrumb_la
 
 
 def _build_pricing_body(lang, breadcrumb_label):
+    if lang in PRICING_COPY:
+        c = PRICING_COPY[lang]
+        u = UI_LABELS[lang]
+        hp = home_path(lang)
+        credits_html = "".join(f"<li>{html.escape(item)}</li>" for item in c["credits"])
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(hp, breadcrumb_label, c["heading"])}'
+            f'<h1>{html.escape(c["heading"])}</h1>'
+            f'<p class="content-lead">{html.escape(c["lead"])}</p>'
+            f'<div class="content-summary"><strong>{html.escape(c["summary_label"])}</strong>'
+            f'<p>{c["summary_html"]}</p></div>'
+            f'<h2>{html.escape(c["table_heading"])}</h2>'
+            + _compare_table(c["headers"], c["rows"])
+            + f'<h2>{html.escape(c["credit_heading"])}</h2><ul>{credits_html}</ul>'
+            f'<p class="content-note">{c["note_html"]}</p>'
+            f'<div class="content-inline-links"><a href="{hp}features/">{html.escape(u["all_features"])} →</a><a href="{hp}about/">{html.escape(u["about"])} →</a><a href="{hp}contact/">{html.escape(u["contact"])} →</a></div>'
+            f'<p class="content-meta">{html.escape(u["updated"])}: {CONTENT_LASTMOD}</p>'
+            f'</div></main>'
+        )
     if lang == "ko":
         heading = "요금 및 SOMEWHERE PRO"
         return (
@@ -215,6 +238,35 @@ def _build_pricing_body(lang, breadcrumb_label):
 
 
 def _build_about_body(lang, breadcrumb_label):
+    if lang in ABOUT_COPY:
+        c = ABOUT_COPY[lang]
+        u = UI_LABELS[lang]
+        hp = home_path(lang)
+        principles_html = "".join(f"<li>{html.escape(p)}</li>" for p in c["principles"])
+        company_rows = "".join(f"<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>" for k, v in c["company_rows"])
+        company_rows += '<tr><th>Email</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></td></tr>'
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(hp, breadcrumb_label, c["heading"])}'
+            f'<h1>{html.escape(c["heading"])}</h1>'
+            f'<p class="content-lead">{html.escape(c["lead"])}</p>'
+            f'<div class="content-summary"><strong>{html.escape(c["summary_label"])}</strong>'
+            f'<p>{c["summary_html"]}</p></div>'
+            f'<h2>{html.escape(c["principles_heading"])}</h2><ul>{principles_html}</ul>'
+            f'<h2>{html.escape(c["privacy_heading"])}</h2><p>{html.escape(c["privacy_text"])}</p>'
+            f'<div class="content-inline-links">'
+            f'<a href="/us/privacy.html">{html.escape(u["privacy_us"])}</a>'
+            f'<a href="/eu/privacy.html">{html.escape(u["privacy_eu"])}</a>'
+            f'<a href="/eu/terms.html">{html.escape(u["terms_eu"])}</a>'
+            f'<a href="/ja/privacy.html">{html.escape(u["privacy_ja"])}</a>'
+            f'<a href="/privacy.html">{html.escape(u["privacy_kr"])}</a>'
+            f'</div>'
+            f'<h2>{html.escape(c["company_heading"])}</h2>'
+            f'<div class="content-table-wrap"><table class="content-table"><tbody>{company_rows}</tbody></table></div>'
+            f'<div class="content-inline-links"><a href="{hp}features/">{html.escape(u["all_features"])} →</a><a href="{hp}pricing/">{html.escape(u["pricing"])} →</a><a href="{hp}contact/">{html.escape(u["contact"])} →</a></div>'
+            f'<p class="content-meta">{html.escape(u["updated"])}: {CONTENT_LASTMOD}</p>'
+            f'</div></main>'
+        )
     if lang == "ko":
         heading = "SOMEWHERE 소개"
         return (
@@ -292,6 +344,35 @@ def _build_about_body(lang, breadcrumb_label):
 
 
 def _build_contact_body(lang, breadcrumb_label):
+    if lang in CONTACT_COPY:
+        c = CONTACT_COPY[lang]
+        u = UI_LABELS[lang]
+        hp = home_path(lang)
+        lh = c["legal_headers"]
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(hp, breadcrumb_label, c["heading"])}'
+            f'<h1>{html.escape(c["heading"])}</h1>'
+            f'<p class="content-lead">{html.escape(c["lead"])}</p>'
+            f'<div class="content-card-grid">'
+            f'<div class="content-card"><h2 class="content-card__title">{html.escape(c["support_title"])}</h2>'
+            f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />{html.escape(c["support_desc"])}</p></div>'
+            f'<div class="content-card"><h2 class="content-card__title">{html.escape(c["biz_title"])}</h2>'
+            f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />{html.escape(c["biz_desc"])}</p></div>'
+            f'</div>'
+            f'<h2>{html.escape(c["dsa_heading"])}</h2><p>{c["dsa_html"]}</p>'
+            f'<h2>{html.escape(c["legal_heading"])}</h2>'
+            f'<div class="content-table-wrap"><table class="content-table"><thead><tr><th>{html.escape(lh[0])}</th><th>{html.escape(lh[1])}</th><th>{html.escape(lh[2])}</th></tr></thead><tbody>'
+            f'<tr><td>Republic of Korea</td><td><a href="/privacy.html">Privacy Policy</a></td><td><a href="/terms.html">Terms of Service</a></td></tr>'
+            f'<tr><td>United States</td><td><a href="/us/privacy.html">U.S. Privacy Notice</a></td><td><a href="/us/terms.html">U.S. Terms of Service</a></td></tr>'
+            f'<tr><td>Japan</td><td><a href="/ja/privacy.html">Privacy Policy</a></td><td><a href="/ja/terms.html">Terms of Service</a> · <a href="/ja/commercial-transactions.html">Commercial Transactions Disclosure</a></td></tr>'
+            f'<tr><td>European Union (EN)</td><td><a href="/eu/privacy.html">EU Privacy Policy</a></td><td><a href="/eu/terms.html">EU Terms of Service</a></td></tr>'
+            f'<tr><td>EU (FR / DE / ES)</td><td><a href="/eu/fr/privacy.html">FR</a> · <a href="/eu/de/privacy.html">DE</a> · <a href="/eu/es/privacy.html">ES</a></td><td><a href="/eu/fr/terms.html">FR</a> · <a href="/eu/de/terms.html">DE</a> · <a href="/eu/es/terms.html">ES</a></td></tr>'
+            f'</tbody></table></div>'
+            f'<div class="content-inline-links"><a href="{hp}features/">{html.escape(u["all_features"])} →</a><a href="{hp}pricing/">{html.escape(u["pricing"])} →</a><a href="{hp}about/">{html.escape(u["about"])} →</a></div>'
+            f'<p class="content-meta">{html.escape(u["updated"])}: {CONTENT_LASTMOD}</p>'
+            f'</div></main>'
+        )
     if lang == "ko":
         heading = "문의하기"
         return (
@@ -377,6 +458,23 @@ def _compare_table(headers, rows):
 
 
 def _build_compare_wanderlog(lang, breadcrumb_label):
+    if lang in COMPARE_WANDERLOG_COPY:
+        c = COMPARE_WANDERLOG_COPY[lang]
+        u = UI_LABELS[lang]
+        hp = home_path(lang)
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(hp, breadcrumb_label, c["heading"])}'
+            f'<h1>{html.escape(c["heading"])}</h1>'
+            f'<p class="content-lead">{html.escape(c["lead"])}</p>'
+            f'<div class="content-summary"><strong>{html.escape(c["summary_label"])}</strong>'
+            f'<p>{c["summary_html"]}</p></div>'
+            f'<h2>{html.escape(c["table_heading"])}</h2>'
+            + _compare_table(c["headers"], c["rows"])
+            + f'<div class="content-inline-links"><a href="{hp}features/">{html.escape(u["all_features"])} →</a><a href="{hp}pricing/">{html.escape(u["pricing"])} →</a><a href="{hp}features/expense/">{html.escape(u["expense"])} →</a><a href="{hp}features/map/">{html.escape(u["map"])} →</a></div>'
+            f'<p class="content-meta">{html.escape(u["updated"])}: {CONTENT_LASTMOD}</p>'
+            f'</div></main>'
+        )
     if lang == "ko":
         heading = "SOMEWHERE vs Wanderlog 비교"
         return (
@@ -453,6 +551,23 @@ def _build_compare_wanderlog(lang, breadcrumb_label):
 
 
 def _build_compare_spreadsheets(lang, breadcrumb_label):
+    if lang in COMPARE_SHEETS_COPY:
+        c = COMPARE_SHEETS_COPY[lang]
+        u = UI_LABELS[lang]
+        hp = home_path(lang)
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(hp, breadcrumb_label, c["heading"])}'
+            f'<h1>{html.escape(c["heading"])}</h1>'
+            f'<p class="content-lead">{html.escape(c["lead"])}</p>'
+            f'<div class="content-summary"><strong>{html.escape(c["summary_label"])}</strong>'
+            f'<p>{c["summary_html"]}</p></div>'
+            f'<h2>{html.escape(c["table_heading"])}</h2>'
+            + _compare_table(c["headers"], c["rows"])
+            + f'<div class="content-inline-links"><a href="{hp}features/">{html.escape(u["all_features"])} →</a><a href="{hp}pricing/">{html.escape(u["pricing"])} →</a><a href="{hp}features/expense/">{html.escape(u["expense"])} →</a><a href="{hp}features/vouchers/">{html.escape(u["vouchers"])} →</a></div>'
+            f'<p class="content-meta">{html.escape(u["updated"])}: {CONTENT_LASTMOD}</p>'
+            f'</div></main>'
+        )
     if lang == "ko":
         heading = "SOMEWHERE vs 구글 지도 + 엑셀 + 정산 앱 조합"
         return (
@@ -555,42 +670,46 @@ def build_content_pages(output, data, *, feature_pages, feature_languages, featu
         body = _build_features_hub_body(lang, feature_pages, feature_path_fn, breadcrumb_labels[lang])
         write_page(hub_path(lang), lang, title, desc, body, feature_languages, hub_path, include_app=True)
 
-    # 2. Pricing, About, Contact (ko + en)
-    bilingual = ["ko", "en"]
+    # 2. Pricing, About, Contact (all 8 languages)
     for slug, builder, meta, inc_app in [
         ("pricing", _build_pricing_body, {
             "ko": ("요금 및 SOMEWHERE PRO", "SOMEWHERE 무료 플랜과 SOMEWHERE PRO의 기준 요금(월 ₩3,900 · 연 ₩29,000), 7일 무료 체험, 기능별 한도 비교와 AI 크레딧 기준을 확인해 보세요"),
             "en": ("Pricing & SOMEWHERE PRO", "Compare SOMEWHERE Free vs SOMEWHERE PRO limits, reference prices ($2.59/mo, $19.99/yr, ₩3,900/mo, ₩29,000/yr), 7-day trial, and AI credit usage."),
+            **{l: (PRICING_COPY[l]["title"], PRICING_COPY[l]["desc"]) for l in PRICING_COPY},
         }, True),
         ("about", _build_about_body, {
             "ko": ("SOMEWHERE 소개 — NP", "여행 계획 앱 SOMEWHERE를 만드는 NP(엔피)의 소개, 핵심 원칙, 개인정보 보호 안내 및 사업자 정보를 확인해 보세요"),
             "en": ("About SOMEWHERE — NP", "Learn about NP, the team behind the SOMEWHERE travel planner app, our product principles, privacy transparency, and company details."),
+            **{l: (ABOUT_COPY[l]["title"], ABOUT_COPY[l]["desc"]) for l in ABOUT_COPY},
         }, False),
         ("contact", _build_contact_body, {
             "ko": ("문의하기 — SOMEWHERE", "SOMEWHERE 고객 지원 이메일, 사업자·제휴 문의, EU 콘텐츠 신고 양식 및 지역별 약관·개인정보처리방침 안내"),
             "en": ("Contact SOMEWHERE", "Contact SOMEWHERE customer support or business inquiries, submit EU DSA content reports, and browse regional privacy policies and terms."),
+            **{l: (CONTACT_COPY[l]["title"], CONTACT_COPY[l]["desc"]) for l in CONTACT_COPY},
         }, False),
     ]:
         p_for = lambda l, s=slug: home_path(l) + f"{s}/"
-        for lang in bilingual:
+        for lang in ALL_LANGS:
             title, desc = meta[lang]
-            write_page(p_for(lang), lang, title, desc, builder(lang, breadcrumb_labels[lang]), bilingual, p_for, include_app=inc_app)
+            write_page(p_for(lang), lang, title, desc, builder(lang, breadcrumb_labels[lang]), ALL_LANGS, p_for, include_app=inc_app)
 
-    # 3. Comparison pages (balanced, table-first)
-    for slug, builder, langs, meta in [
-        ("compare/wanderlog", _build_compare_wanderlog, ["ko", "en"], {
+    # 3. Comparison pages (all 8 languages, balanced, table-first)
+    for slug, builder, meta in [
+        ("compare/wanderlog", _build_compare_wanderlog, {
             "ko": ("SOMEWHERE vs Wanderlog 비교", "SOMEWHERE와 Wanderlog의 플랫폼, 다국어, AI 일정 편집, 지도 동선, 경비 정산, 바우처 기능을 사실 기준으로 비교해 보세요"),
             "en": ("SOMEWHERE vs Wanderlog — Honest Feature Comparison", "Compare SOMEWHERE and Wanderlog side by side across platforms, AI planning, Google Maps routes, batch AI receipt scanning, and pricing."),
+            **{l: (COMPARE_WANDERLOG_COPY[l]["title"], COMPARE_WANDERLOG_COPY[l]["desc"]) for l in COMPARE_WANDERLOG_COPY},
         }),
-        ("compare/spreadsheets", _build_compare_spreadsheets, ["ko", "en"], {
+        ("compare/spreadsheets", _build_compare_spreadsheets, {
             "ko": ("SOMEWHERE vs 구글 지도·엑셀·정산 앱 조합", "구글 지도, 엑셀, 정산 앱을 따로 쓰는 방식과 SOMEWHERE 하나로 여행을 관리하는 방식을 한눈에 비교해 보세요"),
             "en": ("SOMEWHERE vs Google Maps, Spreadsheets & Splitwise", "Compare juggling Google Maps lists, spreadsheets, and Splitwise against managing itineraries, routes, expenses, and vouchers in SOMEWHERE."),
+            **{l: (COMPARE_SHEETS_COPY[l]["title"], COMPARE_SHEETS_COPY[l]["desc"]) for l in COMPARE_SHEETS_COPY},
         }),
     ]:
         p_for = lambda l, s=slug: home_path(l) + f"{s}/"
-        for lang in langs:
+        for lang in ALL_LANGS:
             title, desc = meta[lang]
-            write_page(p_for(lang), lang, title, desc, builder(lang, breadcrumb_labels[lang]), langs, p_for, include_app=False)
+            write_page(p_for(lang), lang, title, desc, builder(lang, breadcrumb_labels[lang]), ALL_LANGS, p_for, include_app=False)
 
     # 4. Markdown pricing endpoint for AI agents
     (output / "pricing.md").write_text(PRICING_MD)

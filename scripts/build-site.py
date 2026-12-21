@@ -509,11 +509,10 @@ def landing(source, lang, data, version=None, is_alias=False):
             attrs["href"] = feature_path(attrs["data-feature-page"], lang)
         if "data-site-page" in attrs:
             page_slug = attrs["data-site-page"]
-            target_lang = lang if page_slug == "features" else ("ko" if lang == "ko" else "en")
-            attrs["href"] = home_path(target_lang) + f"{page_slug}/"
+            attrs["href"] = home_path(lang) + f"{page_slug}/"
             label_map = SITE_PAGE_LABELS.get(page_slug, {})
-            if lang in label_map or target_lang in label_map:
-                node.children = [html.escape(label_map.get(lang, label_map[target_lang]))]
+            if lang in label_map:
+                node.children = [html.escape(label_map[lang])]
         if "data-import-place" in attrs:
             attrs["href"] = import_place_path("ko" if lang == "ko" else "en")
         if attrs.get("data-store") in {"ios", "android"}:
@@ -1210,7 +1209,7 @@ def validate_localized_pages(output, data):
     check_group(import_place_path, IMPORT_PLACE_LANGUAGES)
     check_group(lambda l: home_path(l) + "features/", FEATURE_LANGUAGES)
     for slug in ["pricing", "about", "contact", "compare/wanderlog", "compare/spreadsheets"]:
-        check_group(lambda l, s=slug: home_path(l) + f"{s}/", ["ko", "en"])
+        check_group(lambda l, s=slug: home_path(l) + f"{s}/", FEATURE_LANGUAGES)
     for notice in json.loads((output / "notices/notices.json").read_text())["notices"]:
         ordered = [l for l in data["languages"] if l in notice["title"]]
         check_group(lambda l, n=notice["id"]: notice_path(n, l), ordered)
