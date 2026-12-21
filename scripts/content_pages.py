@@ -140,12 +140,17 @@ def _build_features_hub_body(lang, feature_pages, feature_path_fn, breadcrumb_la
     extra_links = (
         '<div class="content-inline-links">'
         '<a href="/pricing/">요금 및 PRO →</a>'
+        '<a href="/compare/wanderlog/">SOMEWHERE vs Wanderlog →</a>'
+        '<a href="/compare/triple/">SOMEWHERE vs 트리플 →</a>'
+        '<a href="/compare/spreadsheets/">SOMEWHERE vs 엑셀·스프레드시트 →</a>'
         '<a href="/about/">SOMEWHERE 소개 →</a>'
         '<a href="/contact/">문의 →</a>'
         '</div>'
         if lang == "ko"
         else '<div class="content-inline-links">'
              '<a href="/en/pricing/">Pricing &amp; PRO →</a>'
+             '<a href="/en/compare/wanderlog/">SOMEWHERE vs Wanderlog →</a>'
+             '<a href="/en/compare/spreadsheets/">SOMEWHERE vs Spreadsheets &amp; Splitwise →</a>'
              '<a href="/en/about/">About SOMEWHERE →</a>'
              '<a href="/en/contact/">Contact →</a>'
              '</div>'
@@ -363,6 +368,178 @@ def render_shell_page(shell, common_values, *, lang, path, title, description, m
     return re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], shell)
 
 
+def _compare_table(headers, rows):
+    thead = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
+    tbody = "".join(
+        "<tr>" + "".join(f"<td>{html.escape(cell)}</td>" for cell in row) + "</tr>"
+        for row in rows
+    )
+    return f'<div class="content-table-wrap"><table class="content-table"><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>'
+
+
+def _build_compare_wanderlog(lang, breadcrumb_label):
+    if lang == "ko":
+        heading = "SOMEWHERE vs Wanderlog 비교"
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+            f'<h1>{html.escape(heading)}</h1>'
+            f'<p class="content-lead">두 앱 모두 여행 일정과 지도 동선을 함께 관리하는 훌륭한 여행 플래너예요. 어떤 여행 스타일에 어느 앱이 더 잘 맞는지 사실 기준으로 비교해 드려요.</p>'
+            f'<div class="content-summary"><strong>한 줄 요약</strong>'
+            f'<p>데스크톱 웹에서 긴 로드트립을 편집하고 이메일 자동 연동을 원한다면 <strong>Wanderlog</strong>가 유리해요. 모바일·태블릿 중심으로 AI 일정 편집, 영수증 최대 10장 자동 입력, 50개 통화 정산, 한국어 UX와 비공개 바우처 관리를 한곳에 모으고 싶다면 <strong>SOMEWHERE</strong>가 잘 맞아요.</p></div>'
+            f'<h2>기능 비교</h2>'
+            + _compare_table(
+                ("항목", "SOMEWHERE", "Wanderlog"),
+                [
+                    ("플랫폼", "iOS, iPadOS, Android, macOS, visionOS", "iOS, Android, Web"),
+                    ("한국어 및 다국어", "한국어 포함 8개 언어 기본 지원", "영어 중심"),
+                    ("AI 일정 생성 및 수정", "AI 일정 생성 + 대화형 수정 (동선 정리·실내 교체)", "AI 어시스턴트 제공"),
+                    ("지도 및 동선", "구글 지도 기반 날짜별 동선, 장소·공개 목록 가져오기", "구글 지도 기반 동선, 경로 최적화 (유료)"),
+                    ("경비 기록 및 정산", "50개 통화(여행당 3개), 영수증 10장 AI 스캔, 개인 지출 분리, 공동 경비", "예산·비용 분할 지원"),
+                    ("준비물 및 바우처", "공유·개인 준비물, 바우처 사진·PDF 오프라인 저장, 비공개 티켓(PRO)", "체크리스트 및 예약 첨부"),
+                    ("기준 유료 요금", "월 ₩3,900 ($2.59) / 연 ₩29,000 ($19.99) — 스토어별 상이", "Pro 구독 별도 제공 (스토어별 상이)"),
+                ],
+            )
+            + '<h2>언제 SOMEWHERE를 고르면 좋을까요?</h2>'
+            '<ul>'
+            '<li>한국어 환경에서 친구와 iPhone·Android 상관없이 함께 여행을 계획하고 정산하고 싶을 때</li>'
+            '<li>영수증 여러 장을 한 번에 AI로 입력하고 개인 지출과 공동 경비를 분리해 정산하고 싶을 때</li>'
+            '<li>항공권·호텔·입장권 PDF를 오프라인으로 저장하거나 나만 보는 비공개 바우처를 관리하고 싶을 때</li>'
+            '</ul>'
+            '<h2>언제 Wanderlog를 고르면 좋을까요?</h2>'
+            '<ul>'
+            '<li>PC 웹 브라우저에서 넓은 화면으로 장거리 로드트립을 중심으로 편집하고 싶을 때</li>'
+            '<li>영어 중심의 여행 커뮤니티 가이드와 웹 기반 예약 연동 워크플로우가 필요할 때</li>'
+            '</ul>'
+            '<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/features/expense/">경비 정산 자세히 →</a><a href="/features/map/">동선 지도 자세히 →</a></div>'
+            f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
+            '</div></main>'
+        )
+    heading = "SOMEWHERE vs Wanderlog"
+    return (
+        f'<main id="main-content" class="container"><div class="content-page">'
+        f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+        f'<h1>{html.escape(heading)}</h1>'
+        f'<p class="content-lead">Both SOMEWHERE and Wanderlog help travelers organize itineraries and maps in one place. Here is a practical, side-by-side comparison so you can pick the workflow that fits your trip.</p>'
+        f'<div class="content-summary"><strong>Quick take</strong>'
+        f'<p>Choose <strong>Wanderlog</strong> if you prefer editing trips primarily in a desktop web browser. Choose <strong>SOMEWHERE</strong> if you want a mobile- and tablet-first planner with chat-based AI itinerary editing, multi-receipt AI expense scanning (up to 10 photos at once), 50-currency settlement with private expenses, 8 built-in languages, and offline voucher PDFs.</p></div>'
+        f'<h2>Feature Comparison</h2>'
+        + _compare_table(
+            ("Feature", "SOMEWHERE", "Wanderlog"),
+            [
+                ("Platforms", "iOS, iPadOS, Android, macOS, visionOS", "iOS, Android, Web"),
+                ("Languages", "8 languages including English, Korean, Japanese, Chinese, French, German, Spanish", "English-first"),
+                ("AI planning & editing", "AI itinerary creation + conversational edits (indoor swaps, route cleanup)", "AI trip assistant"),
+                ("Maps & routes", "Day-by-day Google Maps routes, Google Maps place & public list import", "Google Maps routes & optimization (paid)"),
+                ("Expense splitting", "50 currencies (3 per trip), AI scan up to 10 receipts at once, private expenses, shared fund", "Budgeting & expense splitting"),
+                ("Packing & vouchers", "Shared & private packing lists, offline voucher PDFs/photos, private tickets (PRO)", "Checklists & reservation attachments"),
+                ("Reference Pro pricing", "$2.59/mo or $19.99/yr (₩3,900 / ₩29,000) — varies by store/region", "Pro tier offered separately (varies by region)"),
+            ],
+        )
+        + '<h2>When to choose SOMEWHERE</h2>'
+        '<ul>'
+        '<li>You plan trips on iPhone, iPad, or Android and want native side-by-side tablet/foldable layouts.</li>'
+        '<li>You split multi-currency group expenses and want batch AI receipt scanning plus private personal spending in the same trip.</li>'
+        '<li>You travel in multilingual groups across Korean, English, Japanese, Chinese, French, German, or Spanish.</li>'
+        '</ul>'
+        '<h2>When to choose Wanderlog</h2>'
+        '<ul>'
+        '<li>You want a full desktop web browser editor as your primary trip workspace.</li>'
+        '<li>You rely on English web guides and desktop-first road-trip planning workflows.</li>'
+        '</ul>'
+        '<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/features/expense/">Expense splitting →</a><a href="/en/features/map/">Route maps →</a></div>'
+        f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
+        '</div></main>'
+    )
+
+
+def _build_compare_triple(lang, breadcrumb_label):
+    heading = "SOMEWHERE vs 트리플(Triple) 비교"
+    return (
+        f'<main id="main-content" class="container"><div class="content-page">'
+        f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+        f'<h1>{html.escape(heading)}</h1>'
+        f'<p class="content-lead">트리플은 도시 가이드와 예약 연동에 강점이 있는 앱이에요. SOMEWHERE는 예약 대행 대신 일정·동선·경비 정산·준비물·바우처를 깔끔하게 정리하는 데 집중해요.</p>'
+        f'<div class="content-summary"><strong>한 줄 요약</strong>'
+        f'<p>항공·숙소·투어 예약과 도시별 매거진 가이드를 한 앱에서 보고 싶다면 <strong>트리플</strong>이 편해요. 예약은 원하는 곳에서 따로 하고, 나만의 일정·구글 지도 동선·영수증 AI 정산·오프라인 바우처를 광고 부담 없이 깔끔하게 관리하고 싶다면 <strong>SOMEWHERE</strong>가 잘 맞아요.</p></div>'
+        f'<h2>기능 비교</h2>'
+        + _compare_table(
+            ("항목", "SOMEWHERE", "트리플 (Triple)"),
+            [
+                ("핵심 성격", "순수 여행 계획·동선·정산·보관 앱", "여행 가이드·예약 플랫폼 + 일정 관리"),
+                ("AI 일정 생성 및 수정", "AI 일정 생성 + 대화형 수정 (비 오는 날 실내 교체·동선 정리)", "여행 코스 추천 기능 제공"),
+                ("지도 및 장소 가져오기", "구글 지도 기반 동선, 구글 지도 장소·공개 목록 가져오기", "도시별 자체 장소 DB 및 지도"),
+                ("경비 기록 및 정산", "50개 통화(여행당 3개), 영수증 최대 10장 AI 스캔, 개인 지출 분리, 공동 경비, CSV 내보내기(PRO)", "가계부·더치페이 기능 제공"),
+                ("바우처·준비물", "공유·개인 준비물, 사진·PDF 오프라인 저장, 비공개 티켓(PRO)", "자체 예약 내역 연동 중심"),
+                ("다국어·해외 친구 협업", "8개 언어 지원, iPhone·Android 교차 초대", "한국어 중심"),
+            ],
+        )
+        + '<h2>언제 SOMEWHERE를 고르면 좋을까요?</h2>'
+        '<ul>'
+        '<li>구글 지도에 저장해둔 장소와 공개 목록을 그대로 가져와 날짜별 동선을 짜고 싶을 때</li>'
+        '<li>영수증 여러 장을 AI로 한 번에 스캔하고 개인 지출을 제외한 정확한 정산 결과가 필요할 때</li>'
+        '<li>한국어뿐 아니라 일본어·영어 등 다른 언어를 쓰는 친구와 같은 여행을 편집하고 싶을 때</li>'
+        '</ul>'
+        '<h2>언제 트리플을 고르면 좋을까요?</h2>'
+        '<ul>'
+        '<li>도시별 관광·맛집 가이드와 항공·숙소·액티비티 예약을 한 앱 안에서 해결하고 싶을 때</li>'
+        '</ul>'
+        '<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/import-place">구글 지도 장소 가져오기 →</a></div>'
+        f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
+        '</div></main>'
+    )
+
+
+def _build_compare_spreadsheets(lang, breadcrumb_label):
+    if lang == "ko":
+        heading = "SOMEWHERE vs 구글 지도 + 엑셀 + 정산 앱 조합"
+        return (
+            f'<main id="main-content" class="container"><div class="content-page">'
+            f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+            f'<h1>{html.escape(heading)}</h1>'
+            f'<p class="content-lead">여행을 준비할 때 구글 지도, 엑셀·노션, 메모장, 정산 앱을 각각 열어두고 관리하는 분들이 많아요. 두 방식의 장단점을 정리해 드려요.</p>'
+            f'<div class="content-summary"><strong>한 줄 요약</strong>'
+            f'<p>완전히 자유로운 표 계산과 문서 레이아웃이 필요하다면 스프레드시트 조합이 유리해요. 여행 중 스마트폰에서 일정·지도·영수증 정산·준비물·티켓을 오프라인까지 한 번에 이어서 쓰고 싶다면 <strong>SOMEWHERE</strong>가 시간을 크게 아껴줘요.</p></div>'
+            f'<h2>방식 비교</h2>'
+            + _compare_table(
+                ("작업", "SOMEWHERE (단일 앱)", "지도 + 엑셀 + 정산 앱 조합"),
+                [
+                    ("일정 + 지도 동선", "일정에 넣으면 날짜별 번호·동선이 구글 지도에 즉시 표시", "엑셀에 적고 지도에 다시 핀을 찍어 관리"),
+                    ("구글 지도 저장 장소", "장소 링크·공개 목록을 여행으로 가져오기 지원", "직접 복사·붙여넣기"),
+                    ("다통화 경비 정산", "50개 통화 자동 환산 + 영수증 10장 AI 스캔 + 정산 결과 즉시 계산", "환율 수식 입력 + Splitwise 등에 중복 입력"),
+                    ("오프라인 티켓·준비물", "바우처 PDF/사진 오프라인 저장, 공유·개인 준비물 체크", "드라이브·카톡·메모장에 흩어져 검색 불편"),
+                    ("권한 관리", "친구별 일정·지출 편집 권한 개별 설정", "문서·폴더마다 각각 공유 설정"),
+                ],
+            )
+            + '<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/features/expense/">경비 정산 자세히 →</a><a href="/features/vouchers/">바우처 보관 자세히 →</a></div>'
+            f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
+            '</div></main>'
+        )
+    heading = "SOMEWHERE vs Google Maps + Spreadsheets + Splitwise"
+    return (
+        f'<main id="main-content" class="container"><div class="content-page">'
+        f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
+        f'<h1>{html.escape(heading)}</h1>'
+        f'<p class="content-lead">Many travelers still stitch together Google Maps lists, spreadsheets, Notes, and a separate expense splitter. Here is how that stack compares to keeping everything in SOMEWHERE.</p>'
+        f'<div class="content-summary"><strong>Quick take</strong>'
+        f'<p>Stick with spreadsheets if you need custom formulas and free-form document layouts. Switch to <strong>SOMEWHERE</strong> when you want your itinerary, daily route map, multi-currency expenses, packing lists, and offline vouchers synced in one mobile-friendly trip.</p></div>'
+        f'<h2>Workflow Comparison</h2>'
+        + _compare_table(
+            ("Task", "SOMEWHERE (one app)", "Maps + Spreadsheets + Splitwise"),
+            [
+                ("Itinerary & route map", "Stops appear numbered and connected on Google Maps automatically", "Maintain the schedule in a sheet and re-pin spots on a map"),
+                ("Google Maps lists", "Import places and public Google Maps lists into a trip", "Copy and paste links manually"),
+                ("Multi-currency expenses", "50 currencies, AI scan up to 10 receipts, instant settlement", "Manual FX formulas plus duplicate entry across apps"),
+                ("Vouchers & packing", "Offline PDFs/photos linked to itinerary stops; shared & private lists", "Scattered across Drive, email, chat, and Notes"),
+                ("Member permissions", "Per-friend itinerary and expense edit permissions", "Separate sharing settings in every tool"),
+            ],
+        )
+        + '<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/features/expense/">Expense splitting →</a><a href="/en/features/vouchers/">Vouchers &amp; tickets →</a></div>'
+        f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
+        '</div></main>'
+    )
+
+
 def build_content_pages(output, data, *, feature_pages, feature_languages, feature_path_fn,
                         common_shell_values_fn, alternates_fn, locale_alternates_fn,
                         organization_schema_fn, website_schema_fn, app_schema_fn, dump_schema_fn,
@@ -437,7 +614,26 @@ def build_content_pages(output, data, *, feature_pages, feature_languages, featu
             title, desc = meta[lang]
             write_page(p_for(lang), lang, title, desc, builder(lang, breadcrumb_labels[lang]), bilingual, p_for, include_app=inc_app)
 
-    # 3. Markdown pricing endpoint for AI agents
+    # 3. Comparison pages (balanced, table-first)
+    for slug, builder, langs, meta in [
+        ("compare/wanderlog", _build_compare_wanderlog, ["ko", "en"], {
+            "ko": ("SOMEWHERE vs Wanderlog 비교 — SOMEWHERE", "SOMEWHERE와 Wanderlog의 플랫폼, 다국어, AI 일정 편집, 지도 동선, 경비 정산, 바우처 기능을 사실 기준으로 비교해 보세요"),
+            "en": ("SOMEWHERE vs Wanderlog — Honest Feature Comparison", "Compare SOMEWHERE and Wanderlog side by side across platforms, AI planning, Google Maps routes, batch AI receipt scanning, and pricing."),
+        }),
+        ("compare/triple", _build_compare_triple, ["ko"], {
+            "ko": ("SOMEWHERE vs 트리플(Triple) 비교 — SOMEWHERE", "SOMEWHERE와 트리플의 AI 일정, 구글 지도 동선, 경비 정산, 바우처 관리 방식을 비교해 여행 스타일에 맞는 앱을 골라보세요"),
+        }),
+        ("compare/spreadsheets", _build_compare_spreadsheets, ["ko", "en"], {
+            "ko": ("SOMEWHERE vs 구글 지도·엑셀·정산 앱 조합 — SOMEWHERE", "구글 지도, 엑셀, 정산 앱을 따로 쓰는 방식과 SOMEWHERE 하나로 여행을 관리하는 방식을 한눈에 비교해 보세요"),
+            "en": ("SOMEWHERE vs Google Maps, Spreadsheets & Splitwise", "Compare juggling Google Maps lists, spreadsheets, and Splitwise against managing itineraries, routes, expenses, and vouchers in SOMEWHERE."),
+        }),
+    ]:
+        p_for = lambda l, s=slug: home_path(l) + f"{s}/"
+        for lang in langs:
+            title, desc = meta[lang]
+            write_page(p_for(lang), lang, title, desc, builder(lang, breadcrumb_labels[lang]), langs, p_for, include_app=False)
+
+    # 4. Markdown pricing endpoint for AI agents
     (output / "pricing.md").write_text(PRICING_MD)
     return sitemap
 
