@@ -350,6 +350,10 @@ def store_listings(config):
             "https://play.google.com/store/apps/details?id=" + play[1]]
 
 
+def visual_width(value):
+    return sum(2 if ord(ch) > 0x2E7F else 1 for ch in value)
+
+
 def clip_visual(value, max_units=155):
     """Truncate text by visual SERP width (CJK=2, Latin=1) so CJK snippets don't overflow."""
     units = 0
@@ -427,7 +431,7 @@ def app_schema(lang, data, version=None):
     return schema
 
 
-def landing(source, lang, data, version=None):
+def landing(source, lang, data, version=None, is_alias=False):
     document = Document(source)
     dictionary = data["translations"][lang]
     english = data["translations"]["en"]
@@ -505,6 +509,8 @@ def landing(source, lang, data, version=None):
                 attrs["content"] = url
             elif key == "og:locale":
                 attrs["content"] = LOCALES[lang]
+            elif key == "robots" and is_alias:
+                attrs["content"] = "noindex, follow"
         if node.tag == "link" and attrs.get("rel") == "canonical":
             attrs["href"] = url
         if node.tag == "script" and attrs.get("type") == "application/ld+json":
@@ -526,6 +532,7 @@ def landing(source, lang, data, version=None):
             if attribute in attrs:
                 attrs[attribute] = re.sub(r"(^|,\s*)assets/", r"\1/assets/", attrs[attribute])
     assert head is not None
+    head.children.append(Element("meta", [("http-equiv", "content-language"), ("content", lang)]))
     hero_lang = lang.lower()
     head.children.append(Element("link", [
         ("rel", "preload"), ("as", "image"), ("type", "image/webp"), ("fetchpriority", "high"),
@@ -808,8 +815,10 @@ def notices(output, data):
                     {"@type": "ListItem", "position": 2, "name": tr("notices.title"), "item": ORIGIN + notices_path(lang)},
                     {"@type": "ListItem", "position": 3, "name": notice["title"][lang], "item": url}]},
             ])
+            head_title = notice["title"][lang] if visual_width(notice["title"][lang]) > 55 else f'{notice["title"][lang]} — SOMEWHERE'
             write(path, lang, {
                 "title": html.escape(notice["title"][lang]),
+                "head_title": html.escape(head_title),
                 "og_type": "article",
                 "alternates": alts,
                 "locale_alternates": locale_alternates_html(lang, ordered),
@@ -866,6 +875,7 @@ def notices(output, data):
         ])
         write(path, lang, {
             "title": html.escape(tr("notices.title")),
+            "head_title": html.escape(f'{tr("notices.title")} — SOMEWHERE'),
             "og_type": "website",
             "alternates": list_alts,
             "locale_alternates": locale_alternates_html(lang, languages),
@@ -896,6 +906,11 @@ def import_place(output, data):
         schema = dump_schema([
             organization_schema(),
             website_schema(data),
+            {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": copy["title"],
+             "description": copy["description"], "inLanguage": lang, "dateModified": IMPORT_PLACE_LASTMOD,
+             "primaryImageOfPage": OG_IMAGE_SCHEMA,
+             "isPartOf": {"@id": ORIGIN + "/#website"}, "about": {"@id": ORIGIN + "/#app"},
+             "breadcrumb": {"@id": url + "#breadcrumb"}},
             {"@type": "HowTo", "@id": url + "#howto", "name": copy["title"],
              "description": copy["description"], "inLanguage": lang,
              "image": ORIGIN + "/assets/img/guide/google-maps/import-place-1.webp",
@@ -932,9 +947,10 @@ def import_place(output, data):
         target.write_text(rendered)
 
 
-def enrich_regional_legal_pages(output):
-    """Add Open Graph, Twitter Card, and explicit logo dimensions to regional legal HTML pages."""
-    legal_pages = [p for p in LEGAL_DOCUMENTS if "/" in p] + ["ja/commercial-transactions.html"]
+def enrich_regional_legal_pages(output, in_force=None):
+    """Add Open Graph, Twitter Card, content-language, JSON-LD, and logo dimensions to legal HTML pages."""
+    in_force = in_force or {}
+    legal_pages = list(LEGAL_DOCUMENTS) + ["ja/commercial-transactions.html"]
     for rel in legal_pages:
         page = output / rel
         content = page.read_text()
@@ -943,13 +959,17 @@ def enrich_regional_legal_pages(output):
             r'<img class="logo" src="\1" alt="" width="35" height="35" />',
             content,
         )
+        lang_match = re.search(r'<html[^>]+lang="([^"]+)"', content)
+        lang = lang_match[1] if lang_match else "en"
+        title = text(re.search(r"<title>(.*?)</title>", content, re.S)[1])
+        desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', content)[1])
+        canon = re.search(r'<link rel="canonical" href="([^"]*)"', content)[1]
+        insert = ""
+        if 'http-equiv="content-language"' not in content:
+            insert += f'\n    <meta http-equiv="content-language" content="{html.escape(lang, quote=True)}" />'
         if 'property="og:image"' not in content:
-            lang = re.search(r'<html[^>]+lang="([^"]+)"', content)[1]
-            title = text(re.search(r"<title>(.*?)</title>", content, re.S)[1])
-            desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', content)[1])
-            canon = re.search(r'<link rel="canonical" href="([^"]*)"', content)[1]
             locale = LOCALES.get(lang, "en_US")
-            social = (
+            insert += (
                 f'\n    <meta property="og:site_name" content="SOMEWHERE" />'
                 f'\n    <meta property="og:type" content="article" />'
                 f'\n    <meta property="og:url" content="{html.escape(canon, quote=True)}" />'
@@ -963,9 +983,30 @@ def enrich_regional_legal_pages(output):
                 f'\n    <meta name="twitter:card" content="summary_large_image" />'
                 f'\n    <meta name="twitter:title" content="{html.escape(title, quote=True)}" />'
                 f'\n    <meta name="twitter:description" content="{html.escape(desc, quote=True)}" />'
-                f'\n    <meta name="twitter:image" content="{ORIGIN}/assets/img/og-image.jpg" />\n  </head>'
+                f'\n    <meta name="twitter:image" content="{ORIGIN}/assets/img/og-image.jpg" />'
             )
-            content = content.replace("</head>", social, 1)
+        if 'type="application/ld+json"' not in content:
+            date_mod = in_force.get(rel, "2026-10-29")
+            webpage = {
+                "@type": "WebPage", "@id": canon + "#webpage", "url": canon,
+                "name": title, "description": desc, "inLanguage": lang,
+                "dateModified": date_mod,
+                "isPartOf": {"@id": ORIGIN + "/#website"},
+                "publisher": {"@id": ORIGIN + "/#organization"},
+                "breadcrumb": {"@id": canon + "#breadcrumb"},
+            }
+            home_lang = lang if lang in LOCALES else "en"
+            breadcrumb = {
+                "@type": "BreadcrumbList", "@id": canon + "#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "SOMEWHERE", "item": ORIGIN + home_path(home_lang)},
+                    {"@type": "ListItem", "position": 2, "name": title, "item": canon},
+                ],
+            }
+            schema = dump_schema([organization_schema(), webpage, breadcrumb])
+            insert += f'\n    <script type="application/ld+json">{schema}</script>'
+        if insert:
+            content = content.replace("</head>", insert + "\n  </head>", 1)
         page.write_text(content)
 
 
@@ -1213,7 +1254,7 @@ def main():
     # Keep / as the canonical Korean URL while serving the manually requested /ko/ path.
     ko_alias = output / "ko" / "index.html"
     ko_alias.parent.mkdir(parents=True, exist_ok=True)
-    ko_alias.write_text(landing(source, "ko", data, version=latest_version))
+    ko_alias.write_text(landing(source, "ko", data, version=latest_version, is_alias=True))
     for slug in FEATURE_PAGES:
         for lang in FEATURE_LANGUAGES:
             target = output / feature_path(slug, lang).lstrip("/") / "index.html"
@@ -1221,7 +1262,7 @@ def main():
             target.write_text(feature_page(slug, lang, data, version=latest_version))
     validate_legal()
     in_force = embed_legal(output, build_day())
-    enrich_regional_legal_pages(output)
+    enrich_regional_legal_pages(output, in_force)
     # Keep explicit content dates stable across rebuilds. Update these dates only
     # when the corresponding public content changes, never on every deployment.
     entries = [(ORIGIN + home_path(lang), LANDING_LASTMOD) for lang in data["languages"]]
