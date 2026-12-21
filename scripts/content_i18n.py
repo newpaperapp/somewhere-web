@@ -550,9 +550,9 @@ CONTACT_COPY = {
 
 COMPARE_WANDERLOG_COPY = {
     "ja": {
-        "title": "SOMEWHERE vs Wanderlog 比較",
+        "title": "SOMEWHERE vs Wanderlog 機能比較",
         "desc": "SOMEWHEREとWanderlogの対応端末、言語、AI旅程編集、Googleマップルート、割り勘精算、バウチャー管理を比較します",
-        "heading": "SOMEWHERE vs Wanderlog 比較",
+        "heading": "SOMEWHERE vs Wanderlog 機能比較",
         "lead": "どちらも旅程と地図をまとめて管理できる旅行アプリです。旅のスタイルに合う方を選べるよう特徴を比較します。",
         "summary_label": "ひとことで比較",
         "summary_html": "PCブラウザ中心でロードトリップを編集したい場合は<strong>Wanderlog</strong>が便利です。スマホ・タブレット中心に、AIチャット編集、レシート最大10枚のAI一括読み取り、50通貨精算、多言語対応、オフラインPDFチケット管理をまとめたい場合は<strong>SOMEWHERE</strong>が向いています。",
@@ -588,9 +588,9 @@ COMPARE_WANDERLOG_COPY = {
         ],
     },
     "zh-TW": {
-        "title": "SOMEWHERE vs Wanderlog 比較",
+        "title": "SOMEWHERE vs Wanderlog 完整比較",
         "desc": "比較 SOMEWHERE 與 Wanderlog 在平台、語言、AI 行程編輯、Google 地圖路線、分帳結算與票券保管上的差異",
-        "heading": "SOMEWHERE vs Wanderlog",
+        "heading": "SOMEWHERE vs Wanderlog 完整比較",
         "lead": "兩款都是好用的行程與地圖工具，以下依實際旅遊需求做客觀比較。",
         "summary_label": "重點結論",
         "summary_html": "如果你習慣在電腦網頁版編輯長途自駕路線，<strong>Wanderlog</strong> 很合適；若偏好手機與平板操作，並重視對話式 AI 修改、最多 10 張收據 AI 批次辨識、50 種幣別分帳、8 語言與離線 PDF 票券管理，<strong>SOMEWHERE</strong> 會更順手。",
