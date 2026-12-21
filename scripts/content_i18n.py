@@ -5,6 +5,7 @@ ALL_LANGS = ["ko", "en", "ja", "zh-CN", "zh-TW", "fr", "de", "es"]
 UI_LABELS = {
     "ko": {
         "updated": "최종 업데이트",
+        "email_label": "이메일",
         "all_features": "기능 전체 보기",
         "pricing": "요금 및 PRO",
         "about": "소개",
@@ -23,6 +24,7 @@ UI_LABELS = {
     },
     "en": {
         "updated": "Last updated",
+        "email_label": "Email",
         "all_features": "All features",
         "pricing": "Pricing & PRO",
         "about": "About",
@@ -41,6 +43,7 @@ UI_LABELS = {
     },
     "ja": {
         "updated": "最終更新",
+        "email_label": "メール",
         "all_features": "機能一覧",
         "pricing": "料金・PRO",
         "about": "SOMEWHEREについて",
@@ -59,6 +62,7 @@ UI_LABELS = {
     },
     "zh-CN": {
         "updated": "最后更新",
+        "email_label": "电子邮箱",
         "all_features": "全部功能",
         "pricing": "价格与 PRO",
         "about": "关于我们",
@@ -77,6 +81,7 @@ UI_LABELS = {
     },
     "zh-TW": {
         "updated": "最後更新",
+        "email_label": "電子郵件",
         "all_features": "全部功能",
         "pricing": "方案與 PRO",
         "about": "關於我們",
@@ -95,6 +100,7 @@ UI_LABELS = {
     },
     "fr": {
         "updated": "Dernière mise à jour",
+        "email_label": "E-mail",
         "all_features": "Toutes les fonctionnalités",
         "pricing": "Tarifs et PRO",
         "about": "À propos",
@@ -113,6 +119,7 @@ UI_LABELS = {
     },
     "de": {
         "updated": "Zuletzt aktualisiert",
+        "email_label": "E-Mail",
         "all_features": "Alle Funktionen",
         "pricing": "Preise & PRO",
         "about": "Über uns",
@@ -131,6 +138,7 @@ UI_LABELS = {
     },
     "es": {
         "updated": "Última actualización",
+        "email_label": "Correo",
         "all_features": "Todas las funciones",
         "pricing": "Precios y PRO",
         "about": "Acerca de",
@@ -282,7 +290,7 @@ PRICING_COPY = {
         "title": "Preise & SOMEWHERE PRO",
         "desc": "Vergleiche Kostenlos und SOMEWHERE PRO: Richtpreise ($2,59/Monat, $19,99/Jahr), Funktionslimits und KI-Credits im Überblick.",
         "heading": "Preise & SOMEWHERE PRO",
-        "lead": "SOMEWHERE kann kostenlos im App Store und bei Google Play heruntergeladen werden. Mit SOMEWHERE PRO erhältst du höhere Limits, Werbefreiheit und zusätzliche Funktionen.",
+        "lead": "SOMEWHERE kann kostenlos im App Store und bei Google Play heruntergeladen werden. Mit SOMEWHERE PRO erhalten Sie höhere Limits, Werbefreiheit und zusätzliche Funktionen.",
         "summary_label": "Kurzantwort",
         "summary_html": "Die Richtpreise für SOMEWHERE PRO liegen bei <strong>$2,59/Monat (₩3,900)</strong> oder <strong>$19,99/Jahr (₩29,000)</strong>, außerhalb von Sonderaktionen mit 7 Tagen kostenlosem Testzeitraum. Der tatsächliche Preis hängt von Store, Land, Währung und Steuern ab.",
         "table_heading": "Kostenlos vs. SOMEWHERE PRO",
@@ -308,7 +316,7 @@ PRICING_COPY = {
             "Mit KI ausfüllen (1 Foto für Ticket oder Beleg): 3 Credits",
             "Mehrere Ausgaben mit KI hinzufügen (bis zu 10 Fotos): 3 Credits für das erste erkannte Foto, 2 Credits für jedes weitere (Fehlversuche sind kostenlos)",
         ],
-        "note_html": 'Prüfe vor dem Kauf immer den endgültigen Preis und die Verlängerungsbedingungen in der App. Eine Markdown-Version für KI-Agenten findest du unter <a href="/pricing.md">/pricing.md</a>.',
+        "note_html": 'Prüfen Sie vor dem Kauf immer den endgültigen Preis und die Verlängerungsbedingungen in der App. Eine Markdown-Version für KI-Agenten finden Sie unter <a href="/pricing.md">/pricing.md</a>.',
     },
     "es": {
         "title": "Precios y SOMEWHERE PRO",
@@ -423,17 +431,17 @@ ABOUT_COPY = {
     },
     "de": {
         "title": "Über SOMEWHERE — NP",
-        "desc": "Erfahre mehr über NP, das Team hinter der SOMEWHERE-Reiseplaner-App, unsere Prinzipien, Datenschutztransparenz und Unternehmensdaten.",
+        "desc": "Erfahren Sie mehr über NP, das Team hinter der SOMEWHERE-Reiseplaner-App, unsere Prinzipien, Datenschutztransparenz und Unternehmensdaten.",
         "heading": "Über SOMEWHERE",
         "lead": "SOMEWHERE ist eine Reiseplaner-App von NP aus Seoul. Sie vereint KI-Reisepläne, Tagesrouten auf der Karte, Ausgabenaufteilung in 50 Währungen, Packlisten und Offline-Tickets an einem Ort.",
         "summary_label": "Kurz erklärt",
         "summary_html": "SOMEWHERE ist eine App für iOS, iPadOS, Android, macOS und visionOS in 8 Sprachen. Sie ist kein Reisebüro und keine Buchungsplattform.",
         "principles_heading": "Unsere Grundsätze",
         "principles": [
-            "Erstelle Tagespläne mit KI und passe sie bequem im Chat an.",
-            "Sieh alle Stopps nummeriert auf Google Maps und importiere gespeicherte Orte oder öffentliche Listen.",
-            "Erfasse Ausgaben in 50 Währungen, scanne bis zu 10 Belege auf einmal mit KI und trenne private Kosten.",
-            "Plane gemeinsam über iPhone, iPad und Android mit individuellen Bearbeitungsrechten.",
+            "Erstellen Sie Tagespläne mit KI und passen Sie sie bequem im Chat an.",
+            "Sehen Sie alle Stopps nummeriert auf Google Maps und importieren Sie gespeicherte Orte oder öffentliche Listen.",
+            "Erfassen Sie Ausgaben in 50 Währungen, scannen Sie bis zu 10 Belege auf einmal mit KI und trennen Sie private Kosten.",
+            "Planen Sie gemeinsam über iPhone, iPad und Android mit individuellen Bearbeitungsrechten.",
         ],
         "privacy_heading": "Datenschutz & Transparenz",
         "privacy_text": "Wie Reisedaten, Tickets und Belege verarbeitet und gespeichert werden, ist in unseren regionalen Datenschutzerklärungen transparent dokumentiert.",
@@ -520,15 +528,15 @@ CONTACT_COPY = {
     },
     "de": {
         "title": "Kontakt — SOMEWHERE",
-        "desc": "Kontaktiere den SOMEWHERE-Support, Geschäftsanfragen, das EU-Meldeformular und finde unsere regionalen Datenschutzhinweise und AGB.",
+        "desc": "Kontaktieren Sie den SOMEWHERE-Support, Geschäftsanfragen, das EU-Meldeformular und finden Sie unsere regionalen Datenschutzhinweise und AGB.",
         "heading": "Kontakt",
-        "lead": "Du brauchst Hilfe mit der App, hast einen Fehler gefunden oder eine Frage zu Abo oder Datenschutz? Schreib uns gerne",
+        "lead": "Sie brauchen Hilfe mit der App, haben einen Fehler gefunden oder eine Frage zu Abo oder Datenschutz? Schreiben Sie uns gerne",
         "support_title": "Kundensupport",
         "support_desc": "App-Hilfe, Fehlerberichte, Abo-Fragen und Kontolöschung",
         "biz_title": "Geschäftlich & Presse",
         "biz_desc": "Kooperationen, Presseanfragen und offizielle Korrespondenz",
         "dsa_heading": "EU-Inhaltsmeldung",
-        "dsa_html": 'Rechtswidrige Inhalte gemäß dem EU Digital Services Act (DSA) kannst du über das <a href="/eu/content-report.html">EU-Meldeformular</a> melden',
+        "dsa_html": 'Rechtswidrige Inhalte gemäß dem EU Digital Services Act (DSA) können Sie über das <a href="/eu/content-report.html">EU-Meldeformular</a> melden',
         "legal_heading": "Regionale Rechtstexte",
         "legal_headers": ("Region", "Datenschutz", "AGB"),
     },
@@ -612,7 +620,7 @@ COMPARE_WANDERLOG_COPY = {
         "heading": "SOMEWHERE vs Wanderlog",
         "lead": "Les deux applications permettent de gérer itinéraires et cartes au même endroit. Voici un comparatif objectif pour choisir celle qui correspond à votre voyage.",
         "summary_label": "En bref",
-        "summary_html": "Choisissez <strong>Wanderlog</strong> si vous éditez surtout vos voyages sur navigateur web. Choisissez <strong>SOMEWHERE</strong> pour une expérience mobile et tablette avec retouche IA par chat, scan IA jusqu’à 10 reçus, partage en 50 devises, 8 langues intégrées et billets PDF hors ligne.",
+        "summary_html": "Choisissez <strong>Wanderlog</strong> si vous éditez surtout vos voyages sur navigateur web. Choisissez <strong>SOMEWHERE</strong> pour une expérience mobile et tablette avec retouche IA par chat, scan IA jusqu’à 10 reçus, partage dans 50 devises, 8 langues intégrées et billets PDF hors ligne.",
         "table_heading": "Comparatif des fonctionnalités",
         "headers": ("Critère", "SOMEWHERE", "Wanderlog"),
         "rows": [
@@ -627,11 +635,11 @@ COMPARE_WANDERLOG_COPY = {
     },
     "de": {
         "title": "SOMEWHERE vs. Wanderlog — Vergleich",
-        "desc": "Vergleiche SOMEWHERE und Wanderlog nach Plattformen, Sprachen, KI-Planung, Google-Maps-Routen, Ausgabenaufteilung und Preisen.",
+        "desc": "Vergleichen Sie SOMEWHERE und Wanderlog nach Plattformen, Sprachen, KI-Planung, Google-Maps-Routen, Ausgabenaufteilung und Preisen.",
         "heading": "SOMEWHERE vs. Wanderlog",
-        "lead": "Beide Apps bündeln Reisepläne und Karten an einem Ort. Hier findest du einen sachlichen Vergleich für deinen Reisestil.",
+        "lead": "Beide Apps bündeln Reisepläne und Karten an einem Ort. Hier finden Sie einen sachlichen Vergleich für Ihren Reisestil.",
         "summary_label": "Kurz gesagt",
-        "summary_html": "Wähle <strong>Wanderlog</strong>, wenn du Reisen vor allem im Desktop-Browser bearbeitest. Wähle <strong>SOMEWHERE</strong> für ein mobiles Erlebnis mit KI-Chat-Anpassung, KI-Belegscan für bis zu 10 Fotos, 50-Währungs-Abrechnung, 8 Sprachen und Offline-PDF-Tickets.",
+        "summary_html": "Wählen Sie <strong>Wanderlog</strong>, wenn Sie Reisen vor allem im Desktop-Browser bearbeiten. Wählen Sie <strong>SOMEWHERE</strong> für ein mobiles Erlebnis mit KI-Chat-Anpassung, KI-Belegscan für bis zu 10 Fotos, 50-Währungs-Abrechnung, 8 Sprachen und Offline-PDF-Tickets.",
         "table_heading": "Funktionsvergleich",
         "headers": ("Funktion", "SOMEWHERE", "Wanderlog"),
         "rows": [
@@ -736,9 +744,9 @@ COMPARE_SHEETS_COPY = {
     },
     "de": {
         "title": "SOMEWHERE vs. Google Maps, Tabellen & Splitwise",
-        "desc": "Vergleiche Google Maps, Tabellenkalkulation und Splitwise mit einem durchgängigen Reise-Workflow in SOMEWHERE.",
+        "desc": "Vergleichen Sie Google Maps, Tabellenkalkulation und Splitwise mit einem durchgängigen Reise-Workflow in SOMEWHERE.",
         "heading": "SOMEWHERE vs. Karten, Tabellen & Splitwise",
-        "lead": "Viele Reisende kombinieren mehrere Einzeltools. Hier siehst du den direkten Vergleich zu SOMEWHERE.",
+        "lead": "Viele Reisende kombinieren mehrere Einzeltools. Hier sehen Sie den direkten Vergleich zu SOMEWHERE.",
         "summary_label": "Kurz gesagt",
         "summary_html": "Für eigene Formeln und freie Layouts bleiben Tabellen stark. Wenn unterwegs auf dem Smartphone Plan, Karte, Belege, Packliste und Offline-Tickets zusammenspielen sollen, spart <strong>SOMEWHERE</strong> viel Zeit.",
         "table_heading": "Workflow-Vergleich",

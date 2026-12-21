@@ -244,7 +244,7 @@ def _build_about_body(lang, breadcrumb_label):
         hp = home_path(lang)
         principles_html = "".join(f"<li>{html.escape(p)}</li>" for p in c["principles"])
         company_rows = "".join(f"<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>" for k, v in c["company_rows"])
-        company_rows += '<tr><th>Email</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></td></tr>'
+        company_rows += f'<tr><th>{html.escape(u["email_label"])}</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></td></tr>'
         return (
             f'<main id="main-content" class="container"><div class="content-page">'
             f'{_breadcrumb_nav(hp, breadcrumb_label, c["heading"])}'
