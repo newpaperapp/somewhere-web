@@ -526,6 +526,12 @@ def landing(source, lang, data, version=None):
             if attribute in attrs:
                 attrs[attribute] = re.sub(r"(^|,\s*)assets/", r"\1/assets/", attrs[attribute])
     assert head is not None
+    hero_lang = lang.lower()
+    head.children.append(Element("link", [
+        ("rel", "preload"), ("as", "image"), ("type", "image/webp"), ("fetchpriority", "high"),
+        ("imagesrcset", f"/assets/img/screens/1-apple-{hero_lang}-trips-600w.webp 600w, /assets/img/screens/1-apple-{hero_lang}-trips.webp 990w"),
+        ("imagesizes", "(max-width: 720px) 286px, 296px"),
+    ]))
     for alternative in data["languages"] + ["x-default"]:
         head.children.append(Element("link", [("rel", "alternate"), ("hreflang", alternative),
                                              ("href", ORIGIN + home_path("en" if alternative == "x-default" else alternative))]))

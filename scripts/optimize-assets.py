@@ -125,6 +125,7 @@ def collect_lang_text(data, languages, include_guides=False):
                     chunks.append(link["label"][lang])
     if include_guides:
         chunks.append(plain_html((ROOT / "import-trip.html").read_text()))
+        chunks.append(plain_html((ROOT / "404.html").read_text()))
         for lang in languages:
             if lang in IMPORT_PLACE_COPY:
                 chunks.append(plain_html(" ".join(IMPORT_PLACE_COPY[lang].values())))
@@ -133,47 +134,48 @@ def collect_lang_text(data, languages, include_guides=False):
 
 def main():
     icons_only = "--icons-only" in sys.argv
-    icons = generate_icons()
+    fonts_only = "--fonts-only" in sys.argv
+    report_path = ROOT / "assets/optimized-assets.json"
+    existing_report = json.loads(report_path.read_text()) if report_path.is_file() else {}
+    icons = existing_report.get("icons", []) if fonts_only else generate_icons()
     if icons_only:
         assert icons, "App icon source not found; set SOMEWHERE_APP_ICON."
-        report_path = ROOT / "assets/optimized-assets.json"
-        if report_path.is_file():
-            report = json.loads(report_path.read_text())
-            report_path.write_text(json.dumps({"icons": icons, **{k: v for k, v in report.items() if k != "icons"}}, indent=2) + "\n")
+        report_path.write_text(json.dumps({"icons": icons, **{k: v for k, v in existing_report.items() if k != "icons"}}, indent=2) + "\n")
         print(f"Icons generated: {len(icons)} files ({sum(i['bytes'] for i in icons):,} bytes total)")
         return
-    images = []
-    sources = Path(os.environ.get("SOMEWHERE_SCREENSHOTS", ROOT.parent.parent / "store-screenshots/web"))
-    if not list(sources.glob("*.png")):
-        raise SystemExit(f"No screenshot PNGs in {sources}; set SOMEWHERE_SCREENSHOTS to the source folder.")
-    screens_dir = ROOT / "assets/img/screens"
-    guide_dir = ROOT / "assets/img/guide/google-maps"
-    image_jobs = [(src, screens_dir, responsive_width_for(src.stem), src.name)
-                  for src in sorted(sources.glob("*.png"))]
-    image_jobs += [(src, guide_dir, GUIDE_RESPONSIVE_WIDTH, str(src.relative_to(ROOT)))
-                   for src in sorted(guide_dir.glob("*.png"))]
+    images = existing_report.get("images", []) if fonts_only else []
+    if not fonts_only:
+        sources = Path(os.environ.get("SOMEWHERE_SCREENSHOTS", ROOT.parent.parent / "store-screenshots/web"))
+        if not list(sources.glob("*.png")):
+            raise SystemExit(f"No screenshot PNGs in {sources}; set SOMEWHERE_SCREENSHOTS to the source folder.")
+        screens_dir = ROOT / "assets/img/screens"
+        guide_dir = ROOT / "assets/img/guide/google-maps"
+        image_jobs = [(src, screens_dir, responsive_width_for(src.stem), src.name)
+                      for src in sorted(sources.glob("*.png"))]
+        image_jobs += [(src, guide_dir, GUIDE_RESPONSIVE_WIDTH, str(src.relative_to(ROOT)))
+                       for src in sorted(guide_dir.glob("*.png"))]
 
-    def process_image(job):
-        source, out_dir, target_w, label = job
-        results = []
-        with Image.open(source) as image:
-            icc = image.info.get("icc_profile", b"")
-            full_target = out_dir / source.with_suffix(".webp").name
-            save_verified_webp(image, full_target, icc)
-            results.append({"source": label, "output": str(full_target.relative_to(ROOT)),
-                            "before": source.stat().st_size, "after": full_target.stat().st_size})
-            if image.width > target_w:
-                target_h = round(image.height * target_w / image.width)
-                resized = image.resize((target_w, target_h), Image.Resampling.LANCZOS)
-                variant = out_dir / f"{source.stem}-{target_w}w.webp"
-                save_verified_webp(resized, variant, icc)
-                results.append({"source": label, "output": str(variant.relative_to(ROOT)),
-                                "before": source.stat().st_size, "after": variant.stat().st_size})
-        return results
+        def process_image(job):
+            source, out_dir, target_w, label = job
+            results = []
+            with Image.open(source) as image:
+                icc = image.info.get("icc_profile", b"")
+                full_target = out_dir / source.with_suffix(".webp").name
+                save_verified_webp(image, full_target, icc)
+                results.append({"source": label, "output": str(full_target.relative_to(ROOT)),
+                                "before": source.stat().st_size, "after": full_target.stat().st_size})
+                if image.width > target_w:
+                    target_h = round(image.height * target_w / image.width)
+                    resized = image.resize((target_w, target_h), Image.Resampling.LANCZOS)
+                    variant = out_dir / f"{source.stem}-{target_w}w.webp"
+                    save_verified_webp(resized, variant, icc)
+                    results.append({"source": label, "output": str(variant.relative_to(ROOT)),
+                                    "before": source.stat().st_size, "after": variant.stat().st_size})
+            return results
 
-    with ThreadPoolExecutor() as pool:
-        for batch in pool.map(process_image, image_jobs):
-            images.extend(batch)
+        with ThreadPoolExecutor() as pool:
+            for batch in pool.map(process_image, image_jobs):
+                images.extend(batch)
 
     source = ROOT / "assets/fonts/PretendardVariable.woff2"
     font = TTFont(source, recalcTimestamp=False)
