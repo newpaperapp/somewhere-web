@@ -37,7 +37,7 @@
   }
 
   /* Brand & Accent */
-  --primary: light-dark(#0072f3, hsl(212 100% 52%));
+  --primary: light-dark(#0066db, hsl(212 100% 52%));
   --primary-hover: light-dark(#005bc4, hsl(212 100% 57%));
   --primary-tint: light-dark(#eef5ff, #132847);
   --on-primary-tint: light-dark(#004ca8, #9cc2ff);
@@ -52,7 +52,7 @@
   /* Typography Ink */
   --ink: light-dark(#111113, #f5f5f7);
   --ink-secondary: light-dark(#55555e, #a0a0aa);
-  --ink-muted: light-dark(#868692, #72727c);
+  --ink-muted: light-dark(#666672, #8e8e98);
 
   /* Hairlines */
   --border: light-dark(rgba(17, 17, 19, 0.08), rgba(255, 255, 255, 0.09));
