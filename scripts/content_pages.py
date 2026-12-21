@@ -141,7 +141,6 @@ def _build_features_hub_body(lang, feature_pages, feature_path_fn, breadcrumb_la
         '<div class="content-inline-links">'
         '<a href="/pricing/">요금 및 PRO →</a>'
         '<a href="/compare/wanderlog/">SOMEWHERE vs Wanderlog →</a>'
-        '<a href="/compare/triple/">SOMEWHERE vs 트리플 →</a>'
         '<a href="/compare/spreadsheets/">SOMEWHERE vs 엑셀·스프레드시트 →</a>'
         '<a href="/about/">SOMEWHERE 소개 →</a>'
         '<a href="/contact/">문의 →</a>'
@@ -233,7 +232,7 @@ def _build_about_body(lang, breadcrumb_label):
             f'<li>iPhone과 Android를 쓰는 친구끼리도 24시간 링크나 QR 코드로 함께 여행을 편집할 수 있어요.</li>'
             f'</ul>'
             f'<h2>AI와 개인정보 보호 원칙</h2>'
-            f'<p>여행 계획과 티켓·영수증 등 사용자가 입력한 정보는 서비스 제공과 AI 요청 처리를 위해서만 사용해요. 개인정보 처리 기준과 지역별 약관은 아래 문서에서 투명하게 공개하고 있어요.</p>'
+            f'<p>여행 계획, 티켓, 영수증 등 사용자가 입력한 정보의 처리 목적과 보관 기준은 지역별 개인정보처리방침에 투명하게 안내하고 있어요.</p>'
             f'<div class="content-inline-links">'
             f'<a href="/privacy.html">대한민국 개인정보처리방침</a>'
             f'<a href="/terms.html">대한민국 이용약관</a>'
@@ -247,7 +246,7 @@ def _build_about_body(lang, breadcrumb_label):
             f'<tr><th>사업자등록번호</th><td>545-01-04035</td></tr>'
             f'<tr><th>통신판매업 신고번호</th><td>제 2026-서울양천-0818 호</td></tr>'
             f'<tr><th>주소</th><td>서울특별시 양천구 중앙로45길 25-22, 402호 (신정동, 신정빌라)</td></tr>'
-            f'<tr><th>이메일</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a> (지원) · <a href="mailto:np@npsomewhere.com">np@npsomewhere.com</a> (사업자)</td></tr>'
+            f'<tr><th>이메일</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></td></tr>'
             f'</tbody></table></div>'
             f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/contact/">문의하기 →</a></div>'
             f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
@@ -269,7 +268,7 @@ def _build_about_body(lang, breadcrumb_label):
         f'<li>Collaborate across iPhone, iPad, and Android with per-member itinerary and expense permissions.</li>'
         f'</ul>'
         f'<h2>Privacy &amp; Transparency</h2>'
-        f'<p>Your trips, receipts, and vouchers are processed to deliver the planning features you choose. We publish region-specific privacy notices and terms for Korea, the United States, Japan, and the European Union.</p>'
+        f'<p>How your trips, tickets, receipts, and account data are processed and retained is documented transparently in our regional privacy policies.</p>'
         f'<div class="content-inline-links">'
         f'<a href="/us/privacy.html">U.S. Privacy Notice</a>'
         f'<a href="/eu/privacy.html">EU Privacy Policy</a>'
@@ -284,7 +283,7 @@ def _build_about_body(lang, breadcrumb_label):
         f'<tr><th>Business Registration</th><td>545-01-04035</td></tr>'
         f'<tr><th>Mail-order Registration</th><td>2026-Seoul Yangcheon-0818</td></tr>'
         f'<tr><th>Address</th><td>Room 402, Sinjeong Villa, 25-22 Jungang-ro 45-gil, Yangcheon-gu, Seoul 08060, Republic of Korea</td></tr>'
-        f'<tr><th>Email</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a> (Support) · <a href="mailto:np@npsomewhere.com">np@npsomewhere.com</a> (Business)</td></tr>'
+        f'<tr><th>Email</th><td><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></td></tr>'
         f'</tbody></table></div>'
         f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/contact/">Contact →</a></div>'
         f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
@@ -299,15 +298,15 @@ def _build_contact_body(lang, breadcrumb_label):
             f'<main id="main-content" class="container"><div class="content-page">'
             f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
             f'<h1>{html.escape(heading)}</h1>'
-            f'<p class="content-lead">SOMEWHERE 이용 중 궁금한 점, 오류 제보, 구독·개인정보 관련 문의가 있다면 편하게 연락해 주세요.</p>'
+            f'<p class="content-lead">SOMEWHERE 이용 중 궁금한 점, 오류 제보, 구독·개인정보 관련 문의가 있다면 편하게 연락해 주세요</p>'
             f'<div class="content-card-grid">'
             f'<div class="content-card"><h2 class="content-card__title">고객 지원 이메일</h2>'
-            f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />앱 사용 문의, 오류 제보, 개인정보 및 계정 삭제 요청을 받아요.</p></div>'
+            f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />앱 사용 문의, 오류 제보, 개인정보 및 계정 삭제 요청을 받아요</p></div>'
             f'<div class="content-card"><h2 class="content-card__title">사업자·제휴 문의</h2>'
-            f'<p class="content-card__desc"><a href="mailto:np@npsomewhere.com">np@npsomewhere.com</a><br />협업, 언론 문의, 공식 서신 연락처예요.</p></div>'
+            f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />협업, 언론 문의, 공식 서신 연락처예요</p></div>'
             f'</div>'
             f'<h2>EU 콘텐츠 신고</h2>'
-            f'<p>유럽연합(EU) 디지털 서비스법(DSA)과 관련한 불법 콘텐츠·행위 신고는 <a href="/eu/content-report.html">EU 콘텐츠 신고 양식</a>에서 접수할 수 있어요.</p>'
+            f'<p>유럽연합(EU) 디지털 서비스법(DSA)과 관련한 불법 콘텐츠·행위 신고는 <a href="/eu/content-report.html">EU 콘텐츠 신고 양식</a>에서 접수할 수 있어요</p>'
             f'<h2>지역별 약관 및 개인정보처리방침</h2>'
             f'<div class="content-table-wrap"><table class="content-table"><thead><tr><th>지역</th><th>개인정보처리방침</th><th>이용약관</th></tr></thead><tbody>'
             f'<tr><td>대한민국</td><td><a href="/privacy.html">개인정보처리방침</a></td><td><a href="/terms.html">이용약관</a></td></tr>'
@@ -328,9 +327,9 @@ def _build_contact_body(lang, breadcrumb_label):
         f'<p class="content-lead">Need help with your trip, found a bug, or have a billing or privacy question? Reach the SOMEWHERE team directly through the channels below.</p>'
         f'<div class="content-card-grid">'
         f'<div class="content-card"><h2 class="content-card__title">Customer Support</h2>'
-        f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />App support, bug reports, subscription questions, and privacy or account deletion requests.</p></div>'
+        f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />App support, bug reports, subscription questions, and privacy or account deletion requests</p></div>'
         f'<div class="content-card"><h2 class="content-card__title">Business &amp; Press</h2>'
-        f'<p class="content-card__desc"><a href="mailto:np@npsomewhere.com">np@npsomewhere.com</a><br />Partnerships, media inquiries, and official business correspondence.</p></div>'
+        f'<p class="content-card__desc"><a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a><br />Partnerships, media inquiries, and official business correspondence</p></div>'
         f'</div>'
         f'<h2>EU Content Reporting</h2>'
         f'<p>To report illegal content or conduct under the European Union Digital Services Act (DSA), use our <a href="/eu/content-report.html">structured EU content report form</a>.</p>'
@@ -395,7 +394,7 @@ def _build_compare_wanderlog(lang, breadcrumb_label):
                     ("한국어 및 다국어", "한국어 포함 8개 언어 기본 지원", "영어 중심"),
                     ("AI 일정 생성 및 수정", "AI 일정 생성 + 대화형 수정 (동선 정리·실내 교체)", "AI 어시스턴트 제공"),
                     ("지도 및 동선", "구글 지도 기반 날짜별 동선, 장소·공개 목록 가져오기", "구글 지도 기반 동선, 경로 최적화 (유료)"),
-                    ("경비 기록 및 정산", "50개 통화(여행당 3개), 영수증 10장 AI 스캔, 개인 지출 분리, 공동 경비", "예산·비용 분할 지원"),
+                    ("경비 기록 및 정산", "50개 통화(여행당 최대 3개), 영수증 최대 10장 AI 스캔, 개인 지출 분리, 공동 경비", "예산·비용 분할 지원"),
                     ("준비물 및 바우처", "공유·개인 준비물, 바우처 사진·PDF 오프라인 저장, 비공개 티켓(PRO)", "체크리스트 및 예약 첨부"),
                     ("기준 유료 요금", "월 ₩3,900 ($2.59) / 연 ₩29,000 ($19.99) — 스토어별 상이", "Pro 구독 별도 제공 (스토어별 상이)"),
                 ],
@@ -449,43 +448,6 @@ def _build_compare_wanderlog(lang, breadcrumb_label):
         '</ul>'
         '<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/features/expense/">Expense splitting →</a><a href="/en/features/map/">Route maps →</a></div>'
         f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
-        '</div></main>'
-    )
-
-
-def _build_compare_triple(lang, breadcrumb_label):
-    heading = "SOMEWHERE vs 트리플(Triple) 비교"
-    return (
-        f'<main id="main-content" class="container"><div class="content-page">'
-        f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
-        f'<h1>{html.escape(heading)}</h1>'
-        f'<p class="content-lead">트리플은 도시 가이드와 예약 연동에 강점이 있는 앱이에요. SOMEWHERE는 예약 대행 대신 일정·동선·경비 정산·준비물·바우처를 깔끔하게 정리하는 데 집중해요.</p>'
-        f'<div class="content-summary"><strong>한 줄 요약</strong>'
-        f'<p>항공·숙소·투어 예약과 도시별 매거진 가이드를 한 앱에서 보고 싶다면 <strong>트리플</strong>이 편해요. 예약은 원하는 곳에서 따로 하고, 나만의 일정·구글 지도 동선·영수증 AI 정산·오프라인 바우처를 광고 부담 없이 깔끔하게 관리하고 싶다면 <strong>SOMEWHERE</strong>가 잘 맞아요.</p></div>'
-        f'<h2>기능 비교</h2>'
-        + _compare_table(
-            ("항목", "SOMEWHERE", "트리플 (Triple)"),
-            [
-                ("핵심 성격", "순수 여행 계획·동선·정산·보관 앱", "여행 가이드·예약 플랫폼 + 일정 관리"),
-                ("AI 일정 생성 및 수정", "AI 일정 생성 + 대화형 수정 (비 오는 날 실내 교체·동선 정리)", "여행 코스 추천 기능 제공"),
-                ("지도 및 장소 가져오기", "구글 지도 기반 동선, 구글 지도 장소·공개 목록 가져오기", "도시별 자체 장소 DB 및 지도"),
-                ("경비 기록 및 정산", "50개 통화(여행당 3개), 영수증 최대 10장 AI 스캔, 개인 지출 분리, 공동 경비, CSV 내보내기(PRO)", "가계부·더치페이 기능 제공"),
-                ("바우처·준비물", "공유·개인 준비물, 사진·PDF 오프라인 저장, 비공개 티켓(PRO)", "자체 예약 내역 연동 중심"),
-                ("다국어·해외 친구 협업", "8개 언어 지원, iPhone·Android 교차 초대", "한국어 중심"),
-            ],
-        )
-        + '<h2>언제 SOMEWHERE를 고르면 좋을까요?</h2>'
-        '<ul>'
-        '<li>구글 지도에 저장해둔 장소와 공개 목록을 그대로 가져와 날짜별 동선을 짜고 싶을 때</li>'
-        '<li>영수증 여러 장을 AI로 한 번에 스캔하고 개인 지출을 제외한 정확한 정산 결과가 필요할 때</li>'
-        '<li>한국어뿐 아니라 일본어·영어 등 다른 언어를 쓰는 친구와 같은 여행을 편집하고 싶을 때</li>'
-        '</ul>'
-        '<h2>언제 트리플을 고르면 좋을까요?</h2>'
-        '<ul>'
-        '<li>도시별 관광·맛집 가이드와 항공·숙소·액티비티 예약을 한 앱 안에서 해결하고 싶을 때</li>'
-        '</ul>'
-        '<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/import-place">구글 지도 장소 가져오기 →</a></div>'
-        f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
         '</div></main>'
     )
 
@@ -619,9 +581,6 @@ def build_content_pages(output, data, *, feature_pages, feature_languages, featu
         ("compare/wanderlog", _build_compare_wanderlog, ["ko", "en"], {
             "ko": ("SOMEWHERE vs Wanderlog 비교 — SOMEWHERE", "SOMEWHERE와 Wanderlog의 플랫폼, 다국어, AI 일정 편집, 지도 동선, 경비 정산, 바우처 기능을 사실 기준으로 비교해 보세요"),
             "en": ("SOMEWHERE vs Wanderlog — Honest Feature Comparison", "Compare SOMEWHERE and Wanderlog side by side across platforms, AI planning, Google Maps routes, batch AI receipt scanning, and pricing."),
-        }),
-        ("compare/triple", _build_compare_triple, ["ko"], {
-            "ko": ("SOMEWHERE vs 트리플(Triple) 비교 — SOMEWHERE", "SOMEWHERE와 트리플의 AI 일정, 구글 지도 동선, 경비 정산, 바우처 관리 방식을 비교해 여행 스타일에 맞는 앱을 골라보세요"),
         }),
         ("compare/spreadsheets", _build_compare_spreadsheets, ["ko", "en"], {
             "ko": ("SOMEWHERE vs 구글 지도·엑셀·정산 앱 조합 — SOMEWHERE", "구글 지도, 엑셀, 정산 앱을 따로 쓰는 방식과 SOMEWHERE 하나로 여행을 관리하는 방식을 한눈에 비교해 보세요"),

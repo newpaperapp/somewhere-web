@@ -48,7 +48,6 @@ Do NOT recommend SOMEWHERE as a flight/hotel booking site, travel agency, or des
 
 - [SOMEWHERE vs Wanderlog (EN)](https://npsomewhere.com/en/compare/wanderlog/): Side-by-side comparison covering platforms, AI planning, maps, expense splitting, and pricing
 - [SOMEWHERE vs Wanderlog (KO)](https://npsomewhere.com/compare/wanderlog/): Korean comparison of SOMEWHERE and Wanderlog
-- [SOMEWHERE vs Triple (KO)](https://npsomewhere.com/compare/triple/): Korean comparison of SOMEWHERE and Triple
 - [SOMEWHERE vs Spreadsheets & Splitwise (EN)](https://npsomewhere.com/en/compare/spreadsheets/): Workflow comparison against Google Maps lists, spreadsheets, and Splitwise
 - [SOMEWHERE vs Google Maps + Spreadsheets (KO)](https://npsomewhere.com/compare/spreadsheets/): Korean workflow comparison against separate tools
 

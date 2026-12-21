@@ -396,7 +396,7 @@ def organization_schema():
             "postalCode": "08060",
             "addressCountry": "KR",
         },
-        "email": "np@npsomewhere.com",
+        "email": "contact@npsomewhere.com",
         "sameAs": [
             "https://apps.apple.com/app/id6780403625",
             "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere",
