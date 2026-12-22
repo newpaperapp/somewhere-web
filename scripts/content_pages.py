@@ -44,7 +44,7 @@ PRICING_MD = """# SOMEWHERE Pricing & Plan Limits
 
 - **Monthly**: ₩3,900 (KRW) / $2.59 (USD)
 - **Annual**: ₩29,000 (KRW) / $19.99 (USD)
-- **Free trial**: 7-day free trial (when no seasonal event is active)
+- **Free trial**: 7-day free trial on the annual plan only (when no seasonal event is active)
 
 Prices may vary by app store (Apple App Store / Google Play), country, currency, and local taxes. Check the in-app subscription screen before confirming a purchase.
 
@@ -60,16 +60,17 @@ Prices may vary by app store (Apple App Store / Google Play), country, currency,
 | Shared tickets & vouchers | 4 | 100 |
 | Private tickets & vouchers | Not available | 100 |
 | Expense & shared-fund photos | None | 1 per item |
-| AI credits | 10 sign-up bonus + 10 per rewarded ad (up to 30/day UTC) | 300 every Monday at 00:00 UTC (non-rollover) |
+| Credits | 10-credit sign-up bonus | 300 credits every Monday at 00:00 UTC (non-rollover) |
+| Credits from watching ads | 10 credits per ad (up to 30 ads per day, UTC) | 10 credits per ad (up to 30 ads per day, UTC) |
 | CSV expense export | Not available | Included |
 | Live Activities / Live Updates / Now bar | Not available | Included (supported devices) |
-| General ads | Shown (banner / rewarded) | Removed (affiliate links may appear) |
+| General ads | Shown | Removed (affiliate links may appear) |
 
-## AI Credit Usage
+## Credit Usage
 
 - Create a trip itinerary with AI: 5 credits
 - AI itinerary edit/chat reply: 2 credits
-- Fill with AI (single receipt or voucher photo): 3 credits
+- Fill with AI (ticket: up to 3 photos or 1 PDF; expense: 1 receipt photo): 3 credits per fill
 - Add multiple expenses with AI (up to 10 photos): 3 credits for the first recognized photo, 2 credits for each additional recognized photo (unrecognized or failed photos are not charged)
 
 ## Official Links
@@ -102,10 +103,11 @@ def _pricing_table_html(lang):
             ("공유 티켓·바우처", "4개", "100개"),
             ("비공개 티켓·바우처", "미지원 (PRO 전용)", "100개"),
             ("지출·공동 경비 영수증 사진", "미지원", "항목당 1장"),
-            ("AI 크레딧", "가입 보너스 10 + 보상형 광고 회당 10 (UTC 일 최대 30회)", "매주 월요일 00:00 UTC 300 지급 (이월 없음)"),
+            ("크레딧", "가입 보너스 10 크레딧", "매주 월요일 00:00 UTC 300 크레딧 지급 (이월 없음)"),
+            ("광고 보고 받는 크레딧", "회당 10 크레딧 (UTC 기준 하루 최대 30회)", "회당 10 크레딧 (UTC 기준 하루 최대 30회)"),
             ("지출 CSV 내보내기", "미지원 (PRO 전용)", "지원"),
             ("실시간 현황 (Live Activities / Now bar)", "미지원 (PRO 전용)", "지원 (지원 기기)"),
-            ("일반 광고", "배너·보상형 광고 표시", "제거 (제휴 링크는 표시될 수 있음)"),
+            ("일반 광고", "표시", "제거 (제휴 링크는 표시될 수 있음)"),
         ]
         headers = ("항목", "무료", "SOMEWHERE PRO")
     else:
@@ -118,10 +120,11 @@ def _pricing_table_html(lang):
             ("Shared tickets & vouchers", "4", "100"),
             ("Private tickets & vouchers", "Not available (PRO only)", "100"),
             ("Expense & shared-fund photos", "None", "1 per item"),
-            ("AI credits", "10 sign-up bonus + 10 per rewarded ad (up to 30/day UTC)", "300 every Monday at 00:00 UTC (non-rollover)"),
+            ("Credits", "10-credit sign-up bonus", "300 credits every Monday at 00:00 UTC (non-rollover)"),
+            ("Credits from watching ads", "10 credits per ad (up to 30 ads per day, UTC)", "10 credits per ad (up to 30 ads per day, UTC)"),
             ("CSV expense export", "Not available (PRO only)", "Included"),
             ("Live Activities / Live Updates / Now bar", "Not available (PRO only)", "Included (supported devices)"),
-            ("General ads", "Shown (banner / rewarded)", "Removed (affiliate links may appear)"),
+            ("General ads", "Shown", "Removed (affiliate links may appear)"),
         ]
         headers = ("Feature", "Free", "SOMEWHERE PRO")
     head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
@@ -191,21 +194,21 @@ def _build_pricing_body(lang, breadcrumb_label):
             f'</div></main>'
         )
     if lang == "ko":
-        heading = "요금 및 SOMEWHERE PRO"
+        heading = "SOMEWHERE PRO 가격"
         return (
             f'<main id="main-content" class="container"><div class="content-page">'
             f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
             f'<h1>{html.escape(heading)}</h1>'
             f'<p class="content-lead">SOMEWHERE는 App Store와 Google Play에서 무료로 내려받을 수 있어요. 더 넉넉한 한도와 추가 기능이 필요할 때 SOMEWHERE PRO를 선택해 구독할 수 있어요.</p>'
             f'<div class="content-summary"><strong>핵심 요약</strong>'
-            f'<p>기준 요금은 <strong>월 ₩3,900 ($2.59)</strong>, <strong>연 ₩29,000 ($19.99)</strong>예요. 별도 시즌 이벤트가 없을 때는 7일 무료 체험을 제공해요. 실제 결제 금액은 스토어·국가·통화·세금에 따라 달라질 수 있어요.</p></div>'
+            f'<p>기준 가격은 <strong>월 ₩3,900 ($2.59)</strong>, <strong>연 ₩29,000 ($19.99)</strong>이에요. 별도 시즌 이벤트가 없을 때는 연간 구독에 7일 무료 체험을 제공해요. 실제 결제 금액은 스토어·국가·통화·세금에 따라 달라질 수 있어요.</p></div>'
             f'<h2>무료 vs SOMEWHERE PRO 비교</h2>'
             f'{_pricing_table_html("ko")}'
-            f'<h2>AI 크레딧 사용 기준</h2>'
+            f'<h2>크레딧 사용 기준</h2>'
             f'<ul>'
             f'<li>AI 여행 일정 생성: 5 크레딧</li>'
             f'<li>AI 일정 대화형 수정 응답: 2 크레딧</li>'
-            f'<li>사진 1장으로 티켓·지출 채우기 (AI로 채우기): 3 크레딧</li>'
+            f'<li>AI로 자동 채우기 (티켓은 사진 최대 3장 또는 PDF 1개, 지출은 사진 1장): 회당 3 크레딧</li>'
             f'<li>영수증 여러 장(최대 10장)으로 지출 한 번에 추가: 첫 인식 사진 3 크레딧, 추가 인식 사진당 2 크레딧 (인식 실패·미인식 사진은 차감되지 않아요)</li>'
             f'</ul>'
             f'<p class="content-note">실제 구독 가격과 갱신·취소 조건은 결제 전 앱 내 구독 화면에서 다시 확인해 주세요. 에이전트·LLM용 마크다운 요약은 <a href="/pricing.md">/pricing.md</a>에서 확인할 수 있어요.</p>'
@@ -213,21 +216,21 @@ def _build_pricing_body(lang, breadcrumb_label):
             f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
             f'</div></main>'
         )
-    heading = "Pricing & SOMEWHERE PRO"
+    heading = "SOMEWHERE PRO Pricing"
     return (
         f'<main id="main-content" class="container"><div class="content-page">'
         f'{_breadcrumb_nav(home_path(lang), breadcrumb_label, heading)}'
         f'<h1>{html.escape(heading)}</h1>'
         f'<p class="content-lead">SOMEWHERE is free to download on the App Store and Google Play. Upgrade to SOMEWHERE PRO whenever you need higher limits, ad removal, and extra trip tools.</p>'
         f'<div class="content-summary"><strong>Quick answer</strong>'
-        f'<p>Reference pricing for SOMEWHERE PRO is <strong>$2.59/month (₩3,900)</strong> or <strong>$19.99/year (₩29,000)</strong>, with a 7-day free trial when no seasonal promotion is running. Actual prices vary by store, country, currency, and local taxes.</p></div>'
+        f'<p>Reference pricing for SOMEWHERE PRO is <strong>$2.59/month (₩3,900)</strong> or <strong>$19.99/year (₩29,000)</strong>. The annual plan includes a 7-day free trial when no seasonal promotion is running. Actual prices vary by store, country, currency, and local taxes.</p></div>'
         f'<h2>Free vs SOMEWHERE PRO</h2>'
         f'{_pricing_table_html("en")}'
-        f'<h2>AI Credit Usage</h2>'
+        f'<h2>Credit Usage</h2>'
         f'<ul>'
         f'<li>Create a trip itinerary with AI: 5 credits</li>'
         f'<li>AI itinerary edit/chat reply: 2 credits</li>'
-        f'<li>Fill with AI (single receipt or voucher photo): 3 credits</li>'
+        f'<li>Fill with AI (ticket: up to 3 photos or 1 PDF; expense: 1 receipt photo): 3 credits per fill</li>'
         f'<li>Add multiple expenses with AI (up to 10 photos): 3 credits for the first recognized photo and 2 credits for each additional recognized photo (unrecognized or failed photos are not charged)</li>'
         f'</ul>'
         f'<p class="content-note">Always verify the final price, billing period, and renewal terms in the in-app subscription screen before purchasing. A machine-readable Markdown version is available at <a href="/pricing.md">/pricing.md</a>.</p>'
@@ -297,7 +300,7 @@ def _build_about_body(lang, breadcrumb_label):
             f'<a href="/eu/terms.html">EU Terms of Service</a>'
             f'</div>'
             f'<p class="content-meta">NP · 대한민국 서울 · <a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></p>'
-            f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/contact/">문의하기 →</a></div>'
+            f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">PRO 가격 →</a><a href="/contact/">문의하기 →</a></div>'
             f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
             f'</div></main>'
         )
@@ -326,7 +329,7 @@ def _build_about_body(lang, breadcrumb_label):
         f'<a href="/privacy.html">Korea Privacy Policy</a>'
         f'</div>'
         f'<p class="content-meta">NP · Seoul, Republic of Korea · <a href="mailto:contact@npsomewhere.com">contact@npsomewhere.com</a></p>'
-        f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/contact/">Contact →</a></div>'
+        f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">PRO pricing →</a><a href="/en/contact/">Contact →</a></div>'
         f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
         f'</div></main>'
     )
@@ -385,7 +388,7 @@ def _build_contact_body(lang, breadcrumb_label):
             f'<tr><td>European Union (EN)</td><td><a href="/eu/privacy.html">EU Privacy Policy</a></td><td><a href="/eu/terms.html">EU Terms of Service</a></td></tr>'
             f'<tr><td>EU (FR / DE / ES)</td><td><a href="/eu/fr/privacy.html">FR</a> · <a href="/eu/de/privacy.html">DE</a> · <a href="/eu/es/privacy.html">ES</a></td><td><a href="/eu/fr/terms.html">FR</a> · <a href="/eu/de/terms.html">DE</a> · <a href="/eu/es/terms.html">ES</a></td></tr>'
             f'</tbody></table></div>'
-            f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/about/">SOMEWHERE 소개 →</a></div>'
+            f'<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">PRO 가격 →</a><a href="/about/">SOMEWHERE 소개 →</a></div>'
             f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
             f'</div></main>'
         )
@@ -411,7 +414,7 @@ def _build_contact_body(lang, breadcrumb_label):
         f'<tr><td>European Union (EN)</td><td><a href="/eu/privacy.html">EU Privacy Policy</a></td><td><a href="/eu/terms.html">EU Terms of Service</a></td></tr>'
         f'<tr><td>EU (FR / DE / ES)</td><td><a href="/eu/fr/privacy.html">FR</a> · <a href="/eu/de/privacy.html">DE</a> · <a href="/eu/es/privacy.html">ES</a></td><td><a href="/eu/fr/terms.html">FR</a> · <a href="/eu/de/terms.html">DE</a> · <a href="/eu/es/terms.html">ES</a></td></tr>'
         f'</tbody></table></div>'
-        f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/about/">About SOMEWHERE →</a></div>'
+        f'<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">PRO pricing →</a><a href="/en/about/">About SOMEWHERE →</a></div>'
         f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
         f'</div></main>'
     )
@@ -483,7 +486,7 @@ def _build_compare_wanderlog(lang, breadcrumb_label):
                     ("지도 및 동선", "구글 지도 기반 날짜별 동선, 장소·공개 목록 가져오기", "구글 지도 기반 동선, 경로 최적화 (유료)"),
                     ("경비 기록 및 정산", "50개 통화(여행당 최대 3개), 영수증 최대 10장 AI 스캔, 개인 지출 분리, 공동 경비", "예산·비용 분할 지원"),
                     ("준비물 및 바우처", "공유·개인 준비물, 바우처 사진·PDF 오프라인 저장, 비공개 티켓(PRO)", "체크리스트 및 예약 첨부"),
-                    ("기준 유료 요금", "월 ₩3,900 ($2.59) / 연 ₩29,000 ($19.99) — 스토어별 상이", "Pro 구독 별도 제공 (스토어별 상이)"),
+                    ("기준 유료 가격", "월 ₩3,900 ($2.59) / 연 ₩29,000 ($19.99) — 스토어별 상이", "Pro 구독 별도 제공 (스토어별 상이)"),
                 ],
             )
             + '<h2>언제 SOMEWHERE를 고르면 좋을까요?</h2>'
@@ -497,7 +500,7 @@ def _build_compare_wanderlog(lang, breadcrumb_label):
             '<li>PC 웹 브라우저에서 넓은 화면으로 장거리 로드트립을 중심으로 편집하고 싶을 때</li>'
             '<li>영어 중심의 여행 커뮤니티 가이드와 웹 기반 예약 연동 워크플로우가 필요할 때</li>'
             '</ul>'
-            '<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/features/expense/">경비 정산 자세히 →</a><a href="/features/map/">동선 지도 자세히 →</a></div>'
+            '<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">PRO 가격 →</a><a href="/features/expense/">경비 정산 자세히 →</a><a href="/features/map/">동선 지도 자세히 →</a></div>'
             f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
             '</div></main>'
         )
@@ -533,7 +536,7 @@ def _build_compare_wanderlog(lang, breadcrumb_label):
         '<li>You want a full desktop web browser editor as your primary trip workspace.</li>'
         '<li>You rely on English web guides and desktop-first road-trip planning workflows.</li>'
         '</ul>'
-        '<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/features/expense/">Expense splitting →</a><a href="/en/features/map/">Route maps →</a></div>'
+        '<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">PRO pricing →</a><a href="/en/features/expense/">Expense splitting →</a><a href="/en/features/map/">Route maps →</a></div>'
         f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
         '</div></main>'
     )
@@ -577,7 +580,7 @@ def _build_compare_spreadsheets(lang, breadcrumb_label):
                     ("권한 관리", "친구별 일정·지출 편집 권한 개별 설정", "문서·폴더마다 각각 공유 설정"),
                 ],
             )
-            + '<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">요금 및 PRO →</a><a href="/features/expense/">경비 정산 자세히 →</a><a href="/features/vouchers/">바우처 보관 자세히 →</a></div>'
+            + '<div class="content-inline-links"><a href="/features/">기능 전체 보기 →</a><a href="/pricing/">PRO 가격 →</a><a href="/features/expense/">경비 정산 자세히 →</a><a href="/features/vouchers/">바우처 보관 자세히 →</a></div>'
             f'<p class="content-meta">최종 업데이트: {CONTENT_LASTMOD}</p>'
             '</div></main>'
         )
@@ -600,7 +603,7 @@ def _build_compare_spreadsheets(lang, breadcrumb_label):
                 ("Member permissions", "Per-friend itinerary and expense edit permissions", "Separate sharing settings in every tool"),
             ],
         )
-        + '<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">Pricing &amp; PRO →</a><a href="/en/features/expense/">Expense splitting →</a><a href="/en/features/vouchers/">Vouchers &amp; tickets →</a></div>'
+        + '<div class="content-inline-links"><a href="/en/features/">All features →</a><a href="/en/pricing/">PRO pricing →</a><a href="/en/features/expense/">Expense splitting →</a><a href="/en/features/vouchers/">Vouchers &amp; tickets →</a></div>'
         f'<p class="content-meta">Last updated: {CONTENT_LASTMOD}</p>'
         '</div></main>'
     )
@@ -662,8 +665,8 @@ def build_content_pages(output, data, *, feature_pages, feature_languages, featu
     # 2. Pricing, About, Contact (all 8 languages)
     for slug, builder, meta, inc_app in [
         ("pricing", _build_pricing_body, {
-            "ko": ("요금 및 SOMEWHERE PRO", "SOMEWHERE 무료 플랜과 SOMEWHERE PRO의 기준 요금(월 ₩3,900 · 연 ₩29,000), 7일 무료 체험, 기능별 한도 비교와 AI 크레딧 기준을 확인해 보세요"),
-            "en": ("Pricing & SOMEWHERE PRO", "Compare SOMEWHERE Free vs SOMEWHERE PRO limits, reference prices ($2.59/mo, $19.99/yr, ₩3,900/mo, ₩29,000/yr), 7-day trial, and AI credit usage."),
+            "ko": ("SOMEWHERE PRO 가격", "SOMEWHERE 무료 플랜과 SOMEWHERE PRO의 기준 가격(월 ₩3,900 · 연 ₩29,000), 연간 구독 7일 무료 체험, 기능별 한도 비교와 크레딧 기준을 확인해 보세요"),
+            "en": ("SOMEWHERE PRO Pricing", "Compare SOMEWHERE Free vs SOMEWHERE PRO limits, reference prices ($2.59/mo, $19.99/yr, ₩3,900/mo, ₩29,000/yr), 7-day annual plan trial, and credit usage."),
             **{l: (PRICING_COPY[l]["title"], PRICING_COPY[l]["desc"]) for l in PRICING_COPY},
         }, True),
         ("about", _build_about_body, {

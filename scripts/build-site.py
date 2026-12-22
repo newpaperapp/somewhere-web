@@ -46,7 +46,7 @@ FEATURE_PAGES = {"expense": "2026-12-08", "map": "2026-11-27", "together": "2026
                  "packing": "2026-11-27", "vouchers": "2026-12-04"}
 FEATURE_LANGUAGES = ["ko", "en", "ja", "zh-CN", "zh-TW", "fr", "de", "es"]
 IMPORT_PLACE_LANGUAGES = ["ko", "en"]
-LANDING_LASTMOD = "2026-12-10"
+LANDING_LASTMOD = "2026-12-22"
 IMPORT_PLACE_LASTMOD = "2026-12-10"
 PROTECTED_HTML = {"join/index.html", "privacy/index.html", "terms/index.html"}
 APP_SCREENSHOT_TEMPLATES = [
@@ -1225,7 +1225,7 @@ def write_llms_full(output, llms_text):
         "SOMEWHERE is free to download on the App Store and Google Play. Optional SOMEWHERE PRO subscriptions unlock higher limits, ad removal, and extra features. Prices vary by store, country, and currency.\n\n"
         "- Reference Monthly Price: ₩3,900 (KRW) / $2.59 (USD)\n"
         "- Reference Annual Price: ₩29,000 (KRW) / $19.99 (USD)\n"
-        "- Free Trial: 7-day free trial (when no seasonal event is active)\n\n"
+        "- Free Trial: 7-day free trial on the annual plan only (when no seasonal event is active)\n\n"
         "| Feature | Free | SOMEWHERE PRO |\n"
         "| --- | --- | --- |\n"
         "| Trips | 5 | 300 |\n"
@@ -1236,10 +1236,11 @@ def write_llms_full(output, llms_text):
         "| Shared tickets / vouchers | 4 | 100 |\n"
         "| Private tickets / vouchers | Not available | 100 |\n"
         "| Expense / shared-fund photos | None | 1 per item |\n"
-        "| AI credits | 10 sign-up bonus + 10 per rewarded ad (up to 30/day UTC) | 300 every Monday at 00:00 UTC (non-rollover) |\n"
+        "| Credits | 10-credit sign-up bonus | 300 credits every Monday at 00:00 UTC (non-rollover) |\n"
+        "| Credits from watching ads | 10 credits per ad (up to 30 ads per day, UTC) | 10 credits per ad (up to 30 ads per day, UTC) |\n"
         "| CSV expense export | Not available | Included |\n"
         "| Live Activities / Live Updates / Now bar | Not available | Included (supported devices) |\n"
-        "| General ads | Shown (banner / rewarded) | Removed (affiliate links may appear) |\n"
+        "| General ads | Shown | Removed (affiliate links may appear) |\n"
     )
     sections.append("## Detailed Feature Reference (English)")
     for slug in FEATURE_PAGES:
