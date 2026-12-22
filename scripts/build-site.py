@@ -400,6 +400,8 @@ def organization_schema():
         "sameAs": [
             "https://apps.apple.com/app/id6780403625",
             "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere",
+            "https://www.instagram.com/np_somewhere",
+            "https://www.threads.com/@np_somewhere",
         ],
         "contactPoint": {
             "@type": "ContactPoint",
