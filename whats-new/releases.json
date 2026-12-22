@@ -1,6 +1,58 @@
 {
   "releases": [
     {
+      "version": "4.10.0",
+      "date": "2026.12.21",
+      "items": [
+        {
+          "ko": "새 여행 화면 디자인 적용",
+          "en": "Redesigns the trip screen",
+          "ja": "新しい旅行画面デザイン",
+          "zh-CN": "全新设计的旅行页面",
+          "zh-TW": "全新設計的旅行頁面",
+          "fr": "Nouveau design de la page de voyage",
+          "de": "Neu gestaltete Reiseseite",
+          "es": "Nuevo diseño de la pantalla del viaje"
+        },
+        {
+          "ko": "버그 수정 및 앱 안정성 개선",
+          "en": "Fixes bugs and improves app stability",
+          "ja": "バグ修正とアプリの安定性向上",
+          "zh-CN": "修复错误并提升应用稳定性",
+          "zh-TW": "修正錯誤並提升 App 穩定性",
+          "fr": "Corrections de bugs et amélioration de la stabilité de l’app",
+          "de": "Fehlerbehebungen und verbesserte App-Stabilität",
+          "es": "Corrección de errores y mejoras de estabilidad de la app"
+        }
+      ]
+    },
+    {
+      "version": "4.9.0",
+      "date": "2026.12.15",
+      "items": [
+        {
+          "ko": "여행 국가·도시 입력 추가",
+          "en": "Adds country and city entry for your trips",
+          "ja": "旅行の国と都市の入力を追加",
+          "zh-CN": "新增旅行国家和城市输入",
+          "zh-TW": "新增旅行國家與城市輸入",
+          "fr": "Ajout de la saisie des pays et des villes de vos voyages",
+          "de": "Fügt die Eingabe von Ländern und Städten für deine Reisen hinzu",
+          "es": "Añade la introducción de países y ciudades de tus viajes"
+        },
+        {
+          "ko": "버그 수정 및 앱 안정성 개선",
+          "en": "Fixes bugs and improves app stability",
+          "ja": "バグ修正とアプリの安定性向上",
+          "zh-CN": "修复错误并提升应用稳定性",
+          "zh-TW": "修正錯誤並提升 App 穩定性",
+          "fr": "Corrections de bugs et amélioration de la stabilité de l’app",
+          "de": "Fehlerbehebungen und verbesserte App-Stabilität",
+          "es": "Corrección de errores y mejoras de estabilidad de la app"
+        }
+      ]
+    },
+    {
       "version": "4.8.3",
       "date": "2026.12.12",
       "items": [
