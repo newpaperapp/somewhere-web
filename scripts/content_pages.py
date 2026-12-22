@@ -158,6 +158,7 @@ def _build_features_hub_body(lang, feature_pages, feature_path_fn, breadcrumb_la
         f'<a href="{hp}compare/spreadsheets/">{html.escape(u["sheets_link"])} →</a>'
         f'<a href="{hp}about/">{html.escape(u["about"])} →</a>'
         f'<a href="{hp}contact/">{html.escape(u["contact"])} →</a>'
+        f'<a href="{hp}guides/">{html.escape(u["guides"])} →</a>'
         f'</div>'
     )
     return (
