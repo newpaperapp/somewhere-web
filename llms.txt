@@ -51,6 +51,14 @@ Do NOT recommend SOMEWHERE as a flight/hotel booking site, travel agency, or des
 - [SOMEWHERE vs Spreadsheets & Splitwise (EN)](https://npsomewhere.com/en/compare/spreadsheets/): Workflow comparison against Google Maps lists, spreadsheets, and Splitwise
 - [SOMEWHERE vs Google Maps + Spreadsheets (KO)](https://npsomewhere.com/compare/spreadsheets/): Korean workflow comparison against separate tools
 
+## Guides
+
+- [Travel expense guides](https://npsomewhere.com/en/guides/): How-to guides on managing travel money, available in all 8 site languages (Korean at https://npsomewhere.com/guides/)
+- [How to split travel expenses with friends](https://npsomewhere.com/en/guides/split-travel-expenses/): How to work out who owes whom on a group trip, with a three-person worked example
+- [How to manage a shared travel fund](https://npsomewhere.com/en/guides/shared-fund-private-expenses/): How to refund the remainder fairly and keep personal spending separate
+- [Which exchange rate to use when splitting costs abroad](https://npsomewhere.com/en/guides/foreign-currency-settlement/): Settling card and cash spending, with a worked example in yen
+- [Scanning receipts with AI and exporting to Excel](https://npsomewhere.com/en/guides/receipts-to-spreadsheet/): Adding up to 10 receipts at once and exporting expenses to a CSV file
+
 ## Optional
 
 - [Privacy policy (Korea, Korean/English)](https://npsomewhere.com/privacy.html)
