@@ -34,98 +34,98 @@
     {
       "source": "1-apple-de-trips.png",
       "output": "assets/img/screens/1-apple-de-trips.webp",
-      "before": 1632933,
-      "after": 212210
+      "before": 1559674,
+      "after": 231310
     },
     {
       "source": "1-apple-de-trips.png",
       "output": "assets/img/screens/1-apple-de-trips-600w.webp",
-      "before": 1632933,
-      "after": 104916
+      "before": 1559674,
+      "after": 103394
     },
     {
       "source": "1-apple-en-trips.png",
       "output": "assets/img/screens/1-apple-en-trips.webp",
-      "before": 1627287,
-      "after": 208566
+      "before": 1555422,
+      "after": 227830
     },
     {
       "source": "1-apple-en-trips.png",
       "output": "assets/img/screens/1-apple-en-trips-600w.webp",
-      "before": 1627287,
-      "after": 102552
+      "before": 1555422,
+      "after": 101140
     },
     {
       "source": "1-apple-es-trips.png",
       "output": "assets/img/screens/1-apple-es-trips.webp",
-      "before": 1635285,
-      "after": 212426
+      "before": 1562078,
+      "after": 227202
     },
     {
       "source": "1-apple-es-trips.png",
       "output": "assets/img/screens/1-apple-es-trips-600w.webp",
-      "before": 1635285,
-      "after": 104540
+      "before": 1562078,
+      "after": 103098
     },
     {
       "source": "1-apple-fr-trips.png",
       "output": "assets/img/screens/1-apple-fr-trips.webp",
-      "before": 1640174,
-      "after": 214520
+      "before": 1566544,
+      "after": 233242
     },
     {
       "source": "1-apple-fr-trips.png",
       "output": "assets/img/screens/1-apple-fr-trips-600w.webp",
-      "before": 1640174,
-      "after": 105828
+      "before": 1566544,
+      "after": 104338
     },
     {
       "source": "1-apple-ja-trips.png",
       "output": "assets/img/screens/1-apple-ja-trips.webp",
-      "before": 1631733,
-      "after": 211920
+      "before": 1559730,
+      "after": 231642
     },
     {
       "source": "1-apple-ja-trips.png",
       "output": "assets/img/screens/1-apple-ja-trips-600w.webp",
-      "before": 1631733,
-      "after": 104730
+      "before": 1559730,
+      "after": 103224
     },
     {
       "source": "1-apple-ko-trips.png",
       "output": "assets/img/screens/1-apple-ko-trips.webp",
-      "before": 1627651,
-      "after": 209900
+      "before": 1555119,
+      "after": 229264
     },
     {
       "source": "1-apple-ko-trips.png",
       "output": "assets/img/screens/1-apple-ko-trips-600w.webp",
-      "before": 1627651,
-      "after": 103404
+      "before": 1555119,
+      "after": 101794
     },
     {
       "source": "1-apple-zh-cn-trips.png",
       "output": "assets/img/screens/1-apple-zh-cn-trips.webp",
-      "before": 1634836,
-      "after": 212066
+      "before": 1562784,
+      "after": 231182
     },
     {
       "source": "1-apple-zh-cn-trips.png",
       "output": "assets/img/screens/1-apple-zh-cn-trips-600w.webp",
-      "before": 1634836,
-      "after": 105446
+      "before": 1562784,
+      "after": 103142
     },
     {
       "source": "1-apple-zh-tw-trips.png",
       "output": "assets/img/screens/1-apple-zh-tw-trips.webp",
-      "before": 1636195,
-      "after": 213158
+      "before": 1564174,
+      "after": 232120
     },
     {
       "source": "1-apple-zh-tw-trips.png",
       "output": "assets/img/screens/1-apple-zh-tw-trips-600w.webp",
-      "before": 1636195,
-      "after": 105732
+      "before": 1564174,
+      "after": 103302
     },
     {
       "source": "10-apple-de-supplies.png",
@@ -142,38 +142,38 @@
     {
       "source": "10-apple-de-ticket.png",
       "output": "assets/img/screens/10-apple-de-ticket.webp",
-      "before": 355010,
-      "after": 73766
+      "before": 356971,
+      "after": 74660
     },
     {
       "source": "10-apple-de-ticket.png",
       "output": "assets/img/screens/10-apple-de-ticket-600w.webp",
-      "before": 355010,
-      "after": 42234
+      "before": 356971,
+      "after": 42564
     },
     {
       "source": "10-apple-en-supplies.png",
       "output": "assets/img/screens/10-apple-en-supplies.webp",
-      "before": 308806,
-      "after": 56662
+      "before": 308033,
+      "after": 56528
     },
     {
       "source": "10-apple-en-supplies.png",
       "output": "assets/img/screens/10-apple-en-supplies-600w.webp",
-      "before": 308806,
-      "after": 31138
+      "before": 308033,
+      "after": 31006
     },
     {
       "source": "10-apple-en-ticket.png",
       "output": "assets/img/screens/10-apple-en-ticket.webp",
-      "before": 349692,
-      "after": 73086
+      "before": 358824,
+      "after": 75190
     },
     {
       "source": "10-apple-en-ticket.png",
       "output": "assets/img/screens/10-apple-en-ticket-600w.webp",
-      "before": 349692,
-      "after": 41562
+      "before": 358824,
+      "after": 42982
     },
     {
       "source": "10-apple-es-supplies.png",
@@ -190,14 +190,14 @@
     {
       "source": "10-apple-es-ticket.png",
       "output": "assets/img/screens/10-apple-es-ticket.webp",
-      "before": 359846,
-      "after": 75660
+      "before": 365898,
+      "after": 78012
     },
     {
       "source": "10-apple-es-ticket.png",
       "output": "assets/img/screens/10-apple-es-ticket-600w.webp",
-      "before": 359846,
-      "after": 43840
+      "before": 365898,
+      "after": 45120
     },
     {
       "source": "10-apple-fr-supplies.png",
@@ -214,14 +214,14 @@
     {
       "source": "10-apple-fr-ticket.png",
       "output": "assets/img/screens/10-apple-fr-ticket.webp",
-      "before": 358960,
-      "after": 75208
+      "before": 362595,
+      "after": 77284
     },
     {
       "source": "10-apple-fr-ticket.png",
       "output": "assets/img/screens/10-apple-fr-ticket-600w.webp",
-      "before": 358960,
-      "after": 43040
+      "before": 362595,
+      "after": 43926
     },
     {
       "source": "10-apple-ja-supplies.png",
@@ -238,14 +238,14 @@
     {
       "source": "10-apple-ja-ticket.png",
       "output": "assets/img/screens/10-apple-ja-ticket.webp",
-      "before": 346864,
-      "after": 70890
+      "before": 352378,
+      "after": 72708
     },
     {
       "source": "10-apple-ja-ticket.png",
       "output": "assets/img/screens/10-apple-ja-ticket-600w.webp",
-      "before": 346864,
-      "after": 39442
+      "before": 352378,
+      "after": 40484
     },
     {
       "source": "10-apple-ko-supplies.png",
@@ -262,14 +262,14 @@
     {
       "source": "10-apple-ko-ticket.png",
       "output": "assets/img/screens/10-apple-ko-ticket.webp",
-      "before": 325932,
-      "after": 63696
+      "before": 328428,
+      "after": 64376
     },
     {
       "source": "10-apple-ko-ticket.png",
       "output": "assets/img/screens/10-apple-ko-ticket-600w.webp",
-      "before": 325932,
-      "after": 36236
+      "before": 328428,
+      "after": 36736
     },
     {
       "source": "10-apple-zh-cn-supplies.png",
@@ -286,14 +286,14 @@
     {
       "source": "10-apple-zh-cn-ticket.png",
       "output": "assets/img/screens/10-apple-zh-cn-ticket.webp",
-      "before": 343537,
-      "after": 70688
+      "before": 347021,
+      "after": 72336
     },
     {
       "source": "10-apple-zh-cn-ticket.png",
       "output": "assets/img/screens/10-apple-zh-cn-ticket-600w.webp",
-      "before": 343537,
-      "after": 39856
+      "before": 347021,
+      "after": 40744
     },
     {
       "source": "10-apple-zh-tw-supplies.png",
@@ -310,206 +310,206 @@
     {
       "source": "10-apple-zh-tw-ticket.png",
       "output": "assets/img/screens/10-apple-zh-tw-ticket.webp",
-      "before": 353204,
-      "after": 74376
+      "before": 356773,
+      "after": 75790
     },
     {
       "source": "10-apple-zh-tw-ticket.png",
       "output": "assets/img/screens/10-apple-zh-tw-ticket-600w.webp",
-      "before": 353204,
-      "after": 41194
+      "before": 356773,
+      "after": 42102
     },
     {
       "source": "2-android-de-tripmap.png",
       "output": "assets/img/screens/2-android-de-tripmap.webp",
-      "before": 549724,
-      "after": 122056
+      "before": 551540,
+      "after": 122622
     },
     {
       "source": "2-android-de-tripmap.png",
       "output": "assets/img/screens/2-android-de-tripmap-600w.webp",
-      "before": 549724,
-      "after": 73794
+      "before": 551540,
+      "after": 74302
     },
     {
       "source": "2-android-en-tripmap.png",
       "output": "assets/img/screens/2-android-en-tripmap.webp",
-      "before": 551972,
-      "after": 122344
+      "before": 553713,
+      "after": 122882
     },
     {
       "source": "2-android-en-tripmap.png",
       "output": "assets/img/screens/2-android-en-tripmap-600w.webp",
-      "before": 551972,
-      "after": 73792
+      "before": 553713,
+      "after": 74460
     },
     {
       "source": "2-android-es-tripmap.png",
       "output": "assets/img/screens/2-android-es-tripmap.webp",
-      "before": 550768,
-      "after": 122220
+      "before": 552515,
+      "after": 122762
     },
     {
       "source": "2-android-es-tripmap.png",
       "output": "assets/img/screens/2-android-es-tripmap-600w.webp",
-      "before": 550768,
-      "after": 73598
+      "before": 552515,
+      "after": 74070
     },
     {
       "source": "2-android-fr-tripmap.png",
       "output": "assets/img/screens/2-android-fr-tripmap.webp",
-      "before": 549199,
-      "after": 121938
+      "before": 550847,
+      "after": 122552
     },
     {
       "source": "2-android-fr-tripmap.png",
       "output": "assets/img/screens/2-android-fr-tripmap-600w.webp",
-      "before": 549199,
-      "after": 73484
+      "before": 550847,
+      "after": 74106
     },
     {
       "source": "2-android-ja-tripmap.png",
       "output": "assets/img/screens/2-android-ja-tripmap.webp",
-      "before": 542723,
-      "after": 120770
+      "before": 543368,
+      "after": 121592
     },
     {
       "source": "2-android-ja-tripmap.png",
       "output": "assets/img/screens/2-android-ja-tripmap-600w.webp",
-      "before": 542723,
-      "after": 74302
+      "before": 543368,
+      "after": 74566
     },
     {
       "source": "2-android-ko-tripmap.png",
       "output": "assets/img/screens/2-android-ko-tripmap.webp",
-      "before": 515945,
-      "after": 114990
+      "before": 516469,
+      "after": 115400
     },
     {
       "source": "2-android-ko-tripmap.png",
       "output": "assets/img/screens/2-android-ko-tripmap-600w.webp",
-      "before": 515945,
-      "after": 69454
+      "before": 516469,
+      "after": 69654
     },
     {
       "source": "2-android-zh-cn-tripmap.png",
       "output": "assets/img/screens/2-android-zh-cn-tripmap.webp",
-      "before": 555639,
-      "after": 124392
+      "before": 556542,
+      "after": 125006
     },
     {
       "source": "2-android-zh-cn-tripmap.png",
       "output": "assets/img/screens/2-android-zh-cn-tripmap-600w.webp",
-      "before": 555639,
-      "after": 75980
+      "before": 556542,
+      "after": 76442
     },
     {
       "source": "2-android-zh-tw-tripmap.png",
       "output": "assets/img/screens/2-android-zh-tw-tripmap.webp",
-      "before": 559134,
-      "after": 125316
+      "before": 559843,
+      "after": 125902
     },
     {
       "source": "2-android-zh-tw-tripmap.png",
       "output": "assets/img/screens/2-android-zh-tw-tripmap-600w.webp",
-      "before": 559134,
-      "after": 76130
+      "before": 559843,
+      "after": 76566
     },
     {
       "source": "3-apple-de-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-de-tablet-tripmap.webp",
-      "before": 938715,
-      "after": 196784
+      "before": 937356,
+      "after": 197356
     },
     {
       "source": "3-apple-de-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-de-tablet-tripmap-960w.webp",
-      "before": 938715,
-      "after": 67270
+      "before": 937356,
+      "after": 67314
     },
     {
       "source": "3-apple-en-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-en-tablet-tripmap.webp",
-      "before": 940942,
-      "after": 197118
+      "before": 939539,
+      "after": 197224
     },
     {
       "source": "3-apple-en-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-en-tablet-tripmap-960w.webp",
-      "before": 940942,
-      "after": 67398
+      "before": 939539,
+      "after": 67448
     },
     {
       "source": "3-apple-es-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-es-tablet-tripmap.webp",
-      "before": 937861,
-      "after": 196850
+      "before": 936645,
+      "after": 197248
     },
     {
       "source": "3-apple-es-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-es-tablet-tripmap-960w.webp",
-      "before": 937861,
-      "after": 67516
+      "before": 936645,
+      "after": 67474
     },
     {
       "source": "3-apple-fr-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-fr-tablet-tripmap.webp",
-      "before": 936785,
-      "after": 196842
+      "before": 935612,
+      "after": 196964
     },
     {
       "source": "3-apple-fr-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-fr-tablet-tripmap-960w.webp",
-      "before": 936785,
-      "after": 67368
+      "before": 935612,
+      "after": 67390
     },
     {
       "source": "3-apple-ja-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-ja-tablet-tripmap.webp",
-      "before": 946113,
-      "after": 199096
+      "before": 944738,
+      "after": 199436
     },
     {
       "source": "3-apple-ja-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-ja-tablet-tripmap-960w.webp",
-      "before": 946113,
-      "after": 67748
+      "before": 944738,
+      "after": 67926
     },
     {
       "source": "3-apple-ko-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-ko-tablet-tripmap.webp",
-      "before": 862464,
-      "after": 181740
+      "before": 861113,
+      "after": 182418
     },
     {
       "source": "3-apple-ko-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-ko-tablet-tripmap-960w.webp",
-      "before": 862464,
-      "after": 63136
+      "before": 861113,
+      "after": 63244
     },
     {
       "source": "3-apple-zh-cn-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-zh-cn-tablet-tripmap.webp",
-      "before": 954945,
-      "after": 201792
+      "before": 953733,
+      "after": 202024
     },
     {
       "source": "3-apple-zh-cn-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-zh-cn-tablet-tripmap-960w.webp",
-      "before": 954945,
-      "after": 68312
+      "before": 953733,
+      "after": 68410
     },
     {
       "source": "3-apple-zh-tw-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-zh-tw-tablet-tripmap.webp",
-      "before": 957358,
-      "after": 202148
+      "before": 954579,
+      "after": 202104
     },
     {
       "source": "3-apple-zh-tw-tablet-tripmap.png",
       "output": "assets/img/screens/3-apple-zh-tw-tablet-tripmap-960w.webp",
-      "before": 957358,
-      "after": 68026
+      "before": 954579,
+      "after": 68086
     },
     {
       "source": "4-apple-de-live-activities-dynamic-island.png",
@@ -706,290 +706,290 @@
     {
       "source": "6-apple-de-expense.png",
       "output": "assets/img/screens/6-apple-de-expense.webp",
-      "before": 448580,
-      "after": 108178
+      "before": 448848,
+      "after": 108282
     },
     {
       "source": "6-apple-de-expense.png",
       "output": "assets/img/screens/6-apple-de-expense-600w.webp",
-      "before": 448580,
-      "after": 62712
+      "before": 448848,
+      "after": 62802
     },
     {
       "source": "6-apple-en-expense.png",
       "output": "assets/img/screens/6-apple-en-expense.webp",
-      "before": 450593,
-      "after": 109298
+      "before": 450512,
+      "after": 109594
     },
     {
       "source": "6-apple-en-expense.png",
       "output": "assets/img/screens/6-apple-en-expense-600w.webp",
-      "before": 450593,
-      "after": 63968
+      "before": 450512,
+      "after": 64070
     },
     {
       "source": "6-apple-es-expense.png",
       "output": "assets/img/screens/6-apple-es-expense.webp",
-      "before": 447131,
-      "after": 107020
+      "before": 448294,
+      "after": 107414
     },
     {
       "source": "6-apple-es-expense.png",
       "output": "assets/img/screens/6-apple-es-expense-600w.webp",
-      "before": 447131,
-      "after": 62448
+      "before": 448294,
+      "after": 62616
     },
     {
       "source": "6-apple-fr-expense.png",
       "output": "assets/img/screens/6-apple-fr-expense.webp",
-      "before": 448930,
-      "after": 107942
+      "before": 449973,
+      "after": 108290
     },
     {
       "source": "6-apple-fr-expense.png",
       "output": "assets/img/screens/6-apple-fr-expense-600w.webp",
-      "before": 448930,
-      "after": 62666
+      "before": 449973,
+      "after": 62862
     },
     {
       "source": "6-apple-ja-expense.png",
       "output": "assets/img/screens/6-apple-ja-expense.webp",
-      "before": 440012,
-      "after": 104438
+      "before": 440957,
+      "after": 104752
     },
     {
       "source": "6-apple-ja-expense.png",
       "output": "assets/img/screens/6-apple-ja-expense-600w.webp",
-      "before": 440012,
-      "after": 60904
+      "before": 440957,
+      "after": 61178
     },
     {
       "source": "6-apple-ko-expense.png",
       "output": "assets/img/screens/6-apple-ko-expense.webp",
-      "before": 412364,
-      "after": 97706
+      "before": 412451,
+      "after": 97860
     },
     {
       "source": "6-apple-ko-expense.png",
       "output": "assets/img/screens/6-apple-ko-expense-600w.webp",
-      "before": 412364,
-      "after": 56128
+      "before": 412451,
+      "after": 56186
     },
     {
       "source": "6-apple-zh-cn-expense.png",
       "output": "assets/img/screens/6-apple-zh-cn-expense.webp",
-      "before": 429910,
-      "after": 101416
+      "before": 430536,
+      "after": 101768
     },
     {
       "source": "6-apple-zh-cn-expense.png",
       "output": "assets/img/screens/6-apple-zh-cn-expense-600w.webp",
-      "before": 429910,
-      "after": 59216
+      "before": 430536,
+      "after": 59430
     },
     {
       "source": "6-apple-zh-tw-expense.png",
       "output": "assets/img/screens/6-apple-zh-tw-expense.webp",
-      "before": 431428,
-      "after": 102244
+      "before": 432108,
+      "after": 102534
     },
     {
       "source": "6-apple-zh-tw-expense.png",
       "output": "assets/img/screens/6-apple-zh-tw-expense-600w.webp",
-      "before": 431428,
-      "after": 59372
+      "before": 432108,
+      "after": 59526
     },
     {
       "source": "7-apple-de-tripmates.png",
       "output": "assets/img/screens/7-apple-de-tripmates.webp",
-      "before": 426825,
-      "after": 80488
+      "before": 433790,
+      "after": 83032
     },
     {
       "source": "7-apple-de-tripmates.png",
       "output": "assets/img/screens/7-apple-de-tripmates-600w.webp",
-      "before": 426825,
-      "after": 42716
+      "before": 433790,
+      "after": 43428
     },
     {
       "source": "7-apple-en-tripmates.png",
       "output": "assets/img/screens/7-apple-en-tripmates.webp",
-      "before": 412881,
-      "after": 74846
+      "before": 419118,
+      "after": 77824
     },
     {
       "source": "7-apple-en-tripmates.png",
       "output": "assets/img/screens/7-apple-en-tripmates-600w.webp",
-      "before": 412881,
-      "after": 39626
+      "before": 419118,
+      "after": 40468
     },
     {
       "source": "7-apple-es-tripmates.png",
       "output": "assets/img/screens/7-apple-es-tripmates.webp",
-      "before": 427112,
-      "after": 80320
+      "before": 433876,
+      "after": 83018
     },
     {
       "source": "7-apple-es-tripmates.png",
       "output": "assets/img/screens/7-apple-es-tripmates-600w.webp",
-      "before": 427112,
-      "after": 42680
+      "before": 433876,
+      "after": 43578
     },
     {
       "source": "7-apple-fr-tripmates.png",
       "output": "assets/img/screens/7-apple-fr-tripmates.webp",
-      "before": 427688,
-      "after": 80598
+      "before": 434796,
+      "after": 83400
     },
     {
       "source": "7-apple-fr-tripmates.png",
       "output": "assets/img/screens/7-apple-fr-tripmates-600w.webp",
-      "before": 427688,
-      "after": 42820
+      "before": 434796,
+      "after": 43856
     },
     {
       "source": "7-apple-ja-tripmates.png",
       "output": "assets/img/screens/7-apple-ja-tripmates.webp",
-      "before": 423649,
-      "after": 78712
+      "before": 431157,
+      "after": 81184
     },
     {
       "source": "7-apple-ja-tripmates.png",
       "output": "assets/img/screens/7-apple-ja-tripmates-600w.webp",
-      "before": 423649,
-      "after": 41194
+      "before": 431157,
+      "after": 42134
     },
     {
       "source": "7-apple-ko-tripmates.png",
       "output": "assets/img/screens/7-apple-ko-tripmates.webp",
-      "before": 402509,
-      "after": 71220
+      "before": 409159,
+      "after": 73770
     },
     {
       "source": "7-apple-ko-tripmates.png",
       "output": "assets/img/screens/7-apple-ko-tripmates-600w.webp",
-      "before": 402509,
-      "after": 37760
+      "before": 409159,
+      "after": 38722
     },
     {
       "source": "7-apple-zh-cn-tripmates.png",
       "output": "assets/img/screens/7-apple-zh-cn-tripmates.webp",
-      "before": 418162,
-      "after": 77936
+      "before": 425639,
+      "after": 79610
     },
     {
       "source": "7-apple-zh-cn-tripmates.png",
       "output": "assets/img/screens/7-apple-zh-cn-tripmates-600w.webp",
-      "before": 418162,
-      "after": 40072
+      "before": 425639,
+      "after": 41074
     },
     {
       "source": "7-apple-zh-tw-tripmates.png",
       "output": "assets/img/screens/7-apple-zh-tw-tripmates.webp",
-      "before": 419416,
-      "after": 77576
+      "before": 426805,
+      "after": 80006
     },
     {
       "source": "7-apple-zh-tw-tripmates.png",
       "output": "assets/img/screens/7-apple-zh-tw-tripmates-600w.webp",
-      "before": 419416,
-      "after": 40124
+      "before": 426805,
+      "after": 41068
     },
     {
       "source": "8-android-de-foldable-trip.png",
       "output": "assets/img/screens/8-android-de-foldable-trip.webp",
-      "before": 797327,
-      "after": 177232
+      "before": 770157,
+      "after": 173544
     },
     {
       "source": "8-android-de-foldable-trip.png",
       "output": "assets/img/screens/8-android-de-foldable-trip-800w.webp",
-      "before": 797327,
-      "after": 63632
+      "before": 770157,
+      "after": 63206
     },
     {
       "source": "8-android-en-foldable-trip.png",
       "output": "assets/img/screens/8-android-en-foldable-trip.webp",
-      "before": 760913,
-      "after": 163206
+      "before": 733355,
+      "after": 158686
     },
     {
       "source": "8-android-en-foldable-trip.png",
       "output": "assets/img/screens/8-android-en-foldable-trip-800w.webp",
-      "before": 760913,
-      "after": 58844
+      "before": 733355,
+      "after": 57982
     },
     {
       "source": "8-android-es-foldable-trip.png",
       "output": "assets/img/screens/8-android-es-foldable-trip.webp",
-      "before": 776967,
-      "after": 169594
+      "before": 747066,
+      "after": 164928
     },
     {
       "source": "8-android-es-foldable-trip.png",
       "output": "assets/img/screens/8-android-es-foldable-trip-800w.webp",
-      "before": 776967,
-      "after": 60568
+      "before": 747066,
+      "after": 59980
     },
     {
       "source": "8-android-fr-foldable-trip.png",
       "output": "assets/img/screens/8-android-fr-foldable-trip.webp",
-      "before": 801394,
-      "after": 178188
+      "before": 756988,
+      "after": 169310
     },
     {
       "source": "8-android-fr-foldable-trip.png",
       "output": "assets/img/screens/8-android-fr-foldable-trip-800w.webp",
-      "before": 801394,
-      "after": 63472
+      "before": 756988,
+      "after": 61790
     },
     {
       "source": "8-android-ja-foldable-trip.png",
       "output": "assets/img/screens/8-android-ja-foldable-trip.webp",
-      "before": 772692,
-      "after": 166302
+      "before": 742596,
+      "after": 163574
     },
     {
       "source": "8-android-ja-foldable-trip.png",
       "output": "assets/img/screens/8-android-ja-foldable-trip-800w.webp",
-      "before": 772692,
-      "after": 59500
+      "before": 742596,
+      "after": 58388
     },
     {
       "source": "8-android-ko-foldable-trip.png",
       "output": "assets/img/screens/8-android-ko-foldable-trip.webp",
-      "before": 707147,
-      "after": 150038
+      "before": 679626,
+      "after": 145626
     },
     {
       "source": "8-android-ko-foldable-trip.png",
       "output": "assets/img/screens/8-android-ko-foldable-trip-800w.webp",
-      "before": 707147,
-      "after": 54858
+      "before": 679626,
+      "after": 53126
     },
     {
       "source": "8-android-zh-cn-foldable-trip.png",
       "output": "assets/img/screens/8-android-zh-cn-foldable-trip.webp",
-      "before": 760804,
-      "after": 163902
+      "before": 731056,
+      "after": 160792
     },
     {
       "source": "8-android-zh-cn-foldable-trip.png",
       "output": "assets/img/screens/8-android-zh-cn-foldable-trip-800w.webp",
-      "before": 760804,
-      "after": 58298
+      "before": 731056,
+      "after": 57086
     },
     {
       "source": "8-android-zh-tw-foldable-trip.png",
       "output": "assets/img/screens/8-android-zh-tw-foldable-trip.webp",
-      "before": 776594,
-      "after": 169246
+      "before": 740066,
+      "after": 164452
     },
     {
       "source": "8-android-zh-tw-foldable-trip.png",
       "output": "assets/img/screens/8-android-zh-tw-foldable-trip-800w.webp",
-      "before": 776594,
-      "after": 58798
+      "before": 740066,
+      "after": 57196
     },
     {
       "source": "assets/img/guide/google-maps/import-place-1.png",
@@ -1031,13 +1031,13 @@
       },
       {
         "output": "assets/fonts/subsets/Pretendard-ko-pages.woff2",
-        "bytes": 65104,
-        "codepointCount": 311
+        "bytes": 65484,
+        "codepointCount": 312
       },
       {
         "output": "assets/fonts/subsets/Pretendard-cjk-common.woff2",
-        "bytes": 10212,
-        "codepointCount": 33
+        "bytes": 9740,
+        "codepointCount": 32
       },
       {
         "output": "assets/fonts/subsets/Pretendard-extra-00.woff2",
