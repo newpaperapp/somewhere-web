@@ -508,7 +508,7 @@ def app_schema(lang, data, version=None):
     return schema
 
 
-def landing(source, lang, data, version=None, is_alias=False):
+def landing(source, lang, data, version=None, is_alias=False, campaign=None):
     document = Document(source)
     dictionary = data["translations"][lang]
     english = data["translations"]["en"]
@@ -555,6 +555,8 @@ def landing(source, lang, data, version=None, is_alias=False):
             attrs["href"] = data["config"]["APP_STORE_URL" if attrs["data-store"] == "ios" else "PLAY_STORE_URL"]
         if node.tag == "html":
             attrs.update({"lang": lang, "data-page-lang": lang})
+            if campaign:
+                attrs["data-campaign"] = campaign
         if node.tag == "head":
             head = node
         for attribute, output in [("data-i18n-aria", "aria-label"), ("data-i18n-title", "title"),
@@ -563,7 +565,8 @@ def landing(source, lang, data, version=None, is_alias=False):
                                   ("data-i18n-reply", "data-reply")]:
             if attribute in attrs:
                 attrs[output] = translate(attrs[attribute])
-        if node.tag == "script" and lang != "ko" and "landing-redirect.js" in attrs.get("src", ""):
+        # Campaign pages, like the root page, may redirect to another language before they render.
+        if node.tag == "script" and lang != "ko" and not campaign and "landing-redirect.js" in attrs.get("src", ""):
             attrs["defer"] = None
         if "data-i18n" in attrs:
             node.children = [html.escape(translate(attrs["data-i18n"]))]
@@ -589,7 +592,8 @@ def landing(source, lang, data, version=None, is_alias=False):
             elif key in {"og:title", "og:image:alt", "twitter:title"}:
                 attrs["content"] = title
             elif key == "og:url":
-                attrs["content"] = url
+                # Social apps may open og:url instead of the shared link, so campaign pages keep their own.
+                attrs["content"] = f"{ORIGIN}/{campaign}/" if campaign else url
             elif key == "og:locale":
                 attrs["content"] = LOCALES[lang]
             elif key == "robots" and is_alias:
@@ -1277,6 +1281,16 @@ def validate(output, data):
     assert [n.attrs["value"] for n in ko_nodes if n.tag == "option" and "selected" in n.attrs] == ["ko"]
     ko_robots = [n.attrs.get("content", "") for n in ko_nodes if n.tag == "meta" and n.attrs.get("name") == "robots"]
     assert ko_robots == ["noindex, follow"], f"Unexpected /ko/ robots meta: {ko_robots}"
+    for key, campaign in data["config"]["CAMPAIGN_PAGES"].items():
+        nodes = list(Document((output / key / "index.html").read_text()).elements())
+        for store, url_key in [("ios", "APP_STORE_URL"), ("android", "PLAY_STORE_URL")]:
+            links = {n.attrs["href"] for n in nodes if n.attrs.get("data-store") == store}
+            assert links == {campaign[url_key]}, f"Wrong {store} links in /{key}/: {links}"
+        names = {re.search(r"[?&]ct=([^&]+)", campaign["APP_STORE_URL"])[1],
+                 re.search(r"utm_campaign%3D([^%&]+)", campaign["PLAY_STORE_URL"])[1]}
+        assert len(names) == 1, f"Campaign names differ between stores in /{key}/: {names}"
+        robots = [n.attrs["content"] for n in nodes if n.tag == "meta" and n.attrs.get("name") == "robots"]
+        assert robots == ["noindex, follow"], f"Unexpected /{key}/ robots meta: {robots}"
     for name in ["CNAME", ".nojekyll", "robots.txt", "favicon.ico", "apple-touch-icon.png", ".well-known/apple-app-site-association", ".well-known/assetlinks.json", "join/index.html", "privacy/index.html", "terms/index.html", "assets/fonts/PretendardVariable.woff2"]:
         assert (ROOT / name).read_bytes() == (output / name).read_bytes(), f"Changed protected entry point: {name}"
     assert (output / "assets/img/favicon-96x96.png").is_file(), "Missing 96x96 raster favicon"
@@ -1496,6 +1510,12 @@ def main():
     ko_alias = output / "ko" / "index.html"
     ko_alias.parent.mkdir(parents=True, exist_ok=True)
     ko_alias.write_text(landing(source, "ko", data, version=latest_version, is_alias=True))
+    # Campaign pages repeat a landing page with their own store links, so they stay out of search and the sitemap.
+    for key, campaign in data["config"]["CAMPAIGN_PAGES"].items():
+        target = output / key / "index.html"
+        target.parent.mkdir()
+        target.write_text(landing(source, campaign["lang"], {**data, "config": {**data["config"], **campaign}},
+                                  version=latest_version, is_alias=True, campaign=key))
     for slug in FEATURE_PAGES:
         for lang in FEATURE_LANGUAGES:
             target = output / feature_path(slug, lang).lstrip("/") / "index.html"
