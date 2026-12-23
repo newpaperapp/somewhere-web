@@ -61,6 +61,27 @@
     });
   }
 
+  // Keeps the campaign of a campaign landing page (config.js) on the next page.
+  function withCampaign(href) {
+    const campaign = (window.SOMEWHERE || {}).CAMPAIGN;
+    if (!campaign) return href;
+    const url = new URL(href, window.location.href);
+    url.searchParams.set("c", campaign);
+    return url.href;
+  }
+
+  function wireCampaignLinks() {
+    if (!(window.SOMEWHERE || {}).CAMPAIGN) return;
+    // Runs on click, so links added later (such as the language banner) are covered too.
+    const keepCampaign = (e) => {
+      const link = e.target.closest("a[href]");
+      if (!link || link.origin !== window.location.origin || link.getAttribute("href").startsWith("#")) return;
+      link.href = withCampaign(link.href);
+    };
+    document.addEventListener("click", keepCampaign, true);
+    document.addEventListener("auxclick", keepCampaign, true);
+  }
+
   function wireQRCodes() {
     if (typeof qrcode !== "function") return;
     document.querySelectorAll("[data-qr]").forEach((el) => {
@@ -69,7 +90,7 @@
       if (!target) return;
       let url = target;
       try {
-        url = new URL(target, window.location.href).href;
+        url = withCampaign(new URL(target, window.location.href).href);
       } catch (_) {}
       const qr = qrcode(0, "M");
       qr.addData(url);
@@ -374,7 +395,7 @@
         } catch (_) {}
         const option = select.selectedOptions && select.selectedOptions[0];
         if (option && option.dataset.href) {
-          window.location.assign(option.dataset.href);
+          window.location.assign(withCampaign(option.dataset.href));
         }
       });
     });
@@ -396,6 +417,7 @@
     });
 
     wireStoreLinks();
+    wireCampaignLinks();
     wireLegalLinks();
     wireQRCodes();
     wireCopyButtons();

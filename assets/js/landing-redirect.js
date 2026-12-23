@@ -19,6 +19,8 @@
 
   const root = document.documentElement;
   const pageBase = root.getAttribute("data-page-base") || "";
+  // Set by the build on campaign landing pages (CAMPAIGN_PAGES in config.js).
+  const campaign = root.getAttribute("data-campaign");
   const pageLangsAttr = root.getAttribute("data-page-langs");
   const supported = pageLangsAttr
     ? pageLangsAttr.split(",").map((v) => v.trim()).filter(Boolean)
@@ -59,6 +61,7 @@
     }
     const params = new URLSearchParams(window.location.search);
     params.delete("lang");
+    if (campaign) params.set("c", campaign);
     const qs = params.toString();
     return `${dest}${qs ? "?" + qs : ""}${window.location.hash}`;
   }
@@ -86,11 +89,25 @@
     ? (path === "/import-place" || path === "/import-place.html")
     : (path === "/" || path === "/index.html");
 
-  if (isDefaultRoot && !queryLanguage) {
+  const preferences = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || "en"];
+  let browserLanguage = null;
+  for (const preference of preferences) {
+    browserLanguage = normalize(preference, supported);
+    if (browserLanguage) break;
+  }
+
+  if ((isDefaultRoot || campaign) && !queryLanguage) {
     // The old site saved its Korean root page as if it were a user choice, so
     // a saved "ko" is not treated as a preference here.
     const saved = normalize(readStorage(storedKey), supported);
-    const preferred = explicit || (saved && saved !== "ko" ? saved : null);
+    let automatic = saved && saved !== "ko" ? saved : null;
+    // Campaign links follow the browser's language. The saved value can come from merely opening
+    // a legal page, so it is ignored there and on the root page a campaign link leads to (?c=).
+    if (campaign) automatic = browserLanguage;
+    else if (new URLSearchParams(window.location.search).has("c")) automatic = null;
+    const preferred = explicit || automatic;
     if (preferred && preferred !== pageLanguage) {
       window.location.replace(localizedPath(preferred));
       return;
@@ -112,14 +129,6 @@
     });
   }
 
-  const preferences = Array.isArray(navigator.languages) && navigator.languages.length
-    ? navigator.languages
-    : [navigator.language || "en"];
-  let browserLanguage = null;
-  for (const preference of preferences) {
-    browserLanguage = normalize(preference, supported);
-    if (browserLanguage) break;
-  }
   const suggested = explicit || browserLanguage || (supported.includes("en") ? "en" : pageLanguage);
   const shouldShowBanner = !queryLanguage && suggested !== pageLanguage && readStorage(dismissedKey) !== suggested;
 

@@ -18,6 +18,40 @@ window.SOMEWHERE = {
     "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dweb%26utm_medium%3Dqr%26utm_campaign%3Dweb-qr",
   APP_STORE_QR_URL: "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=web-qr&mt=8",
 
+  // Campaign landing pages: npsomewhere.com/<key>/ opens the home page in the visitor's language with these
+  // store links. `lang` is used for link previews and for browsers in an unsupported language.
+  // Names and links follow somewhere-business-docs/store-campaign-links.md.
+  CAMPAIGN_PAGES: {
+    "20261223-4apps": {
+      lang: "en",
+      APP_STORE_URL:
+        "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=threads-261223-en-4apps&mt=8",
+      PLAY_STORE_URL:
+        "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_content%3D261223-en-4apps%26utm_campaign%3Dthreads-261223-en-4apps",
+    },
+  },
+
   CONTACT_EMAIL: "contact@npsomewhere.com",
   DEVELOPER: "Sejong Lee",
 };
+
+// On a campaign page, or a page opened from one (?c=<key>), every store link uses that campaign.
+// The key travels in the URL because the privacy policy limits browser storage to language and theme.
+(function (cfg) {
+  if (!window.location) return; // The build reads this file outside a browser.
+  const key = [
+    window.location.pathname.split("/")[1],
+    new URLSearchParams(window.location.search).get("c"),
+  ].find((value) => Object.keys(cfg.CAMPAIGN_PAGES).includes(value));
+  if (!key) return;
+  const { APP_STORE_URL, PLAY_STORE_URL } = cfg.CAMPAIGN_PAGES[key];
+  Object.assign(cfg, {
+    CAMPAIGN: key,
+    APP_STORE_URL,
+    PLAY_STORE_URL,
+    APP_STORE_REDIRECT_URL: APP_STORE_URL,
+    PLAY_STORE_REDIRECT_URL: PLAY_STORE_URL,
+    APP_STORE_QR_URL: APP_STORE_URL,
+    PLAY_STORE_QR_URL: PLAY_STORE_URL,
+  });
+})(window.SOMEWHERE);
