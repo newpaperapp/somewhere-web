@@ -76,7 +76,7 @@ GUIDES_COPY = {
     "es": ("Guías de gastos de viaje", "Dividir gastos con amigos, gestionar un fondo común, elegir el tipo de cambio y organizar recibos: guías prácticas con ejemplos de cálculo",
            "Por {np}, creador de SOMEWHERE", "Dividir gastos con SOMEWHERE"),
 }
-LANDING_LASTMOD = "2026-12-22"
+LANDING_LASTMOD = "2026-12-23"
 IMPORT_PLACE_LASTMOD = "2026-12-10"
 PROTECTED_HTML = {"join/index.html", "privacy/index.html", "terms/index.html"}
 APP_SCREENSHOT_TEMPLATES = [
@@ -621,7 +621,7 @@ def landing(source, lang, data, version=None, is_alias=False):
     hero_lang = lang.lower()
     head.children.append(Element("link", [
         ("rel", "preload"), ("as", "image"), ("type", "image/webp"), ("fetchpriority", "high"),
-        ("imagesrcset", f"/assets/img/screens/1-apple-{hero_lang}-trips-600w.webp 600w, /assets/img/screens/1-apple-{hero_lang}-trips.webp 990w"),
+        ("imagesrcset", f"/assets/img/editorial/framed-trip-detail-{hero_lang}-600w.webp 600w, /assets/img/editorial/framed-trip-detail-{hero_lang}.webp 990w"),
         ("imagesizes", "(max-width: 720px) 286px, 296px"),
     ]))
     for alternative in data["languages"] + ["x-default"]:
