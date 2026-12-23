@@ -201,32 +201,32 @@
               </div>
 
               <div class="hero-trio__center">
-                <div class="hero-trio__stage-item" id="hero-panel-trips" role="tabpanel" aria-labelledby="htab-trips">
+                <div class="hero-trio__stage-item" id="hero-panel-detail" role="tabpanel" aria-labelledby="htab-detail">
                   <img
                     class="framed-shot"
-                    src="assets/img/screens/1-apple-ko-trips.webp"
-                    srcset="assets/img/screens/1-apple-ko-trips-600w.webp 600w, assets/img/screens/1-apple-ko-trips.webp 990w"
+                    src="assets/img/editorial/framed-trip-detail-ko.webp"
+                    srcset="assets/img/editorial/framed-trip-detail-ko-600w.webp 600w, assets/img/editorial/framed-trip-detail-ko.webp 990w"
                     sizes="(max-width: 720px) 286px, 296px"
-                    data-i18n-src="assets/img/screens/1-apple-{lang}-trips.webp"
-                    data-i18n-srcset="assets/img/screens/1-apple-{lang}-trips-600w.webp 600w, assets/img/screens/1-apple-{lang}-trips.webp 990w"
-                    data-i18n-alt="hero.screen.trips"
-                    alt="SOMEWHERE 여행 목록 화면"
+                    data-i18n-src="assets/img/editorial/framed-trip-detail-{lang}.webp"
+                    data-i18n-srcset="assets/img/editorial/framed-trip-detail-{lang}-600w.webp 600w, assets/img/editorial/framed-trip-detail-{lang}.webp 990w"
+                    data-i18n-alt="hero.screen.detail"
+                    alt="SOMEWHERE 여행 일정 상세 화면"
                     width="990"
                     height="2024"
                     fetchpriority="high"
                   />
                 </div>
 
-                <div class="hero-trio__stage-item hidden" id="hero-panel-detail" role="tabpanel" aria-labelledby="htab-detail">
+                <div class="hero-trio__stage-item hidden" id="hero-panel-trips" role="tabpanel" aria-labelledby="htab-trips">
                   <img
                     class="framed-shot"
-                    src="assets/img/editorial/framed-trip-detail-ko.webp"
-                    srcset="assets/img/editorial/framed-trip-detail-ko-600w.webp 600w, assets/img/editorial/framed-trip-detail-ko.webp 990w"
+                    src="assets/img/screens/1-apple-ko-trips.webp"
+                    srcset="assets/img/screens/1-apple-ko-trips-600w.webp 600w, assets/img/screens/1-apple-ko-trips.webp 990w"
                     sizes="296px"
-                    data-i18n-src="assets/img/editorial/framed-trip-detail-{koen}.webp"
-                    data-i18n-srcset="assets/img/editorial/framed-trip-detail-{koen}-600w.webp 600w, assets/img/editorial/framed-trip-detail-{koen}.webp 990w"
-                    data-i18n-alt="hero.screen.detail"
-                    alt="SOMEWHERE 여행 일정 상세 화면"
+                    data-i18n-src="assets/img/screens/1-apple-{lang}-trips.webp"
+                    data-i18n-srcset="assets/img/screens/1-apple-{lang}-trips-600w.webp 600w, assets/img/screens/1-apple-{lang}-trips.webp 990w"
+                    data-i18n-alt="hero.screen.trips"
+                    alt="SOMEWHERE 여행 목록 화면"
                     width="990"
                     height="2024"
                     fetchpriority="low"
@@ -308,8 +308,8 @@
 
             <!-- Quiet Real-Screen Switcher -->
             <div class="screen-switcher" role="tablist" data-hero-switcher data-i18n-aria="hero.screens" aria-label="앱 화면 미리보기">
-              <button type="button" role="tab" class="screen-switcher__tab" id="htab-trips" data-screen-panel="hero-panel-trips" aria-selected="true" data-i18n="hero.tab.trips">여행 목록</button>
-              <button type="button" role="tab" class="screen-switcher__tab" id="htab-detail" data-screen-panel="hero-panel-detail" aria-selected="false" tabindex="-1" data-i18n="hero.tab.detail">일정 상세</button>
+              <button type="button" role="tab" class="screen-switcher__tab" id="htab-detail" data-screen-panel="hero-panel-detail" aria-selected="true" data-i18n="hero.tab.detail">일정 상세</button>
+              <button type="button" role="tab" class="screen-switcher__tab" id="htab-trips" data-screen-panel="hero-panel-trips" aria-selected="false" tabindex="-1" data-i18n="hero.tab.trips">여행 목록</button>
               <button type="button" role="tab" class="screen-switcher__tab" id="htab-map" data-screen-panel="hero-panel-map" aria-selected="false" tabindex="-1" data-i18n="hero.tab.map">동선 지도</button>
               <button type="button" role="tab" class="screen-switcher__tab" id="htab-ai" data-screen-panel="hero-panel-ai" aria-selected="false" tabindex="-1" data-i18n="hero.tab.ai">AI 일정 수정</button>
               <button type="button" role="tab" class="screen-switcher__tab" id="htab-expense" data-screen-panel="hero-panel-expense" aria-selected="false" tabindex="-1" data-i18n="hero.tab.expense">지출·정산</button>
