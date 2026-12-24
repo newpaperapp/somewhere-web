@@ -1,6 +1,109 @@
 {
   "notices": [
     {
+      "id": "2027-01-legal-update-affiliate-banners",
+      "date": "2026.12.24",
+      "title": {
+        "ko": "개인정보처리방침 개정 안내 (2027년 1월 1일 시행)",
+        "en": "Update to the Privacy Policy, effective January 1, 2027",
+        "ja": "プライバシーポリシー改定のお知らせ（2027年1月1日施行）",
+        "zh-CN": "隐私政策修订通知（2027年1月1日生效）",
+        "zh-TW": "隱私權政策修訂通知（2027年1月1日生效）",
+        "fr": "Modification de la Politique de confidentialité, en vigueur le 1er janvier 2027",
+        "de": "Änderung der Datenschutzhinweise, gültig ab 1. Januar 2027",
+        "es": "Cambio en la Política de privacidad, vigente desde el 1 de enero de 2027"
+      },
+      "body": {
+        "ko": [
+          "SOMEWHERE 개인정보처리방침이 2027년 1월 1일부터 개정돼요. 제휴 링크가 표시되는 위치를 넓히고 제휴 배너를 추가했어요.",
+          [
+            "제휴 링크를 표시하는 위치를 '여행 장소·바우처·준비물 화면'에서 '앱 내 화면'으로 변경",
+            "제휴 링크와 함께 제휴 배너도 표시할 수 있도록 하고, 배너 노출·클릭도 제휴 링크와 같은 항목으로 분석",
+            "국가 코드를 분석하는 대상을 eSIM 링크에서 유심·eSIM 링크와 배너로 변경",
+            "제휴 링크나 배너를 눌러도 회사는 개인정보를 제휴사에 제공하지 않음"
+          ]
+        ],
+        "en": [
+          "The SOMEWHERE Privacy Policy changes on January 1, 2027. It widens where affiliate links appear and adds affiliate banners.",
+          [
+            "Affiliate links may appear on screens in the app, instead of only on place, voucher and packing-list screens",
+            "Affiliate banners may appear as well as links, and we analyze banner views and taps using the same details as for links",
+            "Country codes are analyzed for SIM and eSIM links and banners, instead of only eSIM links",
+            "We still do not provide personal information to partners when you tap an affiliate link or banner"
+          ]
+        ],
+        "ja": [
+          "SOMEWHEREのプライバシーポリシーを2027年1月1日に改定します。アフィリエイトリンクの表示場所を広げ、アフィリエイトバナーを追加します。",
+          [
+            "アフィリエイトリンクの表示場所を「場所・バウチャー・持ち物リストの画面」から「アプリ内の画面」に変更",
+            "リンクに加えてアフィリエイトバナーも表示できるようにし、バナーの表示・タップもリンクと同じ項目で分析",
+            "国コードを分析する対象を、eSIMリンクからSIM・eSIMのリンクとバナーに変更",
+            "アフィリエイトリンクやバナーをタップしても、当社が個人情報を提携先に提供しない点は変わりません"
+          ]
+        ],
+        "zh-CN": [
+          "SOMEWHERE 隐私政策将于2027年1月1日修订，扩大了联盟链接的显示位置，并新增联盟横幅。",
+          [
+            "联盟链接的显示位置由“地点、凭证和行李清单页面”改为“应用内页面”",
+            "除链接外，还可能显示联盟横幅，并以与链接相同的项目分析横幅的展示和点击",
+            "分析国家代码的对象由 eSIM 链接改为 SIM 卡和 eSIM 的链接与横幅",
+            "点击联盟链接或横幅时，公司仍不会向合作方提供个人信息"
+          ]
+        ],
+        "zh-TW": [
+          "SOMEWHERE 隱私權政策將於2027年1月1日修訂，擴大聯盟連結的顯示位置，並新增聯盟橫幅。",
+          [
+            "聯盟連結的顯示位置由「地點、憑證和行李清單頁面」改為「應用程式內頁面」",
+            "除連結外，也可能顯示聯盟橫幅，並以與連結相同的項目分析橫幅的顯示和點擊",
+            "分析國家代碼的對象由 eSIM 連結改為 SIM 卡和 eSIM 的連結與橫幅",
+            "點擊聯盟連結或橫幅時，公司仍不會向合作夥伴提供個人資料"
+          ]
+        ],
+        "fr": [
+          "La Politique de confidentialité de SOMEWHERE change le 1er janvier 2027. Elle étend l’affichage des liens d’affiliation et ajoute des bannières d’affiliation.",
+          [
+            "Les liens d’affiliation peuvent apparaître sur des écrans de l’application, et non plus seulement sur les écrans des lieux, des réservations et des listes d’affaires",
+            "Des bannières d’affiliation peuvent aussi être affichées, et leurs affichages et clics sont analysés avec les mêmes informations que pour les liens",
+            "Le code pays est analysé pour les liens et bannières SIM et eSIM, et non plus seulement pour les liens eSIM",
+            "Nous ne fournissons toujours aucune donnée personnelle aux partenaires lorsque vous touchez un lien ou une bannière d’affiliation"
+          ]
+        ],
+        "de": [
+          "Die Datenschutzhinweise von SOMEWHERE ändern sich am 1. Januar 2027. Affiliate-Links können an mehr Stellen erscheinen, und Affiliate-Banner kommen hinzu.",
+          [
+            "Affiliate-Links können auf Bildschirmen in der App erscheinen, nicht mehr nur auf den Bildschirmen für Orte, Buchungen und Packlisten",
+            "Zusätzlich zu Links können Affiliate-Banner erscheinen; ihre Anzeige und ihr Antippen werten wir mit denselben Angaben wie bei Links aus",
+            "Der Ländercode wird bei SIM- und eSIM-Links und -Bannern ausgewertet, nicht mehr nur bei eSIM-Links",
+            "Auch beim Antippen eines Affiliate-Links oder -Banners geben wir weiterhin keine personenbezogenen Daten an Partner weiter"
+          ]
+        ],
+        "es": [
+          "La Política de privacidad de SOMEWHERE cambia el 1 de enero de 2027. Amplía dónde aparecen los enlaces de afiliado y añade banners de afiliado.",
+          [
+            "Los enlaces de afiliado pueden aparecer en pantallas de la aplicación, y no solo en las de lugares, reservas y listas de equipaje",
+            "Además de enlaces, pueden aparecer banners de afiliado, cuyas visualizaciones y toques analizamos con los mismos datos que los enlaces",
+            "El código de país se analiza en los enlaces y banners de SIM y eSIM, y no solo en los enlaces de eSIM",
+            "Seguimos sin proporcionar datos personales a los socios cuando toca un enlace o banner de afiliado"
+          ]
+        ]
+      },
+      "links": [
+        {
+          "href": "/privacy/?version=2027-01-01",
+          "label": {
+            "ko": "개정 개인정보처리방침 보기",
+            "en": "View the updated Privacy Policy",
+            "ja": "改定後のプライバシーポリシーを見る",
+            "zh-CN": "查看修订后的隐私政策",
+            "zh-TW": "查看修訂後的隱私權政策",
+            "fr": "Voir la Politique de confidentialité mise à jour",
+            "de": "Aktualisierte Datenschutzerklärung ansehen",
+            "es": "Ver la Política de privacidad actualizada"
+          }
+        }
+      ]
+    },
+    {
       "id": "2026-12-legal-update-affiliate-partners",
       "date": "2026.12.18",
       "title": {
