@@ -14,6 +14,13 @@
     },
     versions: [
       {
+        id: "2027-01-01",
+        ko: "2027년 1월 1일",
+        en: "January 1, 2027",
+        path: "assets/legal/privacy/2027-01-01.html",
+        langs: ["ko", "en"],
+      },
+      {
         id: "2026-12-26",
         ko: "2026년 12월 26일",
         en: "December 26, 2026",
