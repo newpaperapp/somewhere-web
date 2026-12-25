@@ -35,6 +35,12 @@ window.SOMEWHERE = {
       PLAY_STORE_URL:
         "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_content%3Dbio%26utm_campaign%3Dinstagram-bio",
     },
+    threads: {
+      lang: "ko",
+      APP_STORE_URL: "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=threads-bio&mt=8",
+      PLAY_STORE_URL:
+        "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_content%3Dbio%26utm_campaign%3Dthreads-bio",
+    },
   },
 
   CONTACT_EMAIL: "contact@npsomewhere.com",
