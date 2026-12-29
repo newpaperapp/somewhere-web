@@ -36,6 +36,13 @@ window.SOMEWHERE = {
       PLAY_STORE_URL:
         "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_content%3D261229-tw-4apps%26utm_campaign%3Dthreads-261229-tw-4apps",
     },
+    "20261230-tw-japan-tax-free": {
+      lang: "zh-TW",
+      APP_STORE_URL:
+        "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=threads-261230-tw-japan-tax-free&mt=8",
+      PLAY_STORE_URL:
+        "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_content%3D261230-tw-japan-tax-free%26utm_campaign%3Dthreads-261230-tw-japan-tax-free",
+    },
     instagram: {
       lang: "ko",
       APP_STORE_URL: "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=instagram-bio&mt=8",
