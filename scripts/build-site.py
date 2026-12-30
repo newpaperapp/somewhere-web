@@ -43,25 +43,27 @@ LEGAL_ROUTES = {
 # Hand-written feature pages: features/<slug>/<lang>.html holds the localized <title>, description
 # and <main>, wrapped in features/_shell.html and served at feature_path(slug, lang).
 # Each date is the page's last content change and becomes its sitemap lastmod.
-FEATURE_PAGES = {"expense": "2026-12-08", "map": "2026-11-27", "together": "2026-12-10", "ai": "2026-11-27",
+FEATURE_PAGES = {"expense": "2026-12-08", "map": "2026-12-30", "together": "2026-12-10", "ai": "2026-11-27",
                  "packing": "2026-11-27", "vouchers": "2026-12-04"}
 FEATURE_LANGUAGES = ["ko", "en", "ja", "zh-CN", "zh-TW", "fr", "de", "es"]
 IMPORT_PLACE_LANGUAGES = ["ko", "en"]
 # Hand-written how-to guides: guides/<slug>/<lang>.html holds the localized <title>, description
 # and <main>, wrapped in features/_shell.html and served at guide_path(lang, slug).
-# Each value is (published, last content change); the latter becomes the sitemap lastmod.
-GUIDE_PAGES = {
-    "split-travel-expenses": ("2026-12-22", "2026-12-22"),
-    "shared-fund-private-expenses": ("2026-12-22", "2026-12-22"),
-    "foreign-currency-settlement": ("2026-12-22", "2026-12-22"),
-    "receipts-to-spreadsheet": ("2026-12-22", "2026-12-22"),
-}
+# Each value is (published, last content change, languages); the second becomes the sitemap lastmod.
 GUIDE_LANGUAGES = FEATURE_LANGUAGES
+GUIDE_PAGES = {
+    "triple-alternative": ("2026-12-30", "2026-12-30", ["ko"]),
+    "google-maps-list-to-itinerary": ("2026-12-30", "2026-12-30", ["ko", "en"]),
+    "split-travel-expenses": ("2026-12-22", "2026-12-22", GUIDE_LANGUAGES),
+    "shared-fund-private-expenses": ("2026-12-22", "2026-12-22", GUIDE_LANGUAGES),
+    "foreign-currency-settlement": ("2026-12-22", "2026-12-22", GUIDE_LANGUAGES),
+    "receipts-to-spreadsheet": ("2026-12-22", "2026-12-22", GUIDE_LANGUAGES),
+}
 # Guide list copy: (heading, description, author line with {np}, link to the expense feature page).
 GUIDES_COPY = {
-    "ko": ("여행 경비 가이드", "친구와 여행 경비 정산하기, 공금 관리, 외화 환율 기준, 영수증 정리까지 여행 돈 관리에 필요한 방법을 계산 예시와 함께 확인해 보세요",
+    "ko": ("여행 가이드", "트리플(NOL 통합) 이후 갈아타기, Google 지도 저장 목록으로 일정 만들기, 여행 경비 정산·공금·환율·영수증 정리까지 실전 방법을 정리했어요",
            "작성: SOMEWHERE를 만드는 {np}", "SOMEWHERE 여행 경비 정산 기능"),
-    "en": ("Travel Expense Guides", "Practical guides to splitting travel costs with friends, running a shared fund, choosing an exchange rate, and organizing receipts, with worked examples",
+    "en": ("Travel Guides", "Practical guides to turning Google Maps lists into itineraries, splitting travel costs with friends, running a shared fund, choosing an exchange rate, and organizing receipts",
            "By {np}, the maker of SOMEWHERE", "Expense splitting in SOMEWHERE"),
     "ja": ("旅行費用ガイド", "友達との割り勘、共同経費の管理、為替レートの決め方、レシートの整理まで、旅行のお金の管理に役立つ方法を計算例と一緒に紹介します",
            "作成：SOMEWHEREを開発する{np}", "SOMEWHEREの割り勘・精算機能"),
@@ -1047,8 +1049,20 @@ def localized_guides(output, data, lang):
     home, updated = home_path(lang), UI_LABELS[lang]["updated"]
     author = author.format(np=f'<a href="{home}about/">NP</a>')
     shell = re.sub(r"<!--.*?-->\n", "", (ROOT / "features/_shell.html").read_text(), count=1, flags=re.S)
+    dictionary, english = data["translations"][lang], data["translations"]["en"]
+    translate = lambda key: dictionary.get(key, english.get(key))
+    badges = (
+        f'<div class="store-badges" role="group" aria-label="{html.escape(translate("store.downloadGroup"))}">'
+        + "".join(
+            f'<a class="store-badge store-badge--{store}" data-store="{store}" href="{html.escape(data["config"][key])}"'
+            f' target="_blank" rel="noopener" aria-label="{html.escape(translate("store." + store))}">'
+            f'<img src="/assets/img/badges/{badge}" alt="{html.escape(translate("store." + store))}" width="{width}" height="46" /></a>'
+            for store, key, badge, width in [("ios", "APP_STORE_URL", "download_on_the_app_store.svg", 138),
+                                             ("android", "PLAY_STORE_URL", "get_it_on_google_play.svg", 155)])
+        + "</div>")
+    available = {slug: meta for slug, meta in GUIDE_PAGES.items() if lang in meta[2]}
     sources = {}
-    for slug in GUIDE_PAGES:
+    for slug in available:
         source = (ROOT / "guides" / slug / f"{lang}.html").read_text()
         sources[slug] = {
             "title": text(re.search(r"<title>(.*?)</title>", source, re.S)[1]),
@@ -1065,36 +1079,38 @@ def localized_guides(output, data, lang):
                 [{"@type": "ListItem", "position": i, "name": name, "item": ORIGIN + path}
                  for i, (name, path) in enumerate(items, 1)])
 
-    def write(slug, title, description, main, crumbs, page_nodes):
+    def write(slug, title, description, main, crumbs, page_nodes, languages):
         path = guide_path(lang, slug)
         url = ORIGIN + path
+        default_lang = "en" if "en" in languages else languages[0]
         values = common_shell_values(lang, data) | {
             "title": html.escape(title), "description": html.escape(description, quote=True), "url": url,
-            "alternates": alternates_html(lambda l: guide_path(l, slug), GUIDE_LANGUAGES),
-            "locale_alternates": locale_alternates_html(lang, GUIDE_LANGUAGES),
+            "alternates": alternates_html(lambda l: guide_path(l, slug), languages, default_lang=default_lang),
+            "locale_alternates": locale_alternates_html(lang, languages),
             "schema": dump_schema([
                 organization_schema(), website_schema(data), *page_nodes,
                 {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": crumbs}]),
             "language_options": "\n                ".join(
                 f'<option value="{option}" data-href="{guide_path(option, slug)}"{" selected" if option == lang else ""}>'
-                f'{html.escape(data["translations"][lang]["lang.option." + option])}</option>' for option in GUIDE_LANGUAGES),
+                f'{html.escape(data["translations"][lang]["lang.option." + option])}</option>' for option in languages),
             "main": main,
         }
         target = output / path.lstrip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(re.sub(r"\{\{(\w+)\}\}", lambda match: values[match[1]], shell))
 
-    for slug, (published, modified) in GUIDE_PAGES.items():
+    for slug, (published, modified, langs) in available.items():
         guide, path = sources[slug], guide_path(lang, slug)
         url = ORIGIN + path
         nav, crumbs = breadcrumb([("SOMEWHERE", home), (heading, guide_path(lang)), (guide["name"], path)])
         related = "".join(f'<li><a href="{guide_path(lang, other)}">{html.escape(sources[other]["name"])}</a></li>'
-                          for other in GUIDE_PAGES if other != slug)
+                          for other in available if other != slug)
         related += f'<li><a href="{feature_path("expense", lang)}">{html.escape(feature_link)}</a></li>'
         main = re.sub(r"<!-- guide-breadcrumb: .*? -->", lambda _: nav, guide["main"])
         main = main.replace("<!-- guide-meta -->",
                             f'<p class="content-meta">{author} · {html.escape(updated)}: {modified}</p>')
         main = main.replace("<!-- guide-related -->", f'<ul class="feature-related">{related}</ul>')
+        main = main.replace("<!-- store-badges -->", badges)
         headline = text(re.search(r"<h1>(.*?)</h1>", main, re.S)[1])
         organization = {"@id": ORIGIN + "/#organization"}
         write(slug, guide["title"], guide["description"], main, crumbs, [
@@ -1104,9 +1120,9 @@ def localized_guides(output, data, lang):
             {"@type": "Article", "@id": url + "#article", "headline": headline, "description": guide["description"],
              "inLanguage": lang, "datePublished": published, "dateModified": modified,
              "image": OG_IMAGE_SCHEMA, "author": organization, "publisher": organization,
-             "mainEntityOfPage": {"@id": url + "#webpage"}}])
+             "mainEntityOfPage": {"@id": url + "#webpage"}}], langs)
 
-    newest = max(modified for _, modified in GUIDE_PAGES.values())
+    newest = max(modified for _, modified, _ in available.values())
     path, list_title = guide_path(lang), f"{heading} — SOMEWHERE"
     nav, crumbs = breadcrumb([("SOMEWHERE", home), (heading, path)])
     cards = "".join(
@@ -1119,9 +1135,9 @@ def localized_guides(output, data, lang):
     write("", list_title, list_description, main, crumbs, [
         {"@type": "CollectionPage", "@id": ORIGIN + path + "#webpage", "url": ORIGIN + path, "name": list_title,
          "description": list_description, "inLanguage": lang, "dateModified": newest,
-         "isPartOf": {"@id": ORIGIN + "/#website"}, "breadcrumb": {"@id": ORIGIN + path + "#breadcrumb"}}])
+         "isPartOf": {"@id": ORIGIN + "/#website"}, "breadcrumb": {"@id": ORIGIN + path + "#breadcrumb"}}], GUIDE_LANGUAGES)
     return [(ORIGIN + path, newest)] + [(ORIGIN + guide_path(lang, slug), modified)
-                                        for slug, (_, modified) in GUIDE_PAGES.items()]
+                                        for slug, (_, modified, _) in available.items()]
 
 
 def enrich_regional_legal_pages(output, in_force=None):
@@ -1348,13 +1364,20 @@ def validate_localized_pages(output, data):
     check_group(lambda l: home_path(l) + "features/", FEATURE_LANGUAGES)
     for slug in ["pricing", "about", "contact", "compare/wanderlog", "compare/spreadsheets"]:
         check_group(lambda l, s=slug: home_path(l) + f"{s}/", FEATURE_LANGUAGES)
-    for slug in ["", *GUIDE_PAGES]:
-        check_group(lambda l, s=slug: guide_path(l, s), GUIDE_LANGUAGES)
-        for lang in GUIDE_LANGUAGES:
+    check_group(lambda l: guide_path(l, ""), GUIDE_LANGUAGES)
+    for lang in GUIDE_LANGUAGES:
+        page = (output / guide_path(lang, "").lstrip("/") / "index.html").read_text()
+        assert "<!-- guide-" not in page, f"Unfilled guide marker: list/{lang}"
+        for href in re.findall(r'<a\b[^>]*\bhref="(/[^"]*)"', page):
+            assert served(output, href), f"Broken link in guide list/{lang}: {href}"
+    for slug, (_, _, langs) in GUIDE_PAGES.items():
+        default_lang = "en" if "en" in langs else langs[0]
+        check_group(lambda l, s=slug: guide_path(l, s), langs, default_lang=default_lang)
+        for lang in langs:
             page = (output / guide_path(lang, slug).lstrip("/") / "index.html").read_text()
-            assert "<!-- guide-" not in page, f"Unfilled guide marker: {slug}/{lang}"
+            assert "<!-- guide-" not in page and "<!-- store-badges -->" not in page, f"Unfilled guide marker: {slug}/{lang}"
             for href in re.findall(r'<a\b[^>]*\bhref="(/[^"]*)"', page):
-                assert served(output, href), f"Broken link in guide {slug or 'list'}/{lang}: {href}"
+                assert served(output, href), f"Broken link in guide {slug}/{lang}: {href}"
     for notice in json.loads((output / "notices/notices.json").read_text())["notices"]:
         ordered = [l for l in data["languages"] if l in notice["title"]]
         check_group(lambda l, n=notice["id"]: notice_path(n, l), ordered)
