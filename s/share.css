@@ -599,14 +599,6 @@ body {
   background: var(--surface-dim);
 }
 
-.sw-graph-row--selected {
-  background: var(--row-tint, var(--primary-container));
-}
-
-.sw-graph-row--selected:hover {
-  background: var(--row-tint, var(--primary-container));
-}
-
 /* SideText: 70dp wide, centered, bodySmall (13px Regular 400), tabular numerals */
 .sw-graph-side {
   width: 70px;
@@ -1175,6 +1167,11 @@ dialog.download-dialog::backdrop {
     overflow-y: auto;
     border-right: 1px solid var(--outline-variant);
     padding: 16px 16px 48px;
+  }
+
+  .sw-graph-row--selected,
+  .sw-graph-row--selected:hover {
+    background: var(--row-tint, var(--primary-container));
   }
 
   .sw-split--spot-open .sw-spot-pane,
