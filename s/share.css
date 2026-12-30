@@ -1138,6 +1138,12 @@ dialog.download-dialog::backdrop {
   color: var(--ink-secondary);
 }
 
+@media (max-width: 959px) {
+  #header-download-btn {
+    display: none;
+  }
+}
+
 @media (min-width: 960px) {
   .sw-header__trip {
     display: flex;
