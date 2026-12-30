@@ -706,16 +706,6 @@ body {
   font-weight: 400;
 }
 
-.sw-graph-expanded {
-  margin-top: 2px;
-  font-size: var(--type-body-sm);
-  font-weight: 400;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 /* Right Pane — SpotScreen View Mode (exact 16dp vertical spacing + bottom FAB) */
 .sw-spot-pane {
   display: none;
