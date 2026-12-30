@@ -103,6 +103,33 @@
         color: var(--on-surface);
         word-break: keep-all;
       }
+      .guide-alt {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--outline-variant, rgba(0, 0, 0, 0.1));
+      }
+      .guide-alt h2 {
+        margin: 0 0 12px;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--on-surface);
+      }
+      .guide-alt ul {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 10px;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .guide-alt a {
+        color: var(--primary, #2563eb);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .guide-alt a:hover {
+        text-decoration: underline;
+      }
     </style>
   </head>
   <body>
@@ -132,6 +159,21 @@
           <span class="lang-ko">이미 가져온 여행과 지출 내역은 SOMEWHERE에 그대로 남아 있어요. 그동안 이용해 주셔서 감사드려요.</span>
           <span class="lang-en">Trips and expenses you've already imported stay in SOMEWHERE. Thank you for using this feature.</span>
         </p>
+
+        <section class="guide-alt">
+          <h2>
+            <span class="lang-ko">대신 이렇게 새 여행을 시작해 보세요</span>
+            <span class="lang-en">Try these ways to start your next trip</span>
+          </h2>
+          <ul>
+            <li class="lang-ko"><a href="/guides/triple-alternative/">트리플(NOL 통합) 대체 여행 일정·가계부 가이드</a></li>
+            <li class="lang-ko"><a href="/guides/google-maps-list-to-itinerary/">Google 지도 저장 목록으로 여행 일정표 1분 만에 만들기</a></li>
+            <li class="lang-ko"><a href="/import-place">Google 지도에서 장소 바로 가져오기</a></li>
+            <li class="lang-en"><a href="/en/guides/google-maps-list-to-itinerary/">Turn a Google Maps saved list into a trip itinerary</a></li>
+            <li class="lang-en"><a href="/en/import-place/">Import places from Google Maps to SOMEWHERE</a></li>
+            <li class="lang-en"><a href="/en/features/ai/">Generate a day-by-day itinerary with AI</a></li>
+          </ul>
+        </section>
       </div>
     </main>
 
