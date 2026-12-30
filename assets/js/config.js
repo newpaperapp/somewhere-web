@@ -18,6 +18,23 @@ window.SOMEWHERE = {
     "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dweb%26utm_medium%3Dqr%26utm_campaign%3Dweb-qr",
   APP_STORE_QR_URL: "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=web-qr&mt=8",
 
+  // Web trip viewer (/s/) campaign links (web-trip-viewer / web-trip-viewer-qr)
+  PLAY_STORE_TRIP_VIEWER_URL:
+    "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dweb%26utm_medium%3Dtrip_viewer%26utm_campaign%3Dweb-trip-viewer",
+  APP_STORE_TRIP_VIEWER_URL: "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=web-trip-viewer&mt=8",
+  PLAY_STORE_TRIP_VIEWER_QR_URL:
+    "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dweb%26utm_medium%3Dtrip_viewer_qr%26utm_campaign%3Dweb-trip-viewer-qr",
+  APP_STORE_TRIP_VIEWER_QR_URL: "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=web-trip-viewer-qr&mt=8",
+
+  // Public read-only Cloud Functions (asia-northeast3)
+  PUBLIC_SHARE_API_URL:
+    "https://asia-northeast3-somewhere-505011.cloudfunctions.net/getPublicTripShare",
+  PUBLIC_INVITE_PREVIEW_API_URL:
+    "https://asia-northeast3-somewhere-505011.cloudfunctions.net/getPublicTripInvitePreview",
+
+  // Google Maps Embed API key (HTTP-referrer restricted to https://npsomewhere.com/*)
+  GOOGLE_MAPS_EMBED_API_KEY: "AIzaSyDalDXAiN-PjsyhxsVKgnxSFKdtKDcGwYY",
+
   // Campaign landing pages: npsomewhere.com/<key>/ opens the home page in the visitor's language with these
   // store links. `lang` is used for link previews and for browsers in an unsupported language.
   // Names and links follow somewhere-business-docs/store-campaign-links.md.
