@@ -493,6 +493,19 @@
     return "";
   }
 
+  function formatTimeText(raw) {
+    if (typeof raw !== "string") return "";
+    const trimmed = raw.trim();
+    const m = /^(\d{1,2}):(\d{1,2})(?::\d{1,2})?$/.exec(trimmed);
+    if (!m) return trimmed;
+    const h = Number(m[1]);
+    const min = Number(m[2]);
+    if (!Number.isInteger(h) || !Number.isInteger(min) || h < 0 || h > 23 || min < 0 || min > 59) {
+      return trimmed;
+    }
+    return `${h}:${String(min).padStart(2, "0")}`;
+  }
+
   function computeDurationText(startTime, endTime) {
     if (!startTime || !endTime) return null;
     const sp = startTime.split(":").map(Number);
@@ -904,13 +917,13 @@
     if (spot.startTime || spot.endTime) {
       if (spot.startTime) {
         const st = document.createElement("span");
-        st.textContent = spot.startTime;
+        st.textContent = formatTimeText(spot.startTime);
         timeRow.appendChild(st);
       }
       if (spot.endTime) {
         timeRow.appendChild(makeSvg("ARROW_RIGHT", "sw-summary-card__arrow"));
         const et = document.createElement("span");
-        et.textContent = spot.endTime;
+        et.textContent = formatTimeText(spot.endTime);
         timeRow.appendChild(et);
       }
       if (durationText) {
@@ -1196,7 +1209,7 @@
         // Left sideText (startTime, centered 70px, bodySmall 13px Regular tnum)
         const side = document.createElement("div");
         side.className = "sw-graph-side";
-        side.textContent = spot.startTime || "";
+        side.textContent = spot.startTime ? formatTimeText(spot.startTime) : "";
         row.appendChild(side);
 
         // Center 40px rail: dotted full-height line (no circle) for MOVE, solid 7px line + 24px circle for non-MOVE
