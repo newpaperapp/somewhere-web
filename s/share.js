@@ -122,7 +122,7 @@
       backToTrip: "返回行程",
       googleMaps: "Google 地图",
       googleMapsDirections: "Google 地图路线",
-      noNotes: "无备注",
+      noNotes: "暂无备注",
       noTitle: "无标题",
       noDateTitle: "日期标题",
       loadingTitle: "正在加载行程",
@@ -230,7 +230,7 @@
       backToTrip: "Zurück",
       googleMaps: "Google Maps",
       googleMapsDirections: "Google Maps Route",
-      noNotes: "Keine Notizen",
+      noNotes: "Keine Notiz",
       noTitle: "Kein Titel",
       noDateTitle: "Tagestitel",
       loadingTitle: "Reiseplan wird geladen",
@@ -999,14 +999,15 @@
       detailEl.appendChild(actionCard);
     }
 
-    // 4. MemoCard (exact View Mode: no top label, bodyLarge 17px, "No notes" when empty)
+    // 4. MemoCard (exact View Mode: no top label, bodyLarge 17px, "No notes" in onSurfaceVariant when empty; hidden when includeMemo is false)
     if (currentData && currentData.includeMemo) {
+      const hasMemo = typeof spot.memo === "string" && spot.memo.trim().length > 0;
       const memoCard = document.createElement("div");
       memoCard.className = "sw-memo-card";
       const memoP = document.createElement("p");
       memoP.className =
-        "sw-memo-card__text" + (spot.memo ? "" : " sw-memo-card__text--empty");
-      memoP.textContent = spot.memo || t("noNotes");
+        "sw-memo-card__text" + (hasMemo ? "" : " sw-memo-card__text--empty");
+      memoP.textContent = hasMemo ? spot.memo : t("noNotes");
       memoCard.appendChild(memoP);
       detailEl.appendChild(memoCard);
     }

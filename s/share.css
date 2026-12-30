@@ -899,7 +899,7 @@ body {
   white-space: pre-wrap;
 }
 
-.sw-memo-card__text--empty {
+.sw-memo-card__text.sw-memo-card__text--empty {
   color: var(--ink-secondary);
 }
 
