@@ -8,7 +8,7 @@
   const COPY = {
     ko: {
       downloadApp: "앱 다운로드",
-      bannerText: "나도 SOMEWHERE로 여행 계획해 보기",
+      bannerText: "일정·준비물·바우처·지출까지 한 번에",
       desktopCta: "SOMEWHERE 앱에서 일정·준비물·바우처·지출까지 한 번에 정리해 보세요",
       allDays: "전체",
       backToTrip: "일정 목록으로",
@@ -44,7 +44,7 @@
     },
     en: {
       downloadApp: "Download App",
-      bannerText: "Plan your own trip with SOMEWHERE",
+      bannerText: "Itinerary, packing, tickets & expenses in one app",
       desktopCta: "Manage your itinerary, packing list, vouchers, and expenses in SOMEWHERE",
       allDays: "All",
       backToTrip: "Back to itinerary",
@@ -80,7 +80,7 @@
     },
     ja: {
       downloadApp: "アプリをダウンロード",
-      bannerText: "SOMEWHEREで旅行を計画しよう",
+      bannerText: "日程・持ち物・チケット・支出をまとめて",
       desktopCta: "SOMEWHEREアプリで日程・持ち物・バウチャー・支出までまとめて管理",
       allDays: "すべて",
       backToTrip: "日程一覧へ",
@@ -116,7 +116,7 @@
     },
     "zh-CN": {
       downloadApp: "下载应用",
-      bannerText: "用 SOMEWHERE 规划你的旅行",
+      bannerText: "行程、清单、票券与花销一站搞定",
       desktopCta: "在 SOMEWHERE 应用中一站式整理行程、行李清单、凭证与花销",
       allDays: "全部",
       backToTrip: "返回行程",
@@ -152,7 +152,7 @@
     },
     "zh-TW": {
       downloadApp: "下載 App",
-      bannerText: "用 SOMEWHERE 規劃你的旅行",
+      bannerText: "行程、清單、票券與旅費一站搞定",
       desktopCta: "在 SOMEWHERE App 中一站式整理行程、行李清單、憑證與旅費",
       allDays: "全部",
       backToTrip: "返回行程",
@@ -188,7 +188,7 @@
     },
     fr: {
       downloadApp: "Télécharger l'app",
-      bannerText: "Planifiez votre voyage avec SOMEWHERE",
+      bannerText: "Itinéraire, valise, billets et dépenses",
       desktopCta: "Gérez itinéraire, liste, billets et dépenses dans SOMEWHERE",
       allDays: "Tous",
       backToTrip: "Retour",
@@ -224,7 +224,7 @@
     },
     de: {
       downloadApp: "App laden",
-      bannerText: "Plane deine Reise mit SOMEWHERE",
+      bannerText: "Plan, Packliste, Tickets & Ausgaben",
       desktopCta: "Verwalte Reiseplan, Packliste, Tickets und Ausgaben in SOMEWHERE",
       allDays: "Alle",
       backToTrip: "Zurück",
@@ -260,7 +260,7 @@
     },
     es: {
       downloadApp: "Descargar app",
-      bannerText: "Planifica tu viaje con SOMEWHERE",
+      bannerText: "Itinerario, equipaje, boletos y gastos",
       desktopCta: "Organiza itinerario, equipaje, boletos y gastos en SOMEWHERE",
       allDays: "Todos",
       backToTrip: "Volver",
