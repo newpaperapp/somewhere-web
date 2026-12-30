@@ -92,6 +92,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .sw-btn:focus-visible,
 .sw-chip:focus-visible,
 .sw-graph-row:focus-visible,
