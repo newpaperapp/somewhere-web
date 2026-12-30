@@ -1,6 +1,52 @@
 {
   "releases": [
     {
+      "version": "5.0.0",
+      "date": "2026.12.30",
+      "items": [
+        {
+          "ko": "새 일정 상세 화면 디자인 적용",
+          "en": "Redesigns the itinerary item screen",
+          "ja": "新しい予定の詳細画面デザイン",
+          "zh-CN": "全新设计的行程详情页面",
+          "zh-TW": "全新設計的行程詳情頁面",
+          "fr": "Nouveau design de la page de détail d’étape",
+          "de": "Neu gestaltete Detailseite für Einträge",
+          "es": "Nuevo diseño de la pantalla de detalle del elemento"
+        },
+        {
+          "ko": "여행 화면에서 현재 일정으로 바로 이동하는 버튼 추가",
+          "en": "Adds a button on the trip screen to jump to your current item",
+          "ja": "旅行画面から現在の予定へすぐ移動できるボタンを追加",
+          "zh-CN": "在旅行页面新增跳转到当前行程的按钮",
+          "zh-TW": "在旅行頁面新增跳至目前行程的按鈕",
+          "fr": "Ajout d’un bouton sur la page de voyage pour accéder à l’étape en cours",
+          "de": "Fügt auf der Reiseseite eine Schaltfläche hinzu, um zum aktuellen Eintrag zu springen",
+          "es": "Añade un botón en la pantalla del viaje para ir al elemento actual"
+        },
+        {
+          "ko": "Google 지도에서 가져온 장소의 카테고리 자동 설정",
+          "en": "Sets categories automatically for places imported from Google Maps",
+          "ja": "Google マップから取り込んだ場所のカテゴリを自動設定",
+          "zh-CN": "自动为从 Google 地图导入的地点设置分类",
+          "zh-TW": "自動為從 Google 地圖匯入的地點設定分類",
+          "fr": "Définition automatique de la catégorie des lieux importés depuis Google Maps",
+          "de": "Legt Kategorien für aus Google Maps importierte Orte automatisch fest",
+          "es": "Asigna automáticamente la categoría a los lugares importados desde Google Maps"
+        },
+        {
+          "ko": "버그 수정 및 앱 안정성 개선",
+          "en": "Fixes bugs and improves app stability",
+          "ja": "バグ修正とアプリの安定性向上",
+          "zh-CN": "修复错误并提升应用稳定性",
+          "zh-TW": "修正錯誤並提升 App 穩定性",
+          "fr": "Corrections de bugs et amélioration de la stabilité de l’app",
+          "de": "Fehlerbehebungen und verbesserte App-Stabilität",
+          "es": "Corrección de errores y mejoras de estabilidad de la app"
+        }
+      ]
+    },
+    {
       "version": "4.11.0",
       "date": "2026.12.26",
       "items": [
