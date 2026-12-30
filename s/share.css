@@ -721,14 +721,15 @@ body {
 }
 
 .sw-spot-mobile-bar {
-  margin-bottom: 8px;
+  max-width: 680px;
+  margin: 0 auto 8px;
 }
 
 #spot-back-btn {
   background: transparent;
   border-color: transparent;
   color: var(--ink-secondary);
-  padding: 0 4px;
+  padding: 0;
 }
 
 #spot-back-btn:hover {
