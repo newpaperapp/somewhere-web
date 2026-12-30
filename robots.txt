@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /join/
+Disallow: /s/
 Disallow: /download
 Disallow: /assets/legal/
 

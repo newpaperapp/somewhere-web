@@ -1504,7 +1504,7 @@ def main():
     output.mkdir()
     # Explicit public entry points prevent accidental publication of local docs,
     # repository internals, optimizer tools or agent configuration.
-    for name in ["assets", ".well-known", "join", "privacy", "terms", "whats-new", "notices", "ja", "eu", "us"]:
+    for name in ["assets", ".well-known", "join", "s", "privacy", "terms", "whats-new", "notices", "ja", "eu", "us"]:
         shutil.copytree(ROOT / name, output / name, ignore=shutil.ignore_patterns("*.md", "__pycache__", "optimized-assets.json", ".DS_Store"))
     for guide_png in (output / "assets/img/guide/google-maps").glob("*.png"):
         guide_png.unlink()
