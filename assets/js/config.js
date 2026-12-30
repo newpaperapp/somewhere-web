@@ -50,6 +50,13 @@ window.SOMEWHERE = {
       PLAY_STORE_URL:
         "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_content%3D261230-ko-private-expense%26utm_campaign%3Dthreads-261230-ko-private-expense",
     },
+    "20261231-ko-ai-trip": {
+      lang: "ko",
+      APP_STORE_URL:
+        "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=threads-261231-ko-ai-trip&mt=8",
+      PLAY_STORE_URL:
+        "https://play.google.com/store/apps/details?id=com.newpaperapp.somewhere&referrer=utm_source%3Dthreads%26utm_medium%3Dsocial%26utm_content%3D261231-ko-ai-trip%26utm_campaign%3Dthreads-261231-ko-ai-trip",
+    },
     instagram: {
       lang: "ko",
       APP_STORE_URL: "https://apps.apple.com/app/apple-store/id6780403625?pt=129019852&ct=instagram-bio&mt=8",
