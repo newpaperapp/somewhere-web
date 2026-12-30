@@ -1243,28 +1243,13 @@
         }
         row.appendChild(rail);
 
-        // Right body (title + expanded memo/duration)
+        // Right body (title only; memo is shown in Spot detail)
         const body = document.createElement("div");
         body.className = "sw-graph-body";
         const titleEl = document.createElement("div");
         titleEl.className = "sw-graph-title";
         titleEl.textContent = spot.title || (isMove ? formatSpotTypeLabel(spot) : t("noTitle"));
         body.appendChild(titleEl);
-
-        const expParts = [];
-        if (isMove) {
-          const dur = computeDurationText(spot.startTime, spot.endTime);
-          if (dur) expParts.push(dur);
-        }
-        if (currentData.includeMemo && spot.memo) {
-          expParts.push(spot.memo);
-        }
-        if (expParts.length > 0) {
-          const exp = document.createElement("div");
-          exp.className = "sw-graph-expanded";
-          exp.textContent = expParts.join(" · ");
-          body.appendChild(exp);
-        }
 
         row.appendChild(body);
         dateCard.appendChild(row);
