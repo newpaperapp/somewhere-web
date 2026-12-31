@@ -41,6 +41,10 @@
       close: "닫기",
       switchToDark: "다크 모드로 전환",
       switchToLight: "라이트 모드로 전환",
+      mapNotice: "지도를 불러오면 IP 주소 등이 Google로 전송되고 쿠키가 사용될 수 있어요. 선택은 이 브라우저에 6개월 동안 저장돼요.",
+      mapShow: "지도 보기",
+      mapStop: "지도 자동 표시 끄기",
+      privacyPolicy: "개인정보처리방침",
     },
     en: {
       downloadApp: "Download App",
@@ -77,6 +81,10 @@
       close: "Close",
       switchToDark: "Switch to dark theme",
       switchToLight: "Switch to light theme",
+      mapNotice: "Loading the map sends your IP address and other details to Google, which may use cookies. Your choice is saved in this browser for 6 months.",
+      mapShow: "Show map",
+      mapStop: "Stop showing maps automatically",
+      privacyPolicy: "Privacy Policy",
     },
     ja: {
       downloadApp: "アプリをダウンロード",
@@ -113,6 +121,10 @@
       close: "閉じる",
       switchToDark: "ダークモードに切り替え",
       switchToLight: "ライトモードに切り替え",
+      mapNotice: "地図を読み込むと、IPアドレスなどがGoogleに送信され、Cookieが使用される場合があります。選択はこのブラウザーに6か月間保存されます。",
+      mapShow: "地図を表示",
+      mapStop: "地図の自動表示をオフにする",
+      privacyPolicy: "プライバシーポリシー",
     },
     "zh-CN": {
       downloadApp: "下载应用",
@@ -149,6 +161,10 @@
       close: "关闭",
       switchToDark: "切换到深色模式",
       switchToLight: "切换到浅色模式",
+      mapNotice: "加载地图时，您的 IP 地址等信息会发送给 Google，并可能使用 Cookie。您的选择会在此浏览器中保存 6 个月。",
+      mapShow: "显示地图",
+      mapStop: "关闭地图自动显示",
+      privacyPolicy: "隐私政策",
     },
     "zh-TW": {
       downloadApp: "下載 App",
@@ -185,6 +201,10 @@
       close: "關閉",
       switchToDark: "切換至深色模式",
       switchToLight: "切換至淺色模式",
+      mapNotice: "載入地圖時，您的 IP 位址等資訊會傳送給 Google，並可能使用 Cookie。您的選擇會在此瀏覽器中保存 6 個月。",
+      mapShow: "顯示地圖",
+      mapStop: "關閉地圖自動顯示",
+      privacyPolicy: "隱私權政策",
     },
     fr: {
       downloadApp: "Télécharger l'app",
@@ -221,6 +241,10 @@
       close: "Fermer",
       switchToDark: "Passer au mode sombre",
       switchToLight: "Passer au mode clair",
+      mapNotice: "Le chargement de la carte envoie votre adresse IP et d'autres informations à Google, qui peut utiliser des cookies. Votre choix est enregistré dans ce navigateur pendant 6 mois.",
+      mapShow: "Afficher la carte",
+      mapStop: "Ne plus afficher les cartes automatiquement",
+      privacyPolicy: "Politique de confidentialité",
     },
     de: {
       downloadApp: "App laden",
@@ -257,6 +281,10 @@
       close: "Schließen",
       switchToDark: "Zum dunklen Modus wechseln",
       switchToLight: "Zum hellen Modus wechseln",
+      mapNotice: "Beim Laden der Karte werden deine IP-Adresse und weitere Daten an Google gesendet, und Google kann Cookies verwenden. Deine Auswahl wird 6 Monate in diesem Browser gespeichert.",
+      mapShow: "Karte anzeigen",
+      mapStop: "Karten nicht mehr automatisch anzeigen",
+      privacyPolicy: "Datenschutzhinweise",
     },
     es: {
       downloadApp: "Descargar app",
@@ -293,6 +321,10 @@
       close: "Cerrar",
       switchToDark: "Cambiar a modo oscuro",
       switchToLight: "Cambiar a modo claro",
+      mapNotice: "Al cargar el mapa, tu dirección IP y otros datos se envían a Google, que puede usar cookies. Tu elección se guarda en este navegador durante 6 meses.",
+      mapShow: "Mostrar mapa",
+      mapStop: "Dejar de mostrar mapas automáticamente",
+      privacyPolicy: "Política de privacidad",
     },
   };
 
@@ -582,6 +614,76 @@
     }
     if (!q) return null;
     return `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(apiKey)}&q=${encodeURIComponent(q)}`;
+  }
+
+  // Google Maps loads only after the visitor agrees; the choice is kept in this browser and asked again after 6 months.
+  const MAP_CONSENT_KEY = "somewhere-map-consent";
+  const MAP_CONSENT_MS = 180 * 24 * 60 * 60 * 1000;
+  let mapConsentAt = 0;
+
+  function hasMapConsent() {
+    let at = mapConsentAt;
+    try {
+      at = Math.max(at, Number(localStorage.getItem(MAP_CONSENT_KEY)) || 0);
+    } catch (e) {}
+    const age = Date.now() - at;
+    return at > 0 && age >= 0 && age < MAP_CONSENT_MS;
+  }
+
+  function setMapConsent(allowed) {
+    const now = Date.now();
+    mapConsentAt = 0;
+    try {
+      if (allowed) localStorage.setItem(MAP_CONSENT_KEY, String(now));
+      else localStorage.removeItem(MAP_CONSENT_KEY);
+    } catch (e) {
+      // Keep the choice in memory only when it could not be saved, so turning maps off in another tab still counts.
+      if (allowed) mapConsentAt = now;
+    }
+  }
+
+  function renderMapSection(section, embedUrl, title, allowed) {
+    clearEl(section);
+    const mapCard = document.createElement("div");
+    mapCard.className = "sw-map-card";
+    section.appendChild(mapCard);
+    const button = document.createElement("button");
+    button.type = "button";
+    if (allowed) {
+      const iframe = document.createElement("iframe");
+      iframe.className = "sw-map-frame";
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "origin";
+      iframe.allowFullscreen = true;
+      iframe.title = title || "Map";
+      iframe.src = embedUrl;
+      mapCard.appendChild(iframe);
+      button.className = "sw-btn sw-btn--sm sw-btn--ghost sw-map-stop";
+      button.textContent = t("mapStop");
+      section.appendChild(button);
+    } else {
+      const consent = document.createElement("div");
+      consent.className = "sw-map-consent";
+      const notice = document.createElement("p");
+      notice.className = "sw-map-consent__text";
+      notice.textContent = t("mapNotice") + " ";
+      const policy = document.createElement("a");
+      policy.href = `/privacy/?lang=${encodeURIComponent(currentLang)}`;
+      policy.target = "_blank";
+      policy.rel = "noopener";
+      policy.textContent = t("privacyPolicy");
+      notice.appendChild(policy);
+      consent.appendChild(notice);
+      button.className = "sw-btn sw-btn--md sw-btn--primary";
+      button.textContent = t("mapShow");
+      consent.appendChild(button);
+      mapCard.appendChild(consent);
+    }
+    button.addEventListener("click", function () {
+      setMapConsent(!allowed);
+      renderMapSection(section, embedUrl, title, !allowed);
+      section.querySelector("button").focus({ preventScroll: true });
+    });
   }
 
   const MODAL_COPY = {
@@ -952,20 +1054,13 @@
     summaryCard.appendChild(rightCol);
     detailEl.appendChild(summaryCard);
 
-    // 2. SpotMapCard (Google Maps Embed iframe)
+    // 2. SpotMapCard (Google Maps Embed iframe, loaded after consent)
     const embedUrl = buildEmbedMapUrl(spot);
     if (embedUrl) {
-      const mapCard = document.createElement("div");
-      mapCard.className = "sw-map-card";
-      const iframe = document.createElement("iframe");
-      iframe.className = "sw-map-frame";
-      iframe.loading = "lazy";
-      iframe.referrerPolicy = "origin";
-      iframe.allowFullscreen = true;
-      iframe.title = spot.title || "Map";
-      iframe.src = embedUrl;
-      mapCard.appendChild(iframe);
-      detailEl.appendChild(mapCard);
+      const mapSection = document.createElement("div");
+      mapSection.className = "sw-map-section";
+      renderMapSection(mapSection, embedUrl, spot.title, hasMapConsent());
+      detailEl.appendChild(mapSection);
     }
 
     // 3. SpotActionButton (Google Maps button — exact 52dp height, 22dp radius, surfaceBright)
