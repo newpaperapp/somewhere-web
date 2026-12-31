@@ -362,8 +362,8 @@
             margin: 0,
             scalable: true,
           });
-          // The iPad app also runs on Apple silicon Macs
-          if (/Macintosh/.test(navigator.userAgent)) {
+          // The iPad app also runs on Apple silicon Macs. Only Safari can hand a web link to it.
+          if (/Macintosh/.test(navigator.userAgent) && /^Apple/.test(navigator.vendor)) {
             document.getElementById("open-mac-link").href = appLink;
             document.getElementById("open-mac").hidden = false;
           }
