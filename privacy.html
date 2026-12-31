@@ -115,7 +115,7 @@
           <div class="legal__loading muted" data-legal-loading>
             <span class="lang-ko">문서를 불러오는 중입니다.</span><span class="lang-en">Loading document.</span>
           </div>
-          <div data-legal-content data-legal-embedded="2027-01-01">
+          <div data-legal-content data-legal-embedded="2027-01-07">
 <!-- legal-body:start -->
 <div class="policy" data-lang="ko">
             <p>
@@ -148,6 +148,7 @@
               <li>AI 지출 자동 채우기: 이용자가 고른 영수증·결제 사진, 앱 언어, 여행 시작·종료일, AI가 찾은 지출 정보 및 요청·처리 기록</li>
               <li>구독·크레딧·광고 보상: RevenueCat 앱 사용자 ID, 구독 상품·스토어·구매·복원·만료·갱신 상태, 구독 관리 URL, 거래·영수증 검증 정보, 크레딧 잔액·주간 기준·지급·차감·광고 보상 내역, 보상 거래 ID·광고 네트워크·광고 단위·처리 시각. 카드번호 등 원 결제정보는 앱 마켓 또는 결제사업자가 처리해요.</li>
               <li>부정이용 방지: UID, 정규화한 이메일의 해시, 가입 보너스 지급·청구 기록, 탈퇴 시각·사유 및 만료 정보, 요청 횟수 제한 기록(UID 또는 설치 게스트 ID·요청 시각)</li>
+              <li>보기 전용 링크·웹 방문: 링크 공유 설정(사용 여부, 메모 포함 여부, 생성·변경 시각), 암호화한 링크 토큰과 토큰 해시, 보기 전용 링크나 초대 페이지를 연 방문자의 IP 주소 해시와 요청 시각(요청 횟수 제한용)</li>
               <li>앱·기기 보안 검증: Firebase App Check 토큰과 Google Play Integrity 또는 Apple App Attest/DeviceCheck의 증명 자료. 앱·기기의 무결성을 확인하고 무단 접근·부정이용을 방지하기 위해 처리해요.</li>
               <li>문의·제보(선택): 앱 내 의견·버그 제보 시 제보 유형·내용, 기기 정보(앱 버전·OS 버전·기기 모델·플랫폼·언어), 로그인 회원의 UID·Somewhere Pro 여부·회신 수신을 선택한 경우의 계정 이메일·첨부 스크린샷(최대 5장 JPEG), 비회원(게스트)의 요청 횟수 제한용 설치 게스트 ID. Mac에서 실행 중인 iOS 앱 등 일부 환경에서 이용하는 Google Forms에 제출한 이메일·문의 내용·첨부 이미지·파일 또는 Instagram 프로필·DM·댓글 내용</li>
               <li>혜택·이벤트 알림(선택): 로그인 회원이 알림 설정 또는 안내 화면에서 사전 동의한 경우 계정별 수신 동의 여부 및 동의·철회 시각(기기 내 로컬 저장소에 보관), Google Analytics 사용자 속성(promotion_opt_in) 및 알림 발송·열람 통계</li>
@@ -189,7 +190,7 @@
             <p>
               로그인한 회원의 Firebase UID를 Google Analytics for Firebase의 사용자 식별자로 전송하고, 화면 조회·로그인·구독·광고
               보상·알림·제휴 링크·배너 노출·클릭 등 이용 이벤트와 회원 유형·혜택 알림 수신 여부(promotion_opt_in)를 분석해요. 이메일은 Analytics 사용자 식별자로 전송하지 않아요. Google Signals, 도시 수준
-              위치·세부 기기 데이터 및 광고 개인화 설정에 따른 데이터 처리도 이루어질 수 있으며, 광고 제공 방식은 지역·광고 동의·기기 설정에 따라 달라져요.
+              위치·세부 기기 데이터 및 광고 개인화 설정에 따른 데이터 처리도 이루어질 수 있으며, 광고 제공 방식은 지역·광고 동의·기기 설정에 따라 달라져요. AI로 여행을 만들면 여행 도시, 동행 유형, 여행 취향, 여행 기간, 일정 속도, 시간 입력 여부, 장소·여행지·숙소 수도 이용 이벤트에 포함돼요.
             </p>
             <p>
               회원·여행·공유·준비물·배지 데이터, 앱 내 의견·버그 제보 및 첨부 스크린샷, 업로드 이미지·PDF는 Firebase/Google Cloud에 보관해요. 앱 설정·계정/구독 캐시·이미지·오프라인 보기용으로 저장한 바우처·티켓 첨부파일·혜택 알림 동의 상태 등은 기기
@@ -200,6 +201,7 @@
             <ul>
               <li>동의 없이 처리하는 정보 — 계정·프로필, 여행·공유·준비물·배지 콘텐츠, 바우처·티켓 정보, 이용자가 요청한 AI 입력·일정 편집·AI 티켓·지출 자동 채우기, 앱 내 의견·버그 제보 접수 및 지원, 날씨 표시·실시간 현황 정보, 구독·크레딧 정보, 약관·중요 서비스 안내 이메일 발송: 서비스 계약의 체결·이행을 위한 처리(개인정보 보호법 제15조 제1항 제4호)</li>
               <li>동의 없이 처리하는 정보 — Sentry 로그인·일부 기능 오류 진단 기록과 Crashlytics 비정상 종료 진단 기록을 포함한 오류·보안 기록, 앱·기기 무결성 검증 정보, 요청 횟수 제한 기록, 탈퇴 및 가입 보너스 중복 수령 방지 기록, 광고 보상 검증 기록: 최소한의 정보로 보안·부정이용을 방지하기 위한 정당한 이익(제15조 제1항 제6호). 회사의 이익이 정보주체의 권리보다 명백히 우선하는 범위에 한해 처리해요.</li>
+              <li>동의 없이 처리하는 정보 — 웹사이트와 이미지 제공, 웹 요청 횟수 제한, 보기 전용 링크의 지도 표시에 필요한 방문자의 IP 주소·브라우저 정보: 웹사이트를 안정적으로 제공하기 위한 정당한 이익(제15조 제1항 제6호). 쿠키 등에 별도 동의가 필요한 경우에는 해당 법령을 따라요.</li>
               <li>동의 없이 처리하는 정보 — 서비스 운영·개선을 위한 이용 통계: 정보주체의 권리를 침해하지 않는 범위의 정당한 이익(제15조 제1항 제6호). 광고 개인화에 필요한 처리는 별도 광고 동의·설정 및 적용 법령에 따라 구분해요.</li>
               <li>동의를 받아 처리하는 정보 — 동의가 필요한 맞춤형 광고·추적, 선택적 위치정보, 앱 내 혜택·이벤트 알림 수신 및 제보 회신용 이메일 이용: 정보주체의 동의(제15조 제1항 제1호). 위치 권한, 앱의 알림 설정, 기기 추적 설정 및 표시되는 광고 개인정보 옵션을 통해 선택·철회할 수 있어요.</li>
               <li>법령에 따라 보존하는 거래·분쟁 기록: 법적 의무 이행(제15조 제1항 제2호). 실제로 회사가 보유하는 기록에 한해 해당 법정 기간을 적용해요.</li>
@@ -241,6 +243,7 @@
               <li>탈퇴 제한 기록(UID·탈퇴 시각): 탈퇴 시점부터 90일</li>
               <li>광고 보상 검증 기록(UID·거래 ID·광고 네트워크/단위·지급 결과·처리 시각): 보상 처리일부터 90일. 중복 지급·부정이용 검증을 위해 탈퇴 후에도 해당 기간 내에 보관할 수 있어요.</li>
               <li>여행 초대 토큰·상태: 발급 후 24시간에 만료되고 만료 후 정기 정리</li>
+              <li>보기 전용 링크: 링크 토큰은 링크를 끄거나 새로 만들면 삭제하고, 공유 설정은 여행 또는 계정 삭제 시까지 보관해요. 링크는 자동으로 만료되지 않아요. 웹 요청 횟수 제한용 IP 주소 해시는 1분 뒤 만료되고 이후 자동 삭제돼요.</li>
               <li>운영자 감사 로그(운영자 식별자·이메일, 처리 사유, 변경 전후 설정 또는 관리자 계정 삭제 처리 대상 UID(이메일·이름 제외)): 생성일부터 365일</li>
               <li>Google Analytics for Firebase 사용자·이벤트 수준 데이터: 2개월. 새 이용 활동으로 보유기간을 재설정하지 않아요.</li>
               <li>분리된 이미지·미참조 업로드 파일의 삭제 대기 정보: 문서에서 분리된 파일은 24시간, 문서에 연결되지 않은 업로드 파일은 7일 유예 후 정기적으로 실제 파일 삭제</li>
@@ -270,9 +273,12 @@
             </p>
             <ul>
               <li>여행 공유: 이용자가 선택한 초대 대상에게 설정한 일정·지출 권한에 따라 여행 제목·날짜·일정·장소·메모·이미지·지출·정산 정보와 공동 바우처·티켓 및 공동 준비물을 제공해요. 개인 바우처·티켓, 개인 준비물, 개인 지출은 다른 멤버에게 제공하지 않아요. 해당 이용자와의 여행 공유를 해제할 수 있어요.</li>
+              <li>보기 전용 링크: 여행 소유자가 보기 전용 링크를 켜면 링크가 있는 사람은 누구나 로그인 없이 여행 제목·날짜·여행지·일정·장소와 위치·마지막 변경 시각을 볼 수 있어요. 여행·장소 메모는 소유자가 메모 포함을 켠 경우에만 제공하며, 다른 여행 멤버가 쓴 메모도 포함될 수 있어요. 직접 올린 사진, 지출, 준비물, 바우처·티켓, 멤버 정보는 제공하지 않아요. 링크를 끄거나 새로 만들거나 여행·계정을 삭제하면 이전 링크로는 볼 수 없어요. 다만 방문자의 브라우저에 임시 저장된 내용은 그 뒤에도 최대 5분 동안 표시될 수 있고, 다른 사람이 이미 보거나 저장·전달한 내용은 회수할 수 없어요.</li>
+              <li>초대 링크 미리보기: 유효한 초대 링크가 있는 사람은 로그인 없이 여행 제목·날짜·여행지·일수·장소 수·기본 도시 이미지·링크 만료 시각을 볼 수 있어요.</li>
               <li>친구·프로필 확인: QR 코드 등으로 정확한 UID를 확인한 로그인 이용자는 해당 회원의 이름·이메일·프로필 이미지를 조회할 수 있어요. 전체 회원 목록의 조회·검색은 허용하지 않으며, 여행 공유 해제만으로 프로필 조회 가능성이 없어지는 것은 아니에요.</li>
               <li>Google·Apple 로그인·결제, 지도·광고 및 Instagram 문의 등 외부 서비스: 각 사업자가 자신의 서비스 제공과 법적 의무를 위해 개인정보를 독립적으로 처리할 수 있어요. 회사의 위탁 처리와는 구분하며 해당 사업자의 정책도 적용돼요.</li>
-              <li>제휴 링크·배너(Klook·Saily·마이리얼트립 등 여행 상품·서비스 제휴사): 이용자가 앱 내 제휴 링크·배너를 누르면 해당 사업자 사이트가 앱 내 브라우저로 열리며, 여행지·장소 이름 또는 국가가 사이트 주소에 포함될 수 있어요. 회사는 이용자의 계정 정보 등 개인정보를 제휴사에 제공하지 않으며, 이동한 사이트에서의 정보 처리와 쿠키 이용에는 해당 사업자의 개인정보처리방침이 적용돼요.</li>
+              <li>제휴 링크·배너(Klook·Saily·마이리얼트립 등 여행 상품·서비스 제휴사): 이용자가 앱 내 제휴 링크·배너를 누르면 해당 사업자 사이트가 앱 내 브라우저로 열리며, 여행지·장소 이름 또는 국가가 사이트 주소에 포함될 수 있어요. 회사는 이용자의 계정 정보 등 개인정보를 제휴사에 제공하지 않으며, 이동한 사이트에서의 정보 처리와 쿠키 이용에는 해당 사업자의 개인정보처리방침이 적용돼요. Saily 등 일부 링크는 Travelpayouts 같은 제휴 중개 서비스를 거쳐 제휴사 사이트로 이동할 수 있어요.</li>
+              <li>웹사이트·앱에서 이용하는 외부 서비스: 보기 전용 링크에서 장소를 열면 Google 지도가 표시되며, 방문자의 IP 주소·브라우저 정보와 표시할 장소가 Google에 전송되고 쿠키가 사용될 수 있어요. 기본 도시 사진과 국가 마그넷 이미지는 jsDelivr에서, 불러오지 못하면 GitHub에서 받아오고, 웹사이트는 GitHub Pages로 제공해요. 이 사업자들은 IP 주소, 브라우저·기기 정보, 요청한 파일(도시나 국가를 알 수 있는 파일 이름 포함)을 처리해요. <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr 개인정보처리방침</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 개인정보처리방침</a></li>
             </ul>
             <p>
               맞춤형 광고 과정의 데이터 처리는 금전적 대가를 받는 개인정보 판매와 별개로, 적용되는 법령상 광고 목적의 공유에 해당할 수 있어요. 광고 관련 처리
@@ -335,8 +341,8 @@
             <ul>
               <li>이전 국가: 미국(Firebase Authentication). 기타 Google 서비스는 미국 및 서비스별 글로벌 처리 국가를 이용하며, 처리 국가의 구체적인 범위는 <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase 저장 위치·보유기간 안내</a>, <a href="https://datacenters.google/locations/" target="_blank" rel="noopener">Google 데이터센터 국가 목록</a>, <a href="https://cloud.google.com/terms/subprocessors" target="_blank" rel="noopener">Google Cloud 재수탁자·처리 국가 목록</a>에서 확인할 수 있어요.</li>
               <li>연락처: <a href="https://support.google.com/policies/answer/9581826" target="_blank" rel="noopener">Google 개인정보 문의</a></li>
-              <li>이전 시기·방법: 회원 가입·로그인, 앱·기기 보안 검증, 앱 비정상 종료 보고, 앱 내 의견·버그 제보, 지도·장소 검색, 분석·광고·광고 보상 검증, Google Play 결제 및 Google Forms 문의 기능 이용 시 정보통신망을 통한 전송</li>
-              <li>이전 항목·목적: 계정 식별자·이메일·프로필(인증), 여행·장소·메모·이미지·준비물·지출·바우처·티켓·배지 등 서비스 콘텐츠와 첨부 사진·PDF(클라우드 저장·공유), 앱 내 의견·버그 제보 내용·기기 정보·선택 회신 이메일·첨부 스크린샷(고객 지원·오류 확인), 증명 자료·App Check 토큰(앱·기기 무결성 검증), 비정상 종료 스택 추적·Crashlytics 설치 식별자·기기 상태·진단 로그(비정상 종료 진단), 장소 검색어·좌표(지도·장소 검증), 푸시 토큰·실시간 현황 표시 정보(실시간 현황 업데이트 예약), UID·이용 이벤트·기기/광고 식별자(분석·광고·보상 검증), 구독/거래 검증 정보(결제), Google Forms 문의·첨부파일(고객지원)</li>
+              <li>이전 시기·방법: 회원 가입·로그인, 앱·기기 보안 검증, 앱 비정상 종료 보고, 앱 내 의견·버그 제보, 지도·장소 검색, 분석·광고·광고 보상 검증, Google Play 결제 및 Google Forms 문의 기능 이용, 보기 전용 링크의 지도 표시 시 정보통신망을 통한 전송</li>
+              <li>이전 항목·목적: 계정 식별자·이메일·프로필(인증), 여행·장소·메모·이미지·준비물·지출·바우처·티켓·배지 등 서비스 콘텐츠와 첨부 사진·PDF(클라우드 저장·공유), 앱 내 의견·버그 제보 내용·기기 정보·선택 회신 이메일·첨부 스크린샷(고객 지원·오류 확인), 증명 자료·App Check 토큰(앱·기기 무결성 검증), 비정상 종료 스택 추적·Crashlytics 설치 식별자·기기 상태·진단 로그(비정상 종료 진단), 장소 검색어·좌표(지도·장소 검증), 웹 방문자의 IP 주소·브라우저 정보와 표시할 장소(보기 전용 링크의 지도 표시), 푸시 토큰·실시간 현황 표시 정보(실시간 현황 업데이트 예약), UID·이용 이벤트·기기/광고 식별자(분석·광고·보상 검증), 구독/거래 검증 정보(결제), Google Forms 문의·첨부파일(고객지원)</li>
               <li>보유기간: 회사 관리 데이터는 제3조의 기간. Firebase Authentication의 기타 인증 정보는 삭제 요청까지, 요청 후 운영·백업 시스템에서 180일 이내 삭제되며 IP 로그는 수주 동안 보관돼요. 회사의 Analytics 사용자·이벤트 데이터 설정은 2개월, Crashlytics 비정상 종료 보고는 90일이고, Google이 독립적으로 처리하는 광고·결제·보안 기록은 <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google 보유기간 기준</a>에 따라 해당 목적 달성·계정/설정 삭제 또는 법정 보존 기간까지 보관돼요.</li>
             </ul>
             <h3>Anthropic, PBC</h3>
@@ -379,6 +385,15 @@
               <li>이전 항목·목적: 회원 이메일 주소 및 안내 메일 발송에 필요한 최소 정보 / 약관·정책 변경 등 중요 서비스 안내 통지(마케팅 용도로 사용하지 않아요)</li>
               <li>보유기간: 발송 후 6개월 보관 뒤 자동 삭제하며, 이메일 본문 미리보기는 저장하지 않아요(법정·보안 보존 예외는 Brevo 정책에 따름).</li>
             </ul>
+            <h3>jsDelivr·GitHub, Inc.</h3>
+            <ul>
+              <li>이전 국가: 미국 및 각 사업자의 개인정보처리방침에서 안내하는 처리 국가</li>
+              <li>연락처: <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr 개인정보처리방침</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 개인정보처리방침</a>에서 안내하는 문의 경로</li>
+              <li>이전 시기·방법: 웹사이트에 접속하거나 앱·웹에서 기본 도시 사진·국가 마그넷 이미지를 불러올 때 정보통신망을 통한 전송</li>
+              <li>이전 항목·목적: IP 주소, 브라우저·기기 정보, 요청한 파일 / 웹사이트와 이미지 제공</li>
+              <li>보유기간: 각 사업자의 개인정보처리방침에서 정한 기간</li>
+            </ul>
+
             <h3>Meta Platforms, Inc. (Instagram)</h3>
             <ul>
               <li>이전 국가: 미국 및 <a href="https://privacycenter.instagram.com/policy/" target="_blank" rel="noopener">Instagram 정책</a>의 국제 이전 안내에 공개한 국가</li>
@@ -424,7 +439,7 @@
             <h2>제8조 - 개인정보 자동 수집 장치의 설치·운영 및 거부</h2>
             <p>
               회사가 직접 설치한 웹사이트의 광고 추적 쿠키·행태광고 스크립트는 없어요. 웹사이트는 언어·테마 선택을 브라우저의 로컬 저장소에 보관할 수 있으며,
-              브라우저의 사이트 데이터 삭제로 제거할 수 있어요. 앱의 SDK 기반 분석·광고와 거부 방법은 제2조·제7조에서 안내해요.
+              브라우저의 사이트 데이터 삭제로 제거할 수 있어요. 보기 전용 링크에 표시되는 Google 지도에서는 Google 정책에 따라 Google의 쿠키나 유사한 기술이 사용될 수 있어요. 앱의 SDK 기반 분석·광고와 거부 방법은 제2조·제7조에서 안내해요.
             </p>
 
             <p>
@@ -440,7 +455,7 @@
             <p>
               앱 내 계정 삭제 또는 <span class="contact-email"
               data-contact-email>contact@npsomewhere.com</span> 요청으로 계정·프로필·소유 여행·준비물·지출·바우처·티켓·배지·구독 상태 미러·크레딧
-              잔액·AI 요청/상태·요청 횟수 제한 기록·앱 내 의견·버그 제보 및 첨부 스크린샷·사용자 Storage 파일을 삭제하고, 다른 사람이 소유한 여행의 참여 정보를 정리해요. 본인 확인을 위한 최근
+              잔액·AI 요청/상태·요청 횟수 제한 기록·보기 전용 링크·앱 내 의견·버그 제보 및 첨부 스크린샷·사용자 Storage 파일을 삭제하고, 다른 사람이 소유한 여행의 참여 정보를 정리해요. 본인 확인을 위한 최근
               재로그인이 필요할 수 있어요. 탈퇴 제한·가입 보너스 중복 수령 방지·광고 보상 검증 기록은 제3조의 90일 기준을 적용해요.
             </p>
             <p>
@@ -517,7 +532,7 @@
 
             <h2>제15조 - 개인정보 처리방침의 변경</h2>
             <p>
-              이 개인정보처리방침은 2027년 1월 1일부터 적용돼요. 2027년 1월 1일 개정에서는 제휴 링크를 표시하는 위치를 여행 장소·바우처·준비물 화면에서 앱 내 화면으로 넓히고, 제휴 배너를 추가하고, 국가 코드 분석 대상을 eSIM 링크에서 유심·eSIM 링크·배너로 바꿨어요. 2026년 12월 26일 개정에서는 제휴 링크의 제휴사 표기를 Klook·Saily·마이리얼트립 등 여행 상품·서비스 제휴사로 넓혔어요. 2026년 12월 21일 개정에서는 여행 장소·바우처·준비물 화면의 Klook·Saily 제휴 링크 노출·클릭 분석 이벤트와 제휴 링크 이동 시 정보 처리 안내를 반영했어요. 2026년 12월 8일 개정에서는 앱 내 의견·버그 제보(Firebase 저장, 180일 보관, 미연결 업로드 24시간 삭제, 계정 삭제 시 삭제), 사전 동의 기반의 앱 내 혜택·이벤트 알림, 약관·중요 서비스 안내 이메일 발송을 위한 Brevo 위탁·국외 이전, 준비물(공동·개인)·개인 지출 비공유·배지, 바우처 첨부파일 오프라인 로컬 저장, 요청 횟수 제한 기록 보유기간 및 운영자 감사 로그 범위를 반영하고, 광고 개인정보 설정 메뉴 경로와 기존 가져오기 잔재 문구를 정비했어요. 변경 시 시행일·주요 변경사항을 본 페이지 또는 서비스 내에서 안내하고, 권리에 중대한 영향을
+              이 개인정보처리방침은 2027년 1월 7일부터 적용돼요. 2027년 1월 7일 개정에서는 보기 전용 링크, 초대 링크 미리보기, 웹 요청 횟수 제한용 IP 주소 해시, 웹사이트·앱의 Google 지도·jsDelivr·GitHub 이용, AI 여행 분석 항목, 일부 제휴 링크의 중개 서비스 경유를 반영했어요. 2027년 1월 1일 개정에서는 제휴 링크를 표시하는 위치를 여행 장소·바우처·준비물 화면에서 앱 내 화면으로 넓히고, 제휴 배너를 추가하고, 국가 코드 분석 대상을 eSIM 링크에서 유심·eSIM 링크·배너로 바꿨어요. 2026년 12월 26일 개정에서는 제휴 링크의 제휴사 표기를 Klook·Saily·마이리얼트립 등 여행 상품·서비스 제휴사로 넓혔어요. 2026년 12월 21일 개정에서는 여행 장소·바우처·준비물 화면의 Klook·Saily 제휴 링크 노출·클릭 분석 이벤트와 제휴 링크 이동 시 정보 처리 안내를 반영했어요. 2026년 12월 8일 개정에서는 앱 내 의견·버그 제보(Firebase 저장, 180일 보관, 미연결 업로드 24시간 삭제, 계정 삭제 시 삭제), 사전 동의 기반의 앱 내 혜택·이벤트 알림, 약관·중요 서비스 안내 이메일 발송을 위한 Brevo 위탁·국외 이전, 준비물(공동·개인)·개인 지출 비공유·배지, 바우처 첨부파일 오프라인 로컬 저장, 요청 횟수 제한 기록 보유기간 및 운영자 감사 로그 범위를 반영하고, 광고 개인정보 설정 메뉴 경로와 기존 가져오기 잔재 문구를 정비했어요. 변경 시 시행일·주요 변경사항을 본 페이지 또는 서비스 내에서 안내하고, 권리에 중대한 영향을
               미치는 변경은 개정 전 또는 개정 즉시 알리며 별도 동의가 필요한 경우 동의를 받아요. 이전 방침은 위 「지난 개인정보처리방침」에서 확인할 수 있어요.
             </p>
 
@@ -556,6 +571,7 @@
               <li>AI expense fill: the receipt or payment photo you choose, app language, trip start and end dates, expense details found by AI, and request/processing records</li>
               <li>Subscriptions/credits/ad rewards: RevenueCat app user ID, product/store/purchase/restoration/expiration/renewal status, management URL, transaction/receipt verification data, credit balance/week/awards/deductions/ad rewards, reward transaction ID/network/ad unit/processing time. Raw payment details such as card numbers are handled by the app marketplace or payment provider.</li>
               <li>Misuse prevention: UID, hash of normalized email, sign-up bonus awards/claims, account-deletion time/reason/expiry, and rate-limit records (UID or install guest ID and request timestamps)</li>
+              <li>Read-only web links and website visitors: link settings (on or off, whether notes are included, created and updated times), an encrypted link token and its hash, and, when someone opens a read-only link or an invitation page, a hash of the visitor’s IP address and request times for rate limiting</li>
               <li>App/device security verification: Firebase App Check tokens and attestation material from Google Play Integrity or Apple App Attest/DeviceCheck. These help verify app/device integrity and prevent unauthorized access and misuse.</li>
               <li>Optional support and feedback: for in-app feedback and bug reports, the report type, message, device information (app version, OS version, device model, platform, and language), and for signed-in users, UID, Somewhere Pro status, account email only when you opt into a reply, and up to 5 JPEG screenshots; for guests, a per-install guest ID used for rate limiting. Also email, inquiry content, and images/files submitted through Google Forms in environments where Google Forms is used (such as the iOS app running on Mac), or Instagram profile/DM/comment content</li>
               <li>Optional offers and event notifications: when a signed-in user gives prior consent in notification settings or the consent prompt, the account-bound consent status and timestamp (stored locally on the device), plus the Google Analytics user property (promotion_opt_in) and notification delivery/open analytics</li>
@@ -610,7 +626,7 @@
               type, and offers-notification opt-in status (promotion_opt_in). We do not send email as an Analytics user identifier. Processing may also occur
               under Google Signals, city-level location/granular-device collection, and
               ads-personalization settings; actual ad delivery depends on region, advertising
-              consent, and device settings.
+              consent, and device settings. When you create a trip with AI, Analytics events also include the destination city, companion type, travel style, trip length, pace, whether times were entered, and the number of places, destinations and lodgings.
             </p>
             <p>
               Account, trip, sharing, packing-list, and badge data, in-app feedback and bug reports with screenshots, and uploaded images and PDFs are stored in Firebase/Google Cloud.
@@ -624,6 +640,7 @@
             <ul>
               <li>Without separate consent — account/profile, trip/sharing/packing-list/badge content, vouchers and tickets, requested AI inputs, itinerary edits, AI ticket and expense fill, in-app feedback and bug-report handling, weather and Live Activity data, subscriptions, credits, and important service or legal-update notice emails: processing necessary to enter into or perform the Service contract (PIPA Article 15(1)(4))</li>
               <li>Without separate consent — error/security logs including Sentry sign-in and selected-operation diagnostics and Crashlytics crash diagnostics, app/device integrity verification, rate-limit records, account-deletion and sign-up bonus claims, and ad-reward verification records: legitimate interests in security and preventing misuse using minimal information (Article 15(1)(6)). We rely on this basis only where our interests clearly outweigh the impact on your rights.</li>
+              <li>Without separate consent — visitors’ IP addresses and browser information needed to deliver the website and images, limit web requests, and show maps in read-only links: legitimate interests in providing a stable website (Article 15(1)(6)). Where separate consent is required for cookies or similar technologies, applicable law is followed.</li>
               <li>Without separate consent — operational usage statistics: legitimate interests in operating and improving the Service without infringing your rights (Article 15(1)(6)). Processing for ads personalization is handled separately under applicable advertising consent, settings, and law.</li>
               <li>With consent — personalized advertising/tracking, optional location processing where consent is required, optional in-app offers and event notifications, and using your email for feedback replies when selected: your consent (Article 15(1)(1)). You can choose or withdraw through location permissions, in-app notification settings, device tracking settings, and available ad privacy options.</li>
               <li>Records retained under law — transaction and dispute records: compliance with legal obligations (Article 15(1)(2)). Statutory periods apply only to records we actually hold.</li>
@@ -671,6 +688,7 @@
               <li>Account-deletion restriction records (UID, deletion time): 90 days after account deletion</li>
               <li>Ad-reward verification records (UID, transaction ID, network/unit, award result, processing time): 90 days from reward processing, including after account deletion within that period to prevent duplicate or fraudulent rewards</li>
               <li>Trip invitation token/state: expires after 24 hours, followed by periodic cleanup</li>
+              <li>Read-only web links: link tokens are deleted when the link is turned off or replaced, and link settings are kept until the trip or account is deleted. IP-address hashes used for web rate limiting expire after 1 minute and are then deleted automatically.</li>
               <li>Administrator audit logs (administrator identifier/email, reason, before/after settings, or target UID of an administrator account deletion excluding email and name): 365 days from creation</li>
               <li>Google Analytics for Firebase user/event-level data: 2 months, without renewal of the period by new activity</li>
               <li>Detached-image and unreferenced-upload deletion queue: periodic file deletion after a 24-hour grace period for detached files and a 7-day grace period for uploaded files not referenced by any document</li>
@@ -706,9 +724,12 @@
             </p>
             <ul>
               <li>Trip sharing: the invitees you select receive trip titles/dates/itineraries/places/notes/images/expenses/settlements, shared vouchers and tickets, and shared packing lists according to itinerary and expense permissions. Private vouchers and tickets, private packing lists, and private expenses are not shared with other members. You can remove the trip share.</li>
+              <li>Read-only web links: if the trip owner turns on a read-only web link, anyone who has the link can view the trip title, dates, destinations, itinerary, places and their locations, and the time of the last change without signing in. Trip and place notes are included only when the owner turns that option on, and may include notes written by other trip members. Uploaded photos, expenses, packing lists, vouchers and tickets, and member information are not included. The link does not expire automatically. It stops working when the owner turns it off, creates a new link, or deletes the trip or account. For up to 5 minutes after that, a copy cached in a visitor’s browser may still be shown, and content that others have viewed, saved or forwarded cannot be recalled.</li>
+              <li>Invitation previews: anyone who has a valid invitation link can see the trip title, dates, destinations, number of days and places, default city image and link expiry time without signing in.</li>
               <li>Friend/profile verification: signed-in users who know an exact UID, including through a QR code, can retrieve the member’s name, email, and profile image. Member-directory queries and searches are prohibited; removing a trip share does not itself prevent exact-UID profile retrieval.</li>
               <li>External services: Google/Apple sign-in and payments, maps, ads, and Instagram support may involve independent processing by those providers for their own services and legal obligations. This is distinct from processing on our behalf and is also governed by their policies.</li>
-              <li>Affiliate links and banners (travel product and service partners such as Klook, Saily and MyRealTrip): when you tap an affiliate link or banner in the app, the partner’s site opens in the in-app browser, and the destination or place name or country may be included in the site address. We do not provide your account information or other personal information to the partner; the partner’s privacy policy governs processing and cookies on its site.</li>
+              <li>Affiliate links and banners (travel product and service partners such as Klook, Saily and MyRealTrip): when you tap an affiliate link or banner in the app, the partner’s site opens in the in-app browser, and the destination or place name or country may be included in the site address. We do not provide your account information or other personal information to the partner; the partner’s privacy policy governs processing and cookies on its site. Some partner links, such as Saily links, may pass through an affiliate network such as Travelpayouts before the partner’s site opens.</li>
+              <li>External services used by our website and app: when a visitor opens a place in a read-only link, the page shows Google Maps, and Google receives the visitor’s IP address, browser information and the place shown and may use cookies. Default city photos and country magnet images are loaded from jsDelivr, or from GitHub if that fails, and our website is hosted on GitHub Pages. These providers receive the IP address, browser or device information and the requested file, whose name can indicate a city or country. See the <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr Privacy Policy</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
             </ul>
             <p>
               Personalized-ad processing may constitute advertising-related “sharing” under
@@ -780,8 +801,8 @@
             <ul>
               <li>Countries: United States for Firebase Authentication. Other Google features use the US and service-specific global processing locations; see <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase locations and retention</a>, <a href="https://datacenters.google/locations/" target="_blank" rel="noopener">Google data-center countries</a>, and <a href="https://cloud.google.com/terms/subprocessors" target="_blank" rel="noopener">Google Cloud subprocessors and processing countries</a> for country details.</li>
               <li>Contact: <a href="https://support.google.com/policies/answer/9581826" target="_blank" rel="noopener">Google privacy requests</a></li>
-              <li>When/how: network transmission during registration/sign-in, app/device security verification, app crash reporting, in-app feedback and bug reports, maps/place search, analytics/ads/reward verification, Google Play purchases, and Google Forms support</li>
-              <li>Items/purposes: identifiers/email/profile for authentication; trip/place/note/image/packing-list/expense/voucher and ticket/badge content and attached photos/PDFs for cloud storage and sharing; in-app feedback and bug report content, device info, optional reply email, and attached screenshots for support and troubleshooting; attestation material/App Check tokens for app/device integrity; crash stack traces/Crashlytics installation identifiers/device state/diagnostic logs for crash diagnostics; queries/coordinates for maps and place verification; push tokens and Live Activity display data for Live Activity update scheduling; UID/events/device/ad identifiers for analytics, ads, and reward verification; subscription/transaction data for payments; Google Forms inquiries/attachments for support</li>
+              <li>When/how: network transmission during registration/sign-in, app/device security verification, app crash reporting, in-app feedback and bug reports, maps/place search, analytics/ads/reward verification, Google Play purchases, and Google Forms support, and when a map is shown in a read-only link</li>
+              <li>Items/purposes: identifiers/email/profile for authentication; website visitors’ IP address, browser information and the place shown for maps in read-only links; trip/place/note/image/packing-list/expense/voucher and ticket/badge content and attached photos/PDFs for cloud storage and sharing; in-app feedback and bug report content, device info, optional reply email, and attached screenshots for support and troubleshooting; attestation material/App Check tokens for app/device integrity; crash stack traces/Crashlytics installation identifiers/device state/diagnostic logs for crash diagnostics; queries/coordinates for maps and place verification; push tokens and Live Activity display data for Live Activity update scheduling; UID/events/device/ad identifiers for analytics, ads, and reward verification; subscription/transaction data for payments; Google Forms inquiries/attachments for support</li>
               <li>Retention: company-managed data follows Section 3. Other Firebase Authentication information is held until deletion is requested and removed from live/backup systems within 180 days afterward; IP logs are kept for a few weeks. Our Analytics user/event setting is 2 months, and Crashlytics crash reports are kept for 90 days. Google’s independent advertising, payment, and security records follow <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google retention criteria</a> until the purpose is fulfilled, account/settings deletion, or the relevant legal period.</li>
             </ul>
             <h3>Anthropic, PBC</h3>
@@ -824,6 +845,15 @@
               <li>Items/purposes: member email address and minimum delivery data / sending legal-update and important service notices (not used for marketing)</li>
               <li>Retention: automatically deleted 6 months after sending, and email body previews are not stored (subject to Brevo policy and legal-retention exceptions).</li>
             </ul>
+            <h3>jsDelivr and GitHub, Inc.</h3>
+            <ul>
+              <li>Countries: the United States and other processing countries described in each provider’s privacy policy</li>
+              <li>Contact: the channels listed in the <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr Privacy Policy</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a></li>
+              <li>When/how: network transmission when the website is visited or when the app or website loads default city photos or country magnet images</li>
+              <li>Items/purposes: IP address, browser or device information, and requested file / delivering the website and images</li>
+              <li>Retention: the periods stated in each provider’s privacy policy</li>
+            </ul>
+
             <h3>Meta Platforms, Inc. (Instagram)</h3>
             <ul>
               <li>Countries: United States and countries disclosed in the international-transfer information in <a href="https://privacycenter.instagram.com/policy/" target="_blank" rel="noopener">Instagram’s policy</a></li>
@@ -879,7 +909,7 @@
             <p>
               We do not install advertising-tracking cookies or behavioral-ad scripts on our
               website. Language/theme preferences may be stored in browser local storage and removed
-              by clearing site data. App SDK-based analytics/advertising and opt-out choices are
+              by clearing site data. Google Maps shown in read-only web links may use Google’s cookies and similar technologies under Google’s policies. App SDK-based analytics/advertising and opt-out choices are
               described in Sections 2 and 7.
             </p>
 
@@ -900,7 +930,7 @@
             <p>
               Account deletion in the app or a request to <span class="contact-email"
               data-contact-email>contact@npsomewhere.com</span> deletes the account/profile/owned
-              trips/packing lists/expenses/vouchers and tickets/badges/mirrored subscriptions/credit balance/AI requests and state/rate-limit records/in-app feedback and bug reports with screenshots/user Storage files and cleans up participation in other users’ trips. Recent
+              trips/packing lists/expenses/vouchers and tickets/badges/mirrored subscriptions/credit balance/AI requests and state/rate-limit records/read-only web links/in-app feedback and bug reports with screenshots/user Storage files and cleans up participation in other users’ trips. Recent
               sign-in may be needed for identity verification. Account-deletion restrictions,
               duplicate sign-up bonus claims, and ad-reward verification records follow the 90-day
               criteria in Section 3.
@@ -986,7 +1016,7 @@
 
             <h2>15. Changes to This Policy</h2>
             <p>
-              This Privacy Policy is effective January 1, 2027. The January 1, 2027 revision widens where affiliate links appear from place, voucher, and packing-list screens to screens in the app, adds affiliate banners, and extends country-code analysis from eSIM links to SIM and eSIM links and banners. The December 26, 2026 revision broadens the affiliate partners named in this policy to travel product and service partners such as Klook, Saily and MyRealTrip. The December 21, 2026 revision adds analytics events for Klook and Saily affiliate-link impressions and clicks on place, voucher, and packing-list screens and explains what happens when you open an affiliate link. The December 8, 2026 revision adds
+              This Privacy Policy is effective January 7, 2027. The January 7, 2027 revision adds read-only web links, invitation previews, IP-address hashes used for web rate limiting, the use of Google Maps, jsDelivr and GitHub by our website and app, AI trip analytics items, and affiliate networks used by some partner links. The January 1, 2027 revision widens where affiliate links appear from place, voucher, and packing-list screens to screens in the app, adds affiliate banners, and extends country-code analysis from eSIM links to SIM and eSIM links and banners. The December 26, 2026 revision broadens the affiliate partners named in this policy to travel product and service partners such as Klook, Saily and MyRealTrip. The December 21, 2026 revision adds analytics events for Klook and Saily affiliate-link impressions and clicks on place, voucher, and packing-list screens and explains what happens when you open an affiliate link. The December 8, 2026 revision adds
               in-app feedback and bug reports (stored in Firebase, retained for 180 days, unlinked uploads deleted after 24 hours, deleted on account deletion), opt-in in-app offers and event notifications, Brevo as a processor and transfer recipient for important service and legal-update emails, shared/private packing lists, non-sharing of private expenses, badges, local offline storage for voucher attachments, rate-limit record retention, and updated administrator audit log scope, and updates the ad privacy settings menu path and removes residual import-job wording. We announce the effective date
               and material changes on this page or in the Service, notify changes that significantly
               affect your rights before or at amendment, and obtain separate consent where required.
@@ -1050,6 +1080,6 @@
     <script src="assets/js/i18n.js?v=20261027-notices"></script>
     <script src="assets/js/main.js?v=20260909-i18n"></script>
     <script src="assets/js/legal-doc.js?v=20261027-legal-versions"></script>
-    <script src="assets/js/privacy.js?v=20261224-legal"></script>
+    <script src="assets/js/privacy.js?v=20261231-legal"></script>
   </body>
 </html>
