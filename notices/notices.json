@@ -1,6 +1,170 @@
 {
   "notices": [
     {
+      "id": "2027-02-legal-update-web-share-links",
+      "date": "2026.12.31",
+      "title": {
+        "ko": "개인정보처리방침·서비스 이용약관 개정 안내 (처리방침 2027년 1월 7일, 약관 2월 1일 시행)",
+        "en": "Updates to the Privacy Policy (January 7, 2027) and Terms of Service (February 1, 2027)",
+        "ja": "プライバシーポリシー（2027年1月7日施行）・利用規約（2027年2月1日施行）改定のお知らせ",
+        "zh-CN": "隐私政策（2027年1月7日生效）和服务条款（2027年2月1日生效）修订通知",
+        "zh-TW": "隱私權政策（2027年1月7日生效）與服務條款（2027年2月1日生效）修訂通知",
+        "fr": "Modification de la Politique de confidentialité (7 janvier 2027) et des Conditions d’utilisation (1er février 2027)",
+        "de": "Änderung der Datenschutzhinweise (7. Januar 2027) und der Nutzungsbedingungen (1. Februar 2027)",
+        "es": "Cambios en la Política de privacidad (7 de enero de 2027) y los Términos del servicio (1 de febrero de 2027)"
+      },
+      "body": {
+        "ko": [
+          "SOMEWHERE 개인정보처리방침이 2027년 1월 7일부터, 서비스 이용약관이 2027년 2월 1일부터 개정돼요. 앱 없이 웹에서 여행 일정을 볼 수 있는 보기 전용 링크를 제공하면서 필요한 내용을 추가하고, 웹사이트와 앱의 정보 처리 안내를 보완했어요.",
+          [
+            "개인정보처리방침: 보기 전용 링크가 있는 사람은 누구나 로그인 없이 여행 제목·날짜·여행지·일정·장소를 볼 수 있음. 메모는 여행 소유자가 켠 경우에만 포함하고, 직접 올린 사진·지출·준비물·바우처·티켓·멤버 정보는 제공하지 않음",
+            "개인정보처리방침: 링크 공유 설정과 암호화한 링크 토큰, 웹 요청 횟수 제한을 위한 방문자 IP 주소 해시의 처리와 보유기간 추가. 보기 전용 링크는 자동으로 만료되지 않음",
+            "개인정보처리방침: 초대 링크 미리보기에서 볼 수 있는 여행 정보 안내",
+            "개인정보처리방침: 보기 전용 링크의 Google 지도(Google 쿠키가 사용될 수 있음), 이미지와 웹사이트 제공을 위한 jsDelivr·GitHub 이용과 국외 이전 안내",
+            "개인정보처리방침: AI로 여행을 만들 때 분석하는 항목(여행 도시, 동행 유형, 여행 취향·기간, 일정 속도, 시간 입력 여부, 장소·여행지·숙소 수)과 일부 제휴 링크가 중개 서비스를 거칠 수 있음을 안내",
+            "이용약관: 서비스 내용에 보기 전용 링크 제공 추가",
+            "이용약관: 링크는 다른 사람에게 다시 전달될 수 있고, 링크를 끄거나 새로 만들어도 다른 사람이 이미 보거나 저장한 내용은 회수할 수 없음을 안내",
+            "이용약관: 메모는 기본으로 포함되지 않으며, 켜기 전에 예약번호·비밀번호나 다른 사람의 정보가 있는지 확인하도록 안내"
+          ],
+          "2027년 1월 1일 시행되는 개인정보처리방침과 1월 20일 시행되는 이용약관의 개정 내용은 그대로 유지돼요.",
+          "개정 약관에 동의하지 않으시면 약관 시행일(2027년 2월 1일) 전까지 서비스를 탈퇴하실 수 있어요. 시행일 이후에도 계속 서비스를 이용하시면 변경된 약관에 동의하신 것으로 봐요(법령상 명시적 동의가 필요한 사항 제외)."
+        ],
+        "en": [
+          "The SOMEWHERE Privacy Policy changes on January 7, 2027, and the Terms of Service change on February 1, 2027. The updates cover read-only web links, which let people view a trip itinerary on the web without the app, and add detail about how our website and app handle information.",
+          [
+            "Privacy Policy: anyone who has a read-only link can view the trip title, dates, destinations, itinerary and places without signing in; notes are included only if the trip owner turns them on, and uploaded photos, expenses, packing lists, vouchers, tickets and member information are not included",
+            "Privacy Policy: add how we handle, and how long we keep, link settings, encrypted link tokens and hashes of visitors’ IP addresses used to limit web requests; read-only links do not expire automatically",
+            "Privacy Policy: describe the trip details shown in invitation link previews",
+            "Privacy Policy: describe the use of Google Maps in read-only links (Google may use cookies), and of jsDelivr and GitHub to deliver images and our website, including international transfers",
+            "Privacy Policy: list what we analyze when you create a trip with AI (destination city, companion type, travel style, trip length, pace, whether times were entered, and the number of places, destinations and lodgings), and explain that some affiliate links may pass through an affiliate network",
+            "Terms of Service: add read-only web links to the service description",
+            "Terms of Service: explain that links can be forwarded, and that turning a link off or replacing it does not recall content others have already viewed or saved",
+            "Terms of Service: explain that notes are not included by default, and ask you to check them for booking codes, passwords or other people’s information before turning them on"
+          ],
+          "The Privacy Policy changes effective January 1, 2027 and the Terms changes effective January 20, 2027 remain in place.",
+          "If you do not agree to the updated Terms, you can stop using the Service and delete your account before February 1, 2027, when the Terms take effect. Continuing to use the Service after the effective date is deemed acceptance of the changes, except where applicable law requires explicit consent."
+        ],
+        "ja": [
+          "SOMEWHEREのプライバシーポリシーを2027年1月7日に、利用規約を2027年2月1日に改定します。アプリがなくてもウェブで旅行の日程を見られる閲覧専用リンクの提供に必要な内容を追加し、ウェブサイトとアプリでの情報の取扱いに関する説明を補いました。",
+          [
+            "プライバシーポリシー：閲覧専用リンクを知っている方は誰でもログインせずに旅行名・日付・旅行先・日程・場所を閲覧できること、メモは旅行の所有者がオンにした場合に限り含まれ、アップロードした写真・支出・持ち物リスト・バウチャー・チケット・メンバー情報は含まれないことを案内",
+            "プライバシーポリシー：リンクの設定、暗号化したリンクトークン、ウェブのリクエスト回数制限に使う訪問者のIPアドレスのハッシュについて、取扱いと保存期間を追加。閲覧専用リンクは自動では失効しません",
+            "プライバシーポリシー：招待リンクのプレビューで表示される旅行情報を案内",
+            "プライバシーポリシー：閲覧専用リンクでのGoogleマップの利用（GoogleのCookieが使用される場合があります）と、画像・ウェブサイトの提供のためのjsDelivr・GitHubの利用、国外への移転を案内",
+            "プライバシーポリシー：AIで旅行を作成する際に分析する項目（旅行先の都市、同行者の種類、旅行の好み・期間、日程のペース、時刻入力の有無、場所・旅行先・宿泊先の数）と、一部のアフィリエイトリンクが仲介サービスを経由する場合があることを案内",
+            "利用規約：サービス内容に閲覧専用リンクの提供を追加",
+            "利用規約：リンクは他の方に転送される場合があり、リンクをオフにするか新しく作成しても、他の方がすでに閲覧・保存した内容は取り消せないことを案内",
+            "利用規約：メモは初期設定では含まれず、オンにする前に予約番号・パスワードや他の方の情報がないか確認いただくよう案内"
+          ],
+          "2027年1月1日施行のプライバシーポリシーと1月20日施行の利用規約の改定内容は、そのまま維持されます。",
+          "改定後の利用規約に同意されない場合は、利用規約の施行日（2027年2月1日）の前日までにアカウントを削除（退会）できます。施行日以降も本サービスを継続して利用された場合は、変更に同意したものとみなします（法令上、明示的な同意が必要な事項を除きます）。"
+        ],
+        "zh-CN": [
+          "SOMEWHERE 隐私政策将于2027年1月7日修订，服务条款将于2027年2月1日修订。本次修订新增了只读网页链接（无需应用即可在网页上查看行程）的相关内容，并补充说明网站和应用如何处理信息。",
+          [
+            "隐私政策：任何拥有只读链接的人无需登录即可查看旅行标题、日期、目的地、行程和地点；仅在旅行所有者开启后才包含备注，不包含上传的照片、花销、行李清单、预订凭证、票券和成员信息",
+            "隐私政策：新增链接设置、加密的链接令牌，以及用于限制网页请求次数的访问者 IP 地址哈希值的处理方式和保存期限；只读链接不会自动过期",
+            "隐私政策：说明邀请链接预览中显示的旅行信息",
+            "隐私政策：说明只读链接中使用 Google 地图（Google 可能使用 Cookie），以及为提供图片和网站而使用 jsDelivr 和 GitHub，并说明相关跨境传输",
+            "隐私政策：说明使用 AI 创建旅行时分析的项目（目的地城市、同行类型、旅行偏好、旅行天数、行程节奏、是否输入时间，以及地点、目的地和住宿数量），以及部分联盟链接可能经由联盟中介服务跳转",
+            "服务条款：在服务内容中新增提供只读网页链接",
+            "服务条款：说明链接可能被转发给他人，且即使关闭或重新生成链接，也无法收回他人已查看或保存的内容",
+            "服务条款：说明默认不包含备注，并提醒您在开启前检查备注中是否含有预订号、密码或他人信息"
+          ],
+          "2027年1月1日生效的隐私政策修订内容和1月20日生效的服务条款修订内容保持不变。",
+          "如您不同意修订后的条款，可在条款生效日（2027年2月1日）前注销账号。生效日后继续使用服务即视为同意本次修订（法律要求明确同意的事项除外）。"
+        ],
+        "zh-TW": [
+          "SOMEWHERE 隱私權政策將於2027年1月7日修訂，服務條款將於2027年2月1日修訂。本次修訂新增唯讀網頁連結（無需 App 即可在網頁上檢視行程）的相關內容，並補充說明網站與 App 如何處理資訊。",
+          [
+            "隱私權政策：任何擁有唯讀連結的人無需登入即可檢視旅行標題、日期、目的地、行程與地點；僅在旅行擁有者開啟後才包含備註，不包含上傳的照片、花費、行李清單、票券憑證與成員資訊",
+            "隱私權政策：新增連結設定、加密的連結權杖，以及用於限制網頁請求次數的訪客 IP 位址雜湊值的處理方式與保存期限；唯讀連結不會自動過期",
+            "隱私權政策：說明邀請連結預覽中顯示的旅行資訊",
+            "隱私權政策：說明唯讀連結中使用 Google 地圖（Google 可能使用 Cookie），以及為提供圖片與網站而使用 jsDelivr 和 GitHub，並說明相關跨境傳輸",
+            "隱私權政策：說明使用 AI 建立旅行時分析的項目（目的地城市、同行類型、旅行偏好、旅行天數、行程步調、是否輸入時間，以及地點、目的地與住宿數量），以及部分聯盟連結可能經由聯盟中介服務轉址",
+            "服務條款：於服務內容中新增提供唯讀網頁連結",
+            "服務條款：說明連結可能被轉傳給他人，且即使關閉或重新產生連結，也無法收回他人已檢視或儲存的內容",
+            "服務條款：說明預設不包含備註，並提醒您在開啟前檢查備註中是否含有訂位代號、密碼或他人資訊"
+          ],
+          "2027年1月1日生效的隱私權政策修訂內容與1月20日生效的服務條款修訂內容維持不變。",
+          "如您不同意修訂後的條款，可於條款生效日（2027年2月1日）前刪除帳號。生效日後繼續使用服務即視為同意本次修訂（法律要求明確同意的事項除外）。"
+        ],
+        "fr": [
+          "La Politique de confidentialité de SOMEWHERE change le 7 janvier 2027 et les Conditions d’utilisation changent le 1er février 2027. Ces mises à jour couvrent les liens web en lecture seule, qui permettent de consulter un itinéraire sur le web sans l’application, et précisent le traitement des informations par notre site et l’application.",
+          [
+            "Politique de confidentialité : toute personne disposant d’un lien en lecture seule peut voir, sans se connecter, le titre, les dates, les destinations, l’itinéraire et les lieux ; les notes ne sont incluses que si le propriétaire du voyage les active, et les photos importées, dépenses, listes de bagages, réservations, billets et informations sur les membres ne sont pas inclus",
+            "Politique de confidentialité : ajout du traitement et de la durée de conservation des réglages du lien, des jetons de lien chiffrés et des empreintes d’adresses IP des visiteurs servant à limiter les requêtes web ; les liens en lecture seule n’expirent pas automatiquement",
+            "Politique de confidentialité : description des informations du voyage affichées dans l’aperçu des liens d’invitation",
+            "Politique de confidentialité : description de l’utilisation de Google Maps dans les liens en lecture seule (Google peut utiliser des cookies), ainsi que de jsDelivr et de GitHub pour fournir les images et le site, y compris les transferts internationaux",
+            "Politique de confidentialité : liste des éléments analysés lorsque vous créez un voyage avec l’IA (ville de destination, type d’accompagnement, style de voyage, durée, rythme, saisie ou non d’horaires, nombre de lieux, de destinations et d’hébergements) et mention du passage possible de certains liens d’affiliation par un réseau d’affiliation",
+            "Conditions d’utilisation : ajout des liens web en lecture seule dans la description du Service",
+            "Conditions d’utilisation : les liens peuvent être transférés, et désactiver ou remplacer un lien ne permet pas de récupérer les contenus déjà consultés ou enregistrés par d’autres personnes",
+            "Conditions d’utilisation : les notes ne sont pas incluses par défaut ; avant de les activer, vérifiez qu’elles ne contiennent pas de codes de réservation, de mots de passe ni d’informations sur d’autres personnes"
+          ],
+          "Les modifications de la Politique de confidentialité en vigueur le 1er janvier 2027 et celles des Conditions en vigueur le 20 janvier 2027 restent inchangées.",
+          "Si vous n’êtes pas d’accord avec les Conditions mises à jour, vous pouvez cesser d’utiliser le Service et supprimer votre compte avant leur entrée en vigueur le 1er février 2027. Si vous continuez à utiliser le Service après cette date, cela vaudra acceptation des modifications, sauf lorsque la loi exige votre consentement explicite."
+        ],
+        "de": [
+          "Die Datenschutzhinweise von SOMEWHERE ändern sich am 7. Januar 2027 und die Nutzungsbedingungen am 1. Februar 2027. Die Änderungen betreffen Nur-Lese-Links, mit denen sich ein Reiseplan ohne die App im Web ansehen lässt, und ergänzen Angaben zur Datenverarbeitung auf unserer Website und in der App.",
+          [
+            "Datenschutzhinweise: Alle, die einen Nur-Lese-Link haben, können ohne Anmeldung Titel, Daten, Reiseziele, Reiseplan und Orte sehen; Notizen sind nur enthalten, wenn die Person, der die Reise gehört, sie einschaltet, und hochgeladene Fotos, Ausgaben, Packlisten, Buchungen, Tickets und Mitgliederdaten sind nicht enthalten",
+            "Datenschutzhinweise: Verarbeitung und Speicherdauer von Linkeinstellungen, verschlüsselten Link-Tokens und Hashes der IP-Adressen von Besuchern zur Begrenzung von Webanfragen werden ergänzt; Nur-Lese-Links laufen nicht automatisch ab",
+            "Datenschutzhinweise: Beschreibung der Reiseangaben, die in der Vorschau von Einladungslinks angezeigt werden",
+            "Datenschutzhinweise: Beschreibung der Nutzung von Google Maps in Nur-Lese-Links (Google kann Cookies verwenden) sowie von jsDelivr und GitHub zur Bereitstellung von Bildern und Website, einschließlich internationaler Übermittlungen",
+            "Datenschutzhinweise: Auflistung der Angaben, die wir beim Erstellen einer Reise mit KI auswerten (Zielstadt, Art der Begleitung, Reisestil, Reisedauer, Tempo, ob Uhrzeiten angegeben wurden, Anzahl der Orte, Reiseziele und Unterkünfte), und Hinweis, dass einige Affiliate-Links über ein Affiliate-Netzwerk geleitet werden können",
+            "Nutzungsbedingungen: Nur-Lese-Links werden in die Leistungsbeschreibung aufgenommen",
+            "Nutzungsbedingungen: Links können weitergeleitet werden, und bereits von anderen angesehene oder gespeicherte Inhalte können auch nach dem Deaktivieren oder Ersetzen des Links nicht zurückgeholt werden",
+            "Nutzungsbedingungen: Notizen sind standardmäßig nicht enthalten; bitte prüfen Sie sie vor dem Einschalten auf Buchungscodes, Passwörter oder Angaben zu anderen Personen"
+          ],
+          "Die Änderungen der Datenschutzhinweise zum 1. Januar 2027 und der Nutzungsbedingungen zum 20. Januar 2027 bleiben unverändert.",
+          "Wenn Sie mit den geänderten Bedingungen nicht einverstanden sind, können Sie den Dienst beenden und Ihr Konto vor deren Inkrafttreten am 1. Februar 2027 löschen. Wenn Sie den Dienst danach weiter nutzen, gilt dies als Zustimmung zu den Änderungen, außer wenn das Gesetz Ihre ausdrückliche Zustimmung verlangt."
+        ],
+        "es": [
+          "La Política de privacidad de SOMEWHERE cambia el 7 de enero de 2027 y los Términos del servicio cambian el 1 de febrero de 2027. Los cambios incluyen los enlaces web de solo lectura, que permiten ver un itinerario en la web sin la aplicación, y amplían la información sobre el tratamiento de datos en nuestro sitio y en la aplicación.",
+          [
+            "Política de privacidad: cualquiera que tenga un enlace de solo lectura puede ver, sin iniciar sesión, el título, las fechas, los destinos, el itinerario y los lugares; las notas solo se incluyen si la persona propietaria del viaje las activa, y no se incluyen fotos subidas, gastos, listas de equipaje, reservas, billetes ni datos de los miembros",
+            "Política de privacidad: se añaden el tratamiento y el plazo de conservación de los ajustes del enlace, los tokens de enlace cifrados y los hashes de direcciones IP de visitantes usados para limitar las solicitudes web; los enlaces de solo lectura no caducan automáticamente",
+            "Política de privacidad: se describen los datos del viaje que se muestran en la vista previa de los enlaces de invitación",
+            "Política de privacidad: se describe el uso de Google Maps en los enlaces de solo lectura (Google puede usar cookies) y de jsDelivr y GitHub para ofrecer las imágenes y el sitio, incluidas las transferencias internacionales",
+            "Política de privacidad: se enumeran los datos que analizamos al crear un viaje con IA (ciudad de destino, tipo de compañía, estilo de viaje, duración, ritmo, si se indicaron horas y número de lugares, destinos y alojamientos) y se indica que algunos enlaces de afiliado pueden pasar por una red de afiliación",
+            "Términos del servicio: se añaden los enlaces web de solo lectura a la descripción del servicio",
+            "Términos del servicio: los enlaces pueden reenviarse, y desactivar o sustituir un enlace no permite recuperar el contenido que otras personas ya hayan visto o guardado",
+            "Términos del servicio: las notas no se incluyen de forma predeterminada; antes de activarlas, compruebe si contienen códigos de reserva, contraseñas o información de otras personas"
+          ],
+          "Los cambios de la Política de privacidad vigentes desde el 1 de enero de 2027 y los de los Términos vigentes desde el 20 de enero de 2027 se mantienen.",
+          "Si no está de acuerdo con los Términos actualizados, puede dejar de usar el Servicio y eliminar su cuenta antes de su entrada en vigor el 1 de febrero de 2027. Si continúa usando el Servicio después de esa fecha, se considerará que acepta los cambios, salvo cuando la ley exija su consentimiento explícito."
+        ]
+      },
+      "links": [
+        {
+          "href": "/privacy/?version=2027-01-07",
+          "label": {
+            "ko": "개정 개인정보처리방침 보기",
+            "en": "View the updated Privacy Policy",
+            "ja": "改定後のプライバシーポリシーを見る",
+            "zh-CN": "查看修订后的隐私政策",
+            "zh-TW": "查看修訂後的隱私權政策",
+            "fr": "Voir la Politique de confidentialité mise à jour",
+            "de": "Aktualisierte Datenschutzerklärung ansehen",
+            "es": "Ver la Política de privacidad actualizada"
+          }
+        },
+        {
+          "href": "/terms/?version=2027-02-01",
+          "label": {
+            "ko": "개정 약관 보기",
+            "en": "View the updated Terms",
+            "ja": "改定後の利用規約を見る",
+            "zh-CN": "查看修订后的服务条款",
+            "zh-TW": "查看修訂後的服務條款",
+            "fr": "Voir les Conditions mises à jour",
+            "de": "Aktualisierte Nutzungsbedingungen ansehen",
+            "es": "Ver los Términos actualizados"
+          }
+        }
+      ]
+    },
+    {
       "id": "2027-01-legal-update-affiliate-banners",
       "date": "2026.12.24",
       "title": {
