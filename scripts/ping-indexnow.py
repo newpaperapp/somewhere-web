@@ -54,6 +54,8 @@ def page_hash(url):
     # Scripts, JSON-LD and asset version stamps change without the page content changing.
     source = re.sub(r"<script\b.*?</script>", "", source, flags=re.S)
     source = re.sub(r"\?v=[\w.-]+", "", source)
+    # The footer's end year changes on every page each January.
+    source = re.sub(r"(© \d{4})–\d{4}", r"\1", source)
     return hashlib.sha256(source.encode("utf-8")).hexdigest()[:16]
 
 
