@@ -1203,6 +1203,18 @@ def enrich_regional_legal_pages(output, in_force=None):
         page.write_text(content)
 
 
+def stamp_copyright_years(output, day):
+    """Extend the first published year in page footers to the build year: © 2023 -> © 2023–2027."""
+    year = day[:4]
+    for page in output.rglob("*.html"):
+        content = page.read_text()
+        stamped = re.sub(r"© (\d{4})(?= SOMEWHERE\b)",
+                         lambda match: match[0] if match[1] >= year else f"{match[0]}–{year}",
+                         content, flags=re.I)
+        if stamped != content:
+            page.write_text(stamped)
+
+
 def stamp_asset_versions(output):
     """Stamp uniform content-hash ?v= query strings on CSS/JS assets across all non-protected HTML pages."""
     hashes = {}
@@ -1589,6 +1601,7 @@ def main():
     llms = llms_base.replace(marker, "\n" + localized_index + marker, 1)
     (output / "llms.txt").write_text(llms)
     write_llms_full(output, llms)
+    stamp_copyright_years(output, build_day())
     stamp_asset_versions(output)
     validate(output, data)
     print(f"Built {len(data['languages'])} static landing languages and {len(entries)} sitemap URLs in dist/")
